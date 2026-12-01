@@ -286,7 +286,7 @@ func check_ui() -> void:
 		board=panel.board
 	shell._back()
 	await settle()
-	expect(main.guild_screen==null and main.page.visible,"back to main lobby")
+	expect(main.guild_screen==null and main.harbor.visible,"back to main lobby")
 	main.free()
 	await settle()
 	var solo=TestProfile.new(folder.path_join("solo.save"))

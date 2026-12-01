@@ -191,7 +191,7 @@ func play_interface() -> void:
 	expect(ui.message.text.contains("Chưa đủ"),"insufficient fragments UI")
 	ui._back()
 	await settle()
-	expect(main.guild_screen==null and main.page.visible and main.current_tab=="battle","return to party")
+	expect(main.guild_screen==null and main.harbor.visible and main.current_tab=="harbor","return to party")
 	main.profile.data.hero.tier=4
 	main.profile.data.hero.branch=0
 	main.profile.data.gold=3000

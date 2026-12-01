@@ -35,11 +35,31 @@ func run():
 	for dims in [Vector2i(640,360),Vector2i(667,375),Vector2i(812,375),Vector2i(844,390),Vector2i(932,430),Vector2i(1180,740)]:
 		root.size=dims
 		await settle()
-		main._show_tab("battle")
+		main._show_tab("harbor")
+		await settle()
+		verify(main.harbor.visible and not main.page.visible,"harbor foreground")
+		for key in main.harbor.handles:
+			verify(root.get_visible_rect().encloses(main.harbor.handles[key].get_global_rect()),key+" marker")
+		if dims.x==844 and "--frames" in OS.get_cmdline_user_args():
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-harbor-world.png"))
+		if dims.x==844:
+			for key in ["routes","tower","crew","formation","gear","guild","profile"]:
+				main.harbor.handles[key].pressed.emit()
+				await settle()
+				if key in ["routes","tower","profile"]:
+					verify(main.current_tab==("profile" if key=="profile" else "activities"),key+" opens journal")
+				else:
+					verify(is_instance_valid(main.guild_screen) and not main.harbor.visible,key+" opens crew or guild")
+					main.guild_screen._leave()
+					await settle()
+					verify(main.harbor.visible,key+" returns to harbor")
+				main._show_tab("harbor")
+		main.harbor.handles.battle.pressed.emit()
 		await settle()
 		bounds(main,"campaign")
 		verify(root.get_visible_rect().encloses(main.cast_button.get_global_rect()),"ultimate on screen")
-		verify(root.get_visible_rect().encloses(main.nav.get_global_rect()),"navigation on screen")
+		verify(main.current_tab=="battle" and not main.nav.visible,"immersive combat")
 		if dims.x==844 and "--frames" in OS.get_cmdline_user_args():
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-landscape-hud.png"))

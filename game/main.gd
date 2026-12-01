@@ -8,6 +8,9 @@ const HeroArt = preload("res://game/hero_art.gd")
 const Guild = preload("res://scenes/guild/Guild.tscn")
 const Catalog = preload("res://game/guild/catalog.gd")
 var guild_screen: Control
+var harbor:Control
+var top_hud:Control
+var crew_badges:Array=[]
 var creator_scale:=Vector2i.ZERO
 var journal:ScrollContainer
 var nav:HBoxContainer
@@ -67,6 +70,15 @@ func _process(delta: float) -> void:
 		next_round -= delta
 		if next_round < 0.0:
 			_begin_round()
+	if current_tab=="battle" and page.visible:
+		for i in crew_badges.size():
+			var pair:Array=crew_badges[i]
+			pair[0].visible=i<battle.allies.size()
+			if pair[0].visible:
+				var actor:Dictionary=battle.allies[i]
+				pair[0].texture=actor.portrait
+				pair[0].modulate=Color.WHITE if actor.hp>0 else Color("#78818b")
+				pair[1].value=100.0*actor.hp/actor.max_hp
 	cast_button.disabled = not battle.active or battle.auto_skill or not battle.allies.any(battle.ultimate_ready)
 
 func _build_shell() -> void:
@@ -208,6 +220,7 @@ func _build_game() -> void:
 	page.add_theme_constant_override("separation",4)
 	var hud:=HBoxContainer.new()
 	var trim:=PanelContainer.new()
+	top_hud=trim
 	trim.add_theme_stylebox_override("panel",_style(Color("#102230e6"),Color("#a28a5c"),6))
 	page.add_child(trim)
 	trim.add_child(hud)
@@ -241,8 +254,8 @@ func _build_game() -> void:
 	notice.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	nav=HBoxContainer.new()
 	page.add_child(nav)
-	var destinations:=[_show_tab.bind("battle"),_open_activities,_open_guild.bind("","list"),_open_guild.bind("","formation"),_open_guild]
-	var names:=["Viễn chinh","Hải đồ","Đồng đội","Đội hình","Công hội"]
+	var destinations:=[_show_tab.bind("harbor"),_open_activities,_open_guild.bind("","list"),_open_guild.bind("","formation"),_open_guild]
+	var names:=["Bến cảng","Hải đồ","Đồng đội","Đội hình","Công hội"]
 	for i in names.size():
 		var btn:=_button(nav,names[i],destinations[i])
 		var motifs:=[HeroArt.skill_icon("Swordsman",false),preload("res://art/skills/orin-ult.png"),Catalog.portrait("lyra"),Catalog.portrait("kael"),preload("res://art/skills/lyra-skill.png")]
@@ -261,8 +274,23 @@ func _build_game() -> void:
 		btn.tree_exiting.connect(func(): if resized.is_connected(compact): resized.disconnect(compact),CONNECT_ONE_SHOT)
 		compact.call()
 	_build_battle()
-	_show_tab("battle")
+	harbor=preload("res://game/harbor_hub.gd").new()
+	add_child(harbor)
+	harbor.setup(profile)
+	harbor.destination.connect(_port_destination)
+	_show_tab("harbor")
 	_begin_round()
+
+func _port_destination(key:String) -> void:
+	match key:
+		"routes": section_tab="routes"; _open_activities()
+		"tower": section_tab="tower"; _open_activities()
+		"guild": _open_guild()
+		"crew": _open_guild("","list")
+		"formation": _open_guild("","formation")
+		"gear": _open_guild("player","gear")
+		_: _show_tab(key)
+
 
 func _open_guild(detail_id := "", landing := "home") -> void:
 	if is_instance_valid(guild_screen): return
@@ -276,6 +304,7 @@ func _open_guild(detail_id := "", landing := "home") -> void:
 		page.show()
 		_show_tab(current_tab), CONNECT_ONE_SHOT)
 	page.hide()
+	harbor.hide()
 	add_child(guild_screen)
 
 func _open_activities() -> void:
@@ -292,24 +321,63 @@ func _build_battle() -> void:
 	battle_page.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	battle_page.add_theme_constant_override("separation",2)
 	content.add_child(battle_page)
-	var field:=battle_page
-	battle_title=_label(field,"",18,GOLD)
-	battle_title.add_theme_constant_override("outline_size",4)
-	battle_title.add_theme_color_override("font_outline_color",Color("#152433"))
 	battle=Battle.new()
-	battle.custom_minimum_size.y=100
-	battle.clip_contents = true
-	battle.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	battle.speed = profile.data["speed"]
-	battle.auto_skill = profile.data["auto_skill"]
+	battle.custom_minimum_size.y=160
+	battle.clip_contents=true
+	battle.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	battle.speed=profile.data.speed
+	battle.auto_skill=profile.data.auto_skill
 	battle.resolved.connect(_battle_result)
-	field.add_child(battle)
-	var controls := HFlowContainer.new()
-	controls.add_theme_constant_override("separation", 9)
-	field.add_child(controls)
-	speed_button = _button(controls, "", _change_speed)
-	skill_button = _button(controls, "", _toggle_skill)
-	cast_button = _button(controls, "Thi triển kỹ năng", func() -> void: battle.cast_ready())
+	battle_page.add_child(battle)
+	var command:=HBoxContainer.new()
+	battle.add_child(command)
+	command.position=Vector2(6,4)
+	_button(command,"‹ Cảng",_show_tab.bind("harbor"))
+	battle_title=_label(command,"",16,GOLD)
+	battle_title.autowrap_mode=TextServer.AUTOWRAP_OFF
+	battle_title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	battle_title.add_theme_constant_override("outline_size",5)
+	battle_title.add_theme_color_override("font_outline_color",Color("#13282f"))
+	var controls:=HBoxContainer.new()
+	battle.add_child(controls)
+	speed_button=_button(controls,"",_change_speed)
+	skill_button=_button(controls,"",_toggle_skill)
+	cast_button=_button(controls,"Tuyệt kỹ",func(): battle.cast_ready())
+	for btn in [speed_button,skill_button,cast_button]:
+		btn.add_theme_stylebox_override("normal",_style(Color("#15303fea"),GOLD.darkened(.25),14))
+		btn.add_theme_stylebox_override("disabled",_style(Color("#22313eda"),Color("#667b83"),14))
+	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	controls.grow_horizontal=Control.GROW_DIRECTION_BEGIN
+	controls.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	controls.offset_right=-6
+	controls.offset_bottom=-6
+	var strip:=HBoxContainer.new()
+	battle.add_child(strip)
+	strip.add_theme_constant_override("separation",3)
+	strip.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	strip.grow_vertical=Control.GROW_DIRECTION_BEGIN
+	strip.offset_left=8
+	strip.offset_bottom=-26
+	for i in 6:
+		var face:=TextureRect.new()
+		face.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		face.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		face.custom_minimum_size=Vector2(36,36)
+		face.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		strip.add_child(face)
+		var hp:=ProgressBar.new()
+		hp.show_percentage=false
+		hp.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		face.add_child(hp)
+		hp.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		hp.max_value=100
+		hp.add_theme_stylebox_override("background",StyleBoxEmpty.new())
+		var meter:=StyleBoxFlat.new()
+		meter.bg_color=Color("#72dfbb")
+		hp.add_theme_stylebox_override("fill",meter)
+		hp.offset_top=-3
+		crew_badges.append([face,hp])
+	battle.resized.connect(func(): strip.visible=battle.size.x>600)
 	hero_summary=Label.new()
 	page.add_child(hero_summary)
 	hero_summary.hide()
@@ -319,6 +387,13 @@ func _build_battle() -> void:
 
 func _show_tab(tab: String) -> void:
 	current_tab = tab
+	harbor.visible=tab=="harbor"
+	page.visible=tab!="harbor"
+	if tab=="harbor":
+		harbor.refresh_party()
+		return
+	top_hud.visible=tab!="battle"
+	nav.visible=tab!="battle"
 	journal.scroll_vertical=0
 	journal.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED if tab=="battle" else ScrollContainer.SCROLL_MODE_AUTO
 	for i in nav.get_child_count(): nav.get_child(i).modulate=Color.WHITE if (tab=="battle" and i==0) or (tab=="activities" and i==1) else Color("#b9cbd3")
@@ -424,7 +499,7 @@ func _battle_result(victory: bool) -> void:
 		farming = profile.data["best_stage"] > 0
 		message = "Đội sẽ quét ải %d để kiếm tài nguyên trước khi thử lại." % profile.data["best_stage"] if farming else "Đội sẽ thử lại ải %d sau 4 giây." % profile.data["stage"]
 		next_round = 4.0
-	if current_tab == "battle":
+	if current_tab in ["battle","harbor"] or is_instance_valid(guild_screen):
 		_refresh()
 	else:
 		_show_tab(current_tab)
@@ -448,11 +523,11 @@ func _refresh() -> void:
 	hero_summary.text = "%s  ·  %s\n%s\nCấp %d  ·  Bậc %d/4\nEXP %d / %d\nKỹ năng  ·  %s\nĐội hình  ·  %d/%d" % [hero["name"], hero["gender"], Jobs.title(hero), hero["level"], active_tier, data["xp"], profile.xp_goal(), Jobs.skill(hero), profile.formations.active().size()-profile.formations.active().count(""), profile.formations.active().size()]
 	if active_tier < 4 and hero["level"] >= Jobs.PROMOTION_LEVELS[active_tier - 1]:
 		hero_summary.text += "\nCó thể chuyển chức"
-	speed_button.text = "Tốc độ  ×%d" % battle.speed
-	skill_button.text = "Auto Skill  %s" % ("Bật" if battle.auto_skill else "Tắt")
+	speed_button.text = "×%d" % battle.speed
+	skill_button.text = "Tự động · %s" % ("Bật" if battle.auto_skill else "Tắt")
 	notice.text = message
 	notice.tooltip_text=message
-	notice.visible=message!=""
+	notice.visible=message!="" and current_tab!="battle"
 
 func _change_speed() -> void:
 	battle.speed = battle.speed % 3 + 1
