@@ -5,7 +5,13 @@ import {
   recruitmentPreview,
   validateConfig,
 } from '../../packages/game-config/dist'
-import { toIsometric, fromIsometric } from '../../packages/shared-utils/dist'
+import {
+  JOB_TREE,
+  fromIsometric,
+  rankRequiredJobTier,
+  resolveJobNode,
+  toIsometric,
+} from '../../packages/shared-utils/dist'
 import { canNavigate, SCENES } from '../../apps/game-client/src/navigation'
 import { strings } from '../../apps/game-client/src/strings'
 
@@ -98,5 +104,20 @@ describe('client foundations', () => {
   })
   it('uses the same text keys in both locales', () => {
     expect(Object.keys(strings.en)).toEqual(Object.keys(strings.vi))
+  })
+  it('defines the complete 42-class GDD job tree mapped to F–SSS tiers', () => {
+    expect(JOB_TREE).toHaveLength(6)
+    const totalJobs = JOB_TREE.reduce(
+      (sum, base) =>
+        sum + 1 + base.branches.reduce((bSum, br) => bSum + br.steps.length, 0),
+      0,
+    )
+    expect(totalJobs).toBe(42)
+    expect(rankRequiredJobTier('D')).toBe(1)
+    expect(rankRequiredJobTier('B')).toBe(2)
+    expect(rankRequiredJobTier('S')).toBe(3)
+    expect(rankRequiredJobTier('SSS')).toBe(4)
+    expect(resolveJobNode('swordsman', 4, 0, 'vi').title).toBe('Kiếm Thánh')
+    expect(resolveJobNode('swordsman', 4, 1, 'en').title).toBe('Paladin')
   })
 })

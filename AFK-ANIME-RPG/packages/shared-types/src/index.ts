@@ -2,6 +2,7 @@ export type Id = string
 export type Locale = 'vi' | 'en'
 export type Gender = 'male' | 'female'
 export type JobTier = 1 | 2 | 3 | 4
+export type JobBranch = 0 | 1
 export type SessionKind = 'PLAYER' | 'ADMIN'
 export type BattleSpeed = 1 | 2 | 3
 export type HeroRank = 'F' | 'E' | 'D' | 'C' | 'B' | 'A' | 'S' | 'SS' | 'SSS'
@@ -210,6 +211,7 @@ export interface OnlineProfile {
   heroGender: Gender
   jobId: string
   jobTier: JobTier
+  jobBranch: JobBranch
   heroRank: HeroRank
   level: number
   levelExp: number

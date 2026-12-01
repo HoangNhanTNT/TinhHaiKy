@@ -43,6 +43,7 @@ model Account {
   heroGender       String              @default("female")
   jobId            String              @default("swordsman")
   jobTier          Int                 @default(1)
+  jobBranch        Int                 @default(0)
   heroRank         String              @default("F")
   stamina          Int                 @default(120)
   staminaUpdatedAt DateTime            @default(now())

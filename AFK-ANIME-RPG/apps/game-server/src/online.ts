@@ -14,6 +14,7 @@ import {
   type OnModuleInit,
 } from '@nestjs/common'
 import { recruitmentPreview } from '@afk/game-config'
+import { rankRequiredJobTier } from '@afk/shared-utils'
 import type {
   ArenaMatchRecord,
   ArenaOpponent,
@@ -21,6 +22,7 @@ import type {
   DuelResultPayload,
   Gender,
   HeroRank,
+  JobBranch,
   JobTier,
   OnlineProfile,
   OnlineQuestStatus,
@@ -174,6 +176,7 @@ export class OnlineService implements OnModuleInit {
       heroGender: account.heroGender === 'male' ? 'male' : 'female',
       jobId: STARTER_JOBS.includes(account.jobId) ? account.jobId : 'swordsman',
       jobTier: validJobTier(account.jobTier),
+      jobBranch: (account.jobBranch === 1 ? 1 : 0) as JobBranch,
       heroRank: validRank(account.heroRank),
       level,
       levelExp,
@@ -235,6 +238,7 @@ export class OnlineService implements OnModuleInit {
       displayName?: unknown
       heroGender?: unknown
       jobId?: unknown
+      jobBranch?: unknown
       promoteJob?: unknown
       promoteRank?: unknown
     },
@@ -259,25 +263,38 @@ export class OnlineService implements OnModuleInit {
       if (typeof body.jobId === 'string' && STARTER_JOBS.includes(body.jobId)) {
         updates.jobId = body.jobId
       }
+      if (body.jobBranch === 0 || body.jobBranch === 1) {
+        updates.jobBranch = body.jobBranch
+      }
+      let nextGold = account.gold
+      let nextJobTier = account.jobTier
       if (body.promoteJob === true) {
         if (account.jobTier >= 4)
           throw new ConflictException('Already at Job 4')
         const goldCost = account.jobTier * 1500
-        if (account.gold < goldCost)
+        if (nextGold < goldCost)
           throw new ConflictException('Not enough gold to promote Job')
-        updates.gold = account.gold - goldCost
-        updates.jobTier = account.jobTier + 1
+        nextGold -= goldCost
+        nextJobTier = account.jobTier + 1
+        updates.gold = nextGold
+        updates.jobTier = nextJobTier
       }
       if (body.promoteRank === true) {
         const currentIdx = RANK_ORDER.indexOf(validRank(account.heroRank))
         if (currentIdx >= RANK_ORDER.length - 1)
           throw new ConflictException('Already at SSS rank')
         const nextRule = rules.promotion[currentIdx + 1]
+        const reqJob = nextRule ? rankRequiredJobTier(nextRule.rank) : 4
+        if (nextJobTier < reqJob)
+          throw new ConflictException(
+            `Requires Job ${reqJob} before promoting to rank ${nextRule?.rank ?? 'SSS'}`,
+          )
         const goldCost = (currentIdx + 1) * 1200
-        if (account.gold < goldCost)
+        if (nextGold < goldCost)
           throw new ConflictException('Not enough gold to promote rank')
-        if (nextRule && account.gold >= goldCost) {
-          updates.gold = (typeof updates.gold === 'number' ? updates.gold : account.gold) - goldCost
+        if (nextRule && nextGold >= goldCost) {
+          nextGold -= goldCost
+          updates.gold = nextGold
           updates.heroRank = nextRule.rank
         }
       }
@@ -1005,6 +1022,7 @@ class OnlineController {
       displayName?: unknown
       heroGender?: unknown
       jobId?: unknown
+      jobBranch?: unknown
       promoteJob?: unknown
       promoteRank?: unknown
     },

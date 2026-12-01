@@ -10,6 +10,7 @@ import type {
   Gender,
   HarborChatItem,
   HeroRank,
+  JobBranch,
   JobTier,
   Locale,
   OnlinePlayerSummary,
@@ -19,7 +20,14 @@ import type {
   RecruitmentPreview,
   WorldBossSnapshot,
 } from '@afk/shared-types'
-import { apiUrl, type ActivityProgress } from '@afk/shared-utils'
+import {
+  JOB_TIER_BANDS,
+  apiUrl,
+  getBaseJobTree,
+  rankRequiredJobTier,
+  resolveJobNode,
+  type ActivityProgress,
+} from '@afk/shared-utils'
 import { QUEST_LABELS, STARTER_JOBS, regions } from './hub-data'
 import {
   DEFAULT_GUARANTEE,
@@ -725,10 +733,12 @@ export class HubUI {
       } else if (form.dataset.form === 'captain') {
         event.preventDefault()
         const data = new FormData(form)
+        const rawBranch = Number(data.get('jobBranch'))
         void this.submitCaptainUpdate({
           displayName: data.get('displayName'),
           heroGender: data.get('heroGender'),
           jobId: data.get('jobId'),
+          jobBranch: rawBranch === 1 ? 1 : 0,
         })
       }
     }
@@ -1097,6 +1107,7 @@ export class HubUI {
     displayName?: unknown
     heroGender?: unknown
     jobId?: unknown
+    jobBranch?: JobBranch
     promoteJob?: boolean
     promoteRank?: boolean
   }) {
@@ -1112,11 +1123,17 @@ export class HubUI {
       )
       if (this.overlay === 'captain') this.overlay = null
       this.render()
-    } catch {
-      this.liveNotice = this.text(
-        'Không thể cập nhật (tên 2–20 ký tự hoặc chưa đủ vàng).',
-        'Update failed (name 2–20 chars or insufficient gold).',
-      )
+    } catch (error) {
+      const msg = error instanceof Error ? error.message : ''
+      this.liveNotice = msg.includes('Requires Job')
+        ? this.text(
+            'Chưa đạt bậc Job yêu cầu — hãy chuyển chức trước khi thăng hạng!',
+            msg,
+          )
+        : this.text(
+            'Không thể cập nhật (tên 2–20 ký tự hoặc chưa đủ vàng).',
+            'Update failed (name 2–20 chars or insufficient gold).',
+          )
       this.render()
     } finally {
       this.busyAction = false
@@ -1326,7 +1343,18 @@ export class HubUI {
       return
     }
     if (verb === 'promote-job') {
-      void this.submitCaptainUpdate({ promoteJob: true })
+      const branch =
+        id === '1' ? 1 : id === '0' ? 0 : undefined
+      void this.submitCaptainUpdate({
+        promoteJob: true,
+        ...(branch !== undefined ? { jobBranch: branch } : {}),
+      })
+      return
+    }
+    if (verb === 'select-branch' && (id === '0' || id === '1')) {
+      void this.submitCaptainUpdate({
+        jobBranch: id === '1' ? 1 : 0,
+      })
       return
     }
     if (verb === 'promote-rank') {
@@ -1524,7 +1552,10 @@ export class HubUI {
     const name = p?.displayName ?? t('Thuyền trưởng', 'Captain')
     const level = p?.level ?? 1
     const rank = p?.heroRank ?? 'F'
+    const jobId = p?.jobId ?? 'swordsman'
     const jobTier = p?.jobTier ?? 1
+    const jobBranch = p?.jobBranch ?? 0
+    const jobNode = resolveJobNode(jobId, jobTier, jobBranch, this.locale)
     const expVal = p?.levelExp ?? 0
     const expMax = p?.levelNext ?? 100
     const gold = p?.gold ?? acc.gold
@@ -1550,7 +1581,11 @@ export class HubUI {
       '<div class="hud-name-line"><strong>' +
       escapeHtml(name) +
       '</strong>' +
-      button('open:rank', rankTag(rank) + ' · Job ' + jobTier, 'rank-control') +
+      button(
+        'open:rank',
+        rankTag(rank) + ' · ' + escapeHtml(jobNode.title) + ' (Job ' + jobTier + ')',
+        'rank-control',
+      ) +
       '<span class="online-badge" data-online-count>' +
       (this.socketConnected
         ? t(
@@ -2179,7 +2214,7 @@ export class HubUI {
         .map((tier) =>
           gameButton(
             'job-tier:' + tier,
-            'Job ' + tier + (this.rules ? ' · ' + this.rules.jobCaps[tier] : ''),
+            'Job ' + tier + ' · ' + JOB_TIER_BANDS[tier].bandLabel,
             this.selectedJobTier === tier ? 'jade' : 'mini',
             this.selectedJobTier === tier ? 'active' : '',
           ),
@@ -2714,6 +2749,8 @@ export class HubUI {
       case 'captain': {
         const p = this.onlineProfile
         const currentJob = p?.jobId ?? 'swordsman'
+        const currentBranch = p?.jobBranch ?? 0
+        const baseTree = getBaseJobTree(currentJob)
         const currentGender: Gender = p?.heroGender ?? 'female'
         return dialog(
           t('Hồ sơ Thuyền trưởng', 'Captain Profile'),
@@ -2732,7 +2769,7 @@ export class HubUI {
             '>' +
             t('Nam', 'Male') +
             '</option></select></label><label>' +
-            t('Nghề khởi đầu', 'Starter Job') +
+            t('Nghề khởi đầu (Job 1)', 'Starter Job (Job 1)') +
             '<select name="jobId">' +
             STARTER_JOBS.map(
               (j) =>
@@ -2744,9 +2781,28 @@ export class HubUI {
                 local(j.name, this.locale) +
                 '</option>',
             ).join('') +
+            '</select></label><label>' +
+            t('Nhánh chuyển chức (Job 2 – 3 – 4)', 'Advancement Branch (Job 2 – 3 – 4)') +
+            '<select name="jobBranch">' +
+            baseTree.branches
+              .map(
+                (b) =>
+                  '<option value="' +
+                  b.branch +
+                  '"' +
+                  (currentBranch === b.branch ? ' selected' : '') +
+                  '>' +
+                  escapeHtml(b.names[this.locale]) +
+                  ' (' +
+                  b.steps.map((s) => s.names[this.locale]).join(' → ') +
+                  ')</option>',
+              )
+              .join('') +
             '</select></label><div class="hub-actions"><button type="submit" class="g-btn is-gold primary">' +
             t('Lưu hồ sơ', 'Save profile') +
-            '</button></div></form>',
+            '</button>' +
+            gameButton('open:rank', t('Mở Cây 42 Nghề & Hạng F–SSS', 'Open 42-Job Tree & Ranks'), 'jade') +
+            '</div></form>',
           close,
         )
       }
@@ -2792,9 +2848,10 @@ export class HubUI {
       }
       case 'rank':
         return dialog(
-          t('Hạng phiêu lưu', 'Adventure Rank'),
+          t('Cây Nghề Job 1–4 & Thang Hạng F–SSS', 'Job 1–4 Tree & F–SSS Ranks'),
           this.rankDetails(),
           close,
+          'is-wide',
         )
       case 'afk':
         return dialog(
@@ -3068,67 +3125,170 @@ export class HubUI {
     const p = this.onlineProfile
     const currentRank = p?.heroRank ?? 'F'
     const currentTier = p?.jobTier ?? 1
+    const currentBranch: JobBranch = p?.jobBranch ?? 0
+    const baseTree = getBaseJobTree(p?.jobId ?? 'swordsman')
+    const activeNode = resolveJobNode(
+      baseTree.id,
+      currentTier,
+      currentBranch,
+      this.locale,
+    )
     const rankIdx = this.rules.ranks.indexOf(currentRank)
+    const nextRank =
+      rankIdx < this.rules.ranks.length - 1
+        ? this.rules.ranks[rankIdx + 1]
+        : null
+    const nextRankReqTier = nextRank ? rankRequiredJobTier(nextRank) : 4
     const nextJobCost = currentTier * 1500
     const nextRankCost = (rankIdx + 1) * 1200
 
     return (
-      '<p>' +
-      t('Hạng hiện tại', 'Current rank') +
-      ' ' +
-      rankTag(currentRank) +
-      ' · Lv. ' +
-      (p?.level ?? 1) +
+      '<div class="job-tree-summary">' +
+      '<div><small>' +
+      t('Nghề hiện tại', 'Current Class') +
+      '</small><strong>' +
+      escapeHtml(activeNode.title) +
       ' · Job ' +
       currentTier +
-      '</p><div class="hub-actions">' +
+      '/4</strong><small>' +
+      t('Kỹ năng', 'Technique') +
+      ': ' +
+      escapeHtml(activeNode.technique) +
+      ' · ' +
+      t('Hạng mở khóa', 'Rank Band') +
+      ': ' +
+      JOB_TIER_BANDS[currentTier].bandLabel +
+      '</small></div>' +
+      '<div class="job-summary-right">' +
+      rankTag(currentRank) +
+      ' <span>Lv.' +
+      (p?.level ?? 1) +
+      '</span></div></div>' +
+      '<div class="hub-actions">' +
       (currentTier < 4
-        ? button(
+        ? gameButton(
             'promote-job',
             t(
               `Thăng Job ${currentTier + 1} (${this.n(nextJobCost)} Vàng)`,
-              `Promote to Job ${currentTier + 1} (${this.n(nextJobCost)} Gold)`,
+              `Promote Job ${currentTier + 1} (${this.n(nextJobCost)} Gold)`,
             ),
-            'primary',
+            'gold',
           )
         : '') +
-      (rankIdx < this.rules.ranks.length - 1
-        ? button(
+      (nextRank
+        ? gameButton(
             'promote-rank',
             t(
-              `Thăng hạng ${this.rules.ranks[rankIdx + 1]} (${this.n(nextRankCost)} Vàng)`,
-              `Promote to ${this.rules.ranks[rankIdx + 1]} (${this.n(nextRankCost)} Gold)`,
+              `Thăng hạng ${nextRank} (${this.n(nextRankCost)} Vàng · Cần Job ${nextRankReqTier})`,
+              `Promote Rank ${nextRank} (${this.n(nextRankCost)} Gold · Job ${nextRankReqTier})`,
             ),
-            'outline',
+            currentTier >= nextRankReqTier ? 'jade' : 'default',
+            currentTier < nextRankReqTier ? 'disabled' : '',
           )
         : '') +
-      '</div><ol class="rank-list">' +
+      '</div><h3 class="tree-subhead">' +
+      t(
+        `Cây Chuyển Chức · ${baseTree.names.vi} (${baseTree.role.vi})`,
+        `Job Tree · ${baseTree.names.en} (${baseTree.role.en})`,
+      ) +
+      '</h3><div class="job-tree-grid">' +
+      '<div class="job-node-card is-root' +
+      (currentTier === 1 ? ' is-current' : ' is-done') +
+      '"><header><span>Job 1</span>' +
+      rankTag('F') +
+      '–' +
+      rankTag('D') +
+      '</header><strong>' +
+      escapeHtml(baseTree.names[this.locale]) +
+      '</strong><small>' +
+      escapeHtml(baseTree.technique[this.locale]) +
+      '</small></div>' +
+      '<div class="job-branch-cols">' +
+      baseTree.branches
+        .map((br) => {
+          const isChosen = br.branch === currentBranch
+          return (
+            '<div class="job-branch-col' +
+            (isChosen ? ' is-selected-branch' : '') +
+            '"><div class="branch-head"><strong>' +
+            escapeHtml(br.names[this.locale]) +
+            '</strong>' +
+            (isChosen
+              ? '<span class="chip">' + t('Nhánh đang chọn', 'Active') + '</span>'
+              : gameButton(
+                  'select-branch:' + br.branch,
+                  t('Chọn nhánh', 'Select'),
+                  'mini',
+                )) +
+            '</div>' +
+            br.steps
+              .map((step) => {
+                const band = JOB_TIER_BANDS[step.tier]
+                const done = isChosen && currentTier >= step.tier
+                const current = isChosen && currentTier === step.tier
+                const nextHere = currentTier + 1 === step.tier
+                return (
+                  '<div class="job-node-card' +
+                  (current ? ' is-current' : done ? ' is-done' : '') +
+                  '"><header><span>Job ' +
+                  step.tier +
+                  '</span><span class="band-ranks">' +
+                  step.rankBand.map((r) => rankTag(r)).join('') +
+                  '</span></header><strong>' +
+                  escapeHtml(step.names[this.locale]) +
+                  '</strong><small>' +
+                  escapeHtml(step.technique[this.locale]) +
+                  ' · ' +
+                  this.n(band.promoteGoldCost) +
+                  ' ' +
+                  t('Vàng', 'Gold') +
+                  '</small>' +
+                  (nextHere
+                    ? gameButton(
+                        'promote-job:' + br.branch,
+                        t(
+                          `Chuyển Job ${step.tier}`,
+                          `Advance Job ${step.tier}`,
+                        ),
+                        'gold',
+                        'is-mini',
+                      )
+                    : '') +
+                  '</div>'
+                )
+              })
+              .join('') +
+            '</div>'
+          )
+        })
+        .join('') +
+      '</div></div><h3 class="tree-subhead">' +
+      t('Thang 9 Hạng Phiêu Lưu (F → SSS)', '9-Rank Progression Ladder (F → SSS)') +
+      '</h3><ol class="rank-list">' +
       this.rules.promotion
-        .map(
-          (rule) =>
-            '<li>' +
+        .map((rule, idx) => {
+          const reqTier = rankRequiredJobTier(rule.rank)
+          const reached = rankIdx >= idx
+          return (
+            '<li class="' +
+            (reached ? 'is-reached' : '') +
+            '">' +
             rankTag(rule.rank) +
             '<strong>' +
             (rule.job4Challenge
               ? t('Thử thách đặc biệt Job 4', 'Special Job 4 challenge')
               : 'Lv. ' + rule.level) +
+            ' · Job ' +
+            reqTier +
             '</strong><small>' +
             (rule.quest
-              ? t('Nhiệm vụ thăng hạng', 'Promotion quest required')
+              ? t(`Mở ở Job ${reqTier}`, `Unlocked at Job ${reqTier}`)
               : t('Hạng khởi đầu', 'Starting rank')) +
-            '</small></li>',
-        )
+            '</small></li>'
+          )
+        })
         .join('') +
-      '</ol><h3>' +
-      t('Giới hạn chiêu mộ theo Job', 'Recruitment caps by Job') +
-      '</h3><div class="cap-grid">' +
-      Object.entries(this.rules.jobCaps)
-        .map(
-          ([tier, rank]) =>
-            '<span>Job ' + tier + ' ' + rankTag(rank) + '</span>',
-        )
-        .join('') +
-      '</div>'
+      '</ol>'
     )
   }
 }
