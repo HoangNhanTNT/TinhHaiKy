@@ -30,6 +30,7 @@ var notice: Label
 var battle: Battle
 var activity_kind := ""
 var map_chapter:=0
+var voyage_region := 0
 var activity_level := 1
 var dungeon_level := 1
 var battle_page: BoxContainer
@@ -459,7 +460,7 @@ func _begin_round() -> void:
 		message = "Hãy lưu một đội hình hợp lệ để ra trận."
 		_refresh()
 		return
-	battle.begin(team,stage,false)
+	battle.begin(team,stage,false,-1,"normal")
 	_refresh()
 
 func _battle_result(victory: bool) -> void:
@@ -517,7 +518,10 @@ func _refresh() -> void:
 	resources.text = "Vàng %d · NL %d · Thể lực %d/%d" % [data.gold,data.materials,data.stamina,profile.MAPS.stamina_cap]
 	resources.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	battle_title.text = "Ải %02d  ·  Vịnh Triều Đen" % battle.stage
-	if activity_kind!="": battle_title.text="%s · %d" % [ACT_NAMES[activity_kind],activity_level]
+	if activity_kind in ["voyage", "voyage_elite"]:
+		var route := Progress.Routes.encounter(activity_kind, activity_level)
+		battle_title.text = "%s · %s" % [ACT_NAMES[activity_kind], route.stage.name]
+	elif activity_kind!="": battle_title.text="%s · %d" % [ACT_NAMES[activity_kind],activity_level]
 	elif battle.active and battle.stage < data["stage"]:
 		battle_title.text += "  ·  Quét ải"
 	hero_summary.text = "%s  ·  %s\n%s\nCấp %d  ·  Bậc %d/4\nEXP %d / %d\nKỹ năng  ·  %s\nĐội hình  ·  %d/%d" % [hero["name"], hero["gender"], Jobs.title(hero), hero["level"], active_tier, data["xp"], profile.xp_goal(), Jobs.skill(hero), profile.formations.active().size()-profile.formations.active().count(""), profile.formations.active().size()]
@@ -641,7 +645,7 @@ func _theme() -> Theme:
 	result.set_stylebox("focus", "LineEdit", _style(Color("#111c2b"), TEAL, 8))
 	return result
 
-const ACT_NAMES={"normal":"Hải trình thường","shrine":"Điện thờ","tower":"Tháp Bóng Tối","archive":"Thư viện thủy triều","elite":"Hải trình tinh anh","forge":"Điện truyền thừa","vault":"Kho vàng hải tặc"}
+const ACT_NAMES={"voyage":"Thường","voyage_elite":"Tinh anh","normal":"Hải trình thường","shrine":"Điện thờ","tower":"Tháp Bóng Tối","archive":"Thư viện thủy triều","elite":"Hải trình tinh anh","forge":"Điện truyền thừa","vault":"Kho vàng hải tặc"}
 
 func loot_label(r:Dictionary) -> String:
 	var pieces:=PackedStringArray()
@@ -655,17 +659,49 @@ func _build_activities() -> void:
 	var categories:=HFlowContainer.new()
 	box.add_child(categories)
 	if section_tab=="": section_tab="routes"
-	for pair in [["routes","Hải trình"],["tower","Tháp Bóng Tối"],["dungeons","Phó bản ngày"]]:
+	for pair in [["routes","Hải trình"],["voyages","Hải vực mới"],["tower","Tháp Bóng Tối"],["dungeons","Phó bản ngày"]]:
 		var choice:=_button(categories,pair[1],func(): section_tab=pair[0]; _show_tab("activities"))
 		if pair[0]==section_tab: choice.add_theme_color_override("font_color",GOLD)
 	var illustration:=TextureRect.new()
 	var paintings:={"routes":"meridian-harbor","tower":"blacktide-observatory","dungeons":"meridian-guild"}
-	illustration.texture=load("res://art/arenas/%s.webp" % paintings[section_tab])
+	if section_tab == "voyages":
+		illustration.texture = load(Progress.Routes.REGIONS.data[voyage_region].arena)
+	else:
+		illustration.texture=load("res://art/arenas/%s.webp" % paintings[section_tab])
 	illustration.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	illustration.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	illustration.custom_minimum_size.y=clampf(size.y*.22,64,148)
 	illustration.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	box.add_child(illustration)
+	if section_tab == "voyages":
+		var regions: Array = Progress.Routes.REGIONS.data
+		var selector := OptionButton.new()
+		box.add_child(selector)
+		for region in regions: selector.add_item(region.name)
+		selector.select(voyage_region)
+		selector.item_selected.connect(func(i): voyage_region = i; _show_tab("activities"))
+		var leader := Progress.Routes.enemy_rating(profile.data.hero, 0)
+		_label(box, "Chủ tướng %s · Thường +0–1 bậc · Tinh anh +1–3 bậc" % Progress.Routes.badge(leader), 15, GOLD)
+		for stage in regions[voyage_region].stages:
+			var kind: String = stage.kind
+			var level := int(stage.level)
+			var unlocked := profile.activity_allowed(kind, level)
+			var title := "%s · %s · %s" % [ACT_NAMES[kind], stage.name, profile.map_item(kind, level)]
+			if not unlocked:
+				var required := level - 1 if kind == "voyage" else (voyage_region + 1) * 2
+				title += "\nMở sau %s" % Progress.Routes.encounter("voyage", required).stage.name
+			elif (kind == "voyage" and level <= int(profile.data.get("voyage_cleared", 0))) or (kind == "voyage_elite" and profile.data.get("voyage_boss_wins", {}).has(str(level))):
+				title += " · Đã vượt"
+			var button := _map_button(box, kind, level, title)
+			button.disabled = button.disabled or not unlocked
+		var quest := Progress.Routes.promotion_quest(profile.data.hero)
+		if not quest.is_empty():
+			var target := Progress.Routes.encounter("voyage_elite", quest.boss)
+			var requirement := "Job 4" if quest.level == 0 else "cấp %d" % quest.level
+			_label(box, "Thi hạng %s · Đạt %s rồi hạ %s." % [quest.rank, requirement, target.region.monsters.boss], 15, MUTED)
+			if profile.data.get("voyage_promotion", "") == quest.rank:
+				_button(box, "Nhận hạng " + str(quest.rank), func(): profile.claim_voyage_promotion(); _show_tab("activities"))
+		return
 	if section_tab=="tower":
 		var cleared:=int(profile.data.get("tower_cleared",0))
 		_label(box,"Tháp Bóng Tối",24,TEAL)
@@ -734,7 +770,7 @@ func _challenge(kind:String,level:int) -> void:
 	activity_kind=kind
 	activity_level=level
 	next_round=-1
-	var difficulty:int=level if kind in ["tower","elite","shrine","normal"] else profile.TIER_UNLOCKS[level-1]+1
+	var difficulty:int=level if kind in ["tower","elite","shrine","normal","voyage","voyage_elite"] else profile.TIER_UNLOCKS[level-1]+1
 	var boss:=level%(10 if kind=="tower" else 5)==0
 	battle.begin(team,difficulty,false,1 if boss or kind=="elite" else 0,kind)
 	_show_tab("battle")

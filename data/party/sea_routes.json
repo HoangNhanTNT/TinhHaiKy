@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Rạn Vỏ Trăng",
+    "arena": "res://art/arenas/moonshell-reef.webp",
+    "monsters": {"melee":"Hải tặc khiên ngọc","diver":"Đột kích san hô","ranged":"Pháo thủ thủy triều","boss":"Vua Giáp Trăng"},
+    "stages": [
+      {"name":"Bãi Triều Ngọc","kind":"voyage","level":1,"drop_slot":0,"enemies":["melee","ranged"]},
+      {"name":"Lối Xuyên San Hô","kind":"voyage","level":2,"drop_slot":1,"enemies":["diver","melee","ranged"]},
+      {"name":"Ngai Vỏ Trăng","kind":"voyage_elite","level":1,"drop_slot":3,"enemies":["boss","diver","ranged"]}
+    ]
+  },
+  {
+    "name": "Hang Tinh Lam",
+    "arena": "res://art/arenas/azure-mine.webp",
+    "monsters": {"melee":"Vệ binh thạch anh","diver":"Trinh sát hầm sâu","ranged":"Xạ thủ tinh lam","boss":"Chúa Mạch Pha Lê"},
+    "stages": [
+      {"name":"Bến Xe Goòng","kind":"voyage","level":3,"drop_slot":0,"enemies":["diver","diver","melee"]},
+      {"name":"Mạch Sáng Ngầm","kind":"voyage","level":4,"drop_slot":2,"enemies":["melee","ranged","ranged"]},
+      {"name":"Lõi Thạch Triều","kind":"voyage_elite","level":2,"drop_slot":4,"enemies":["boss","melee","ranged","diver"]}
+    ]
+  }
+]

@@ -14,11 +14,13 @@ const Jobs = preload("res://game/jobs.gd")
 const HeroArt = preload("res://game/hero_art.gd")
 const Catalog = preload("res://game/guild/catalog.gd")
 const FIELD := Vector2(720, 326)
+const Routes = preload("res://game/sea_routes.gd")
 const QUAY = preload("res://art/arenas/blacktide-observatory.webp")
 const EMBLEMS = preload("res://art/vfx/tidal-signatures.webp")
 const JOB_EMBLEMS := {"Swordsman":0, "Fighter":1, "Mage":2, "Priest":3, "Archer":4, "Rogue":5}
 const LINE_X := [192.0, 140.0, 84.0]
 
+var arena_texture: Texture2D = QUAY
 var allies: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var effects: Array[Dictionary] = []
@@ -42,6 +44,9 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 	cutin.clear()
 	stage = stage_number
 	clock = 0.0
+	var route := Routes.encounter(activity, stage)
+	arena_texture = QUAY if route.is_empty() else load(route.region.arena)
+	var leader: Dictionary = {}
 	var used_slots := [0, 0, 0]
 	for index in heroes.size():
 		var hero: Dictionary = heroes[index]
@@ -78,10 +83,13 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			actor.still=true
 		if hero.get("character_id","player" if index==0 else "")=="player":
 			actor["is_player"] = true
+			leader = hero
 		if actor["tier"] >= 3:
 			actor["energy"] = 25.0 if actor["tier"] == 3 else 50.0
 		allies.append(actor)
 	var count := mini(5, 2 + ceili(stage / 4.0))
+	if not route.is_empty(): count = route.stage.enemies.size()
+	var scaled := activity in ["normal", "elite", "voyage", "voyage_elite"] and not leader.is_empty()
 	for index in count:
 		var boss := index == 0 and (stage % 5 == 0 if boss_override<0 else boss_override==1)
 		var ranged := index % 3 == 2
@@ -89,8 +97,24 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 		if activity=="archive": ranged=index!=1
 		if activity=="vault": diver=index!=1
 		var enemy_kind := "boss" if boss else ("ranged" if ranged else ("diver" if diver else "melee"))
+		if not route.is_empty():
+			enemy_kind = route.stage.enemies[index]
+			boss = enemy_kind == "boss"
+			ranged = enemy_kind == "ranged"
 		var scale_factor := 1.0 + (.009 if activity!="" else .093) * (stage - 1)
-		var enemy := _actor("Hộ vệ vực sâu" if boss else ("Pháp đồ" if ranged else "Hải thú"), "", "", Vector2(548 + 45 * (index % 2), 104 + (index - (count - 1) / 2.0) * 43 + 42), (160.0 if boss else 91.0) * scale_factor, (21.0 if boss else 13.0) * scale_factor, Color("#ff7889"))
+		var rating := {}
+		if scaled:
+			var elite := activity in ["elite", "voyage_elite"]
+			var offset := index % 2
+			if elite: offset = 3 if boss else 1 + offset
+			elif boss: offset = 1
+			rating = Routes.enemy_rating(leader, offset)
+			scale_factor = (1.0 + (int(leader.level) - 1) * float(Catalog.progression.level_growth)
+				+ rating.rank_index * 0.04 + rating.color_grade * 0.025 + rating.training_grade * 0.02
+				+ (int(leader.tier) - 1) * float(Catalog.progression.job_growth))
+		var enemy_name: String = "Hộ vệ vực sâu" if boss else ("Pháp đồ" if ranged else "Hải thú")
+		if not route.is_empty(): enemy_name = route.region.monsters[enemy_kind]
+		var enemy := _actor(enemy_name, "", "", Vector2(548 + 45 * (index % 2), 104 + (index - (count - 1) / 2.0) * 43 + 42), (160.0 if boss else 91.0) * scale_factor, (21.0 if boss else 13.0) * scale_factor, Color("#ff7889"))
 		enemy.merge({
 			"reach": 151.0 if ranged else 37.0,
 			"pace": 1.30,
@@ -102,8 +126,9 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			"sheet": HeroArt.enemy_sheet(enemy_kind),
 			"skill_icon": HeroArt.skill_icon("boss") if boss else null,
 		})
+		enemy.merge(rating, true)
 		enemies.append(enemy)
-	status = "Hộ vệ vực sâu" if enemies[0].enemy_kind=="boss" else "Giao chiến"
+	status = enemies[0].name if enemies[0].enemy_kind=="boss" else "Giao chiến"
 	active = true
 	for unit in allies:
 		_trait(unit,allies,enemies,"opening")
@@ -399,9 +424,9 @@ func field_transform() -> Transform2D:
 	return Transform2D(0,Vector2.ONE*k,0,(size-FIELD*k)*.5)
 
 func _draw() -> void:
-	var src:=QUAY.get_size()
+	var src:=arena_texture.get_size()
 	var crop:=size/maxf(.001,maxf(size.x/src.x,size.y/src.y))
-	draw_texture_rect_region(QUAY,Rect2(Vector2.ZERO,size),Rect2((src-crop)*.5,crop))
+	draw_texture_rect_region(arena_texture,Rect2(Vector2.ZERO,size),Rect2((src-crop)*.5,crop))
 	draw_set_transform_matrix(field_transform())
 	var font := ThemeDB.fallback_font
 	var actors := allies + enemies
@@ -517,6 +542,11 @@ func _draw_actor(actor: Dictionary, font: Font) -> void:
 
 	if actor.get("is_player", false):
 		draw_circle(draw_pos + Vector2(-23, 24), 2.5, Color("#f5cc83"), true, -1.0, true)
+	if actor.has("rank_index"):
+		var caption := Routes.badge(actor)
+		var origin := draw_pos + Vector2(-45, 45)
+		draw_string_outline(font, origin, caption, HORIZONTAL_ALIGNMENT_CENTER, 90, 11, 3, Color("#10192c"))
+		draw_string(font, origin, caption, HORIZONTAL_ALIGNMENT_CENTER, 90, 11, Color("#ffeabc"))
 	var health_color := Color("#73dfbd") if is_ally else Color("#ff7889")
 	draw_rect(Rect2(draw_pos + Vector2(-18, 22), Vector2(36, 4)), Color("#060c13"))
 	draw_rect(Rect2(draw_pos + Vector2(-18, 22), Vector2(36 * float(actor["hp"]) / actor["max_hp"], 4)), health_color)

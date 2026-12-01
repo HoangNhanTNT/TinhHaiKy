@@ -2,6 +2,8 @@
   "stamina_cap": 120,
   "regen_seconds": 300,
   "cost": {
+    "voyage": 3,
+    "voyage_elite": 6,
     "normal": 3,
     "elite": 6,
     "shrine": 5,
@@ -10,6 +12,8 @@
     "vault": 5
   },
   "limits": {
+    "voyage": 20,
+    "voyage_elite": 10,
     "normal": 20,
     "elite": 10,
     "shrine": 5,

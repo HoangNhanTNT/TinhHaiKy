@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Routes = preload("res://game/sea_routes.gd")
 const Jobs = preload("res://game/jobs.gd")
 const SAVE := "user://tinh_hai_ky.save"
 const AFK_CAP := 8 * 3600
@@ -55,6 +56,7 @@ func create_profile(hero_name: String, job: String, gender: String) -> Error:
 	return result
 
 func migrate() -> void:
+	data.hero.get_or_add("adventure_rank", data.get("adventure_rank", data.hero.get("quality", "F")))
 	data.get_or_add("grade_bag",{})
 	data.get_or_add("stamina",MAPS.stamina_cap)
 	data.get_or_add("stamina_at",now())
@@ -169,6 +171,11 @@ const TIER_UNLOCKS=[0,10,25,50,100,150,225,300,400,500]
 
 func activity_allowed(kind:String,level:int) -> bool:
 	var cleared:=int(data.get("tower_cleared",0))
+	if kind in ["voyage", "voyage_elite"]:
+		var route := Routes.encounter(kind, level)
+		if route.is_empty(): return false
+		var reached := int(data.get("voyage_cleared", 0))
+		return level <= reached + 1 if kind == "voyage" else reached >= (int(route.chapter) + 1) * 2
 	if kind=="normal": return level>=1 and level<=int(data.stage)
 	if kind=="shrine": return level>=1 and level<=22 and int(data.best_stage)>=(level-1)*3+1
 	if kind=="elite": return level>=1 and level<=44 and floori((level-1)/2.0)*3+(level-1)%2+1<=int(data.best_stage) and level<=int(data.get("elite_cleared",0))+1
@@ -183,6 +190,21 @@ func activity_loot(kind:String,level:int) -> Dictionary:
 
 func activity_reward(kind:String,level:int,participants:Array=[]) -> Dictionary:
 	if not activity_allowed(kind,level): return {}
+	if kind in ["voyage", "voyage_elite"]:
+		var backup := data.duplicate(true)
+		var quest := Routes.promotion_quest(data.hero)
+		if not spend_map(kind, level): return {}
+		var bonus := 2 if kind == "voyage_elite" else 1
+		var spoils := {"gold":(14 + level * 2) * bonus, "xp":(18 + level * 4) * bonus, "materials":2 * bonus, "gear":[]}
+		award_drop(kind, level, spoils)
+		grant(spoils, participants)
+		if kind == "voyage":
+			data.voyage_cleared = maxi(int(data.get("voyage_cleared", 0)), level)
+		else:
+			data.get_or_add("voyage_boss_wins", {})[str(level)] = true
+			if not quest.is_empty() and quest.eligible and quest.boss == level:
+				data.voyage_promotion = quest.rank
+		return spoils if crew.commit(backup).ok else {}
 	if kind=="normal": return clear_stage(participants) if level==int(data.stage) else farm_stage(level,participants)
 	var before:=data.duplicate(true)
 	if not spend_map(kind,level): return {}
@@ -192,6 +214,14 @@ func activity_reward(kind:String,level:int,participants:Array=[]) -> Dictionary:
 	if kind=="elite": data.elite_cleared=maxi(level,int(data.get("elite_cleared",0)))
 	if kind=="tower": data.tower_cleared=level
 	return reward if crew.commit(before).ok else {}
+
+func claim_voyage_promotion() -> bool:
+	var quest := Routes.promotion_quest(data.hero)
+	if quest.is_empty() or not quest.eligible or data.get("voyage_promotion", "") != quest.rank: return false
+	var before := data.duplicate(true)
+	data.hero.adventure_rank = quest.rank
+	data.erase("voyage_promotion")
+	return crew.commit(before).ok
 
 func use_activity_book(key:String) -> bool:
 	if key not in ["exp_books","rank_books"] or data.get(key,0)<1: return false
@@ -224,7 +254,7 @@ func daily_team(day:int) -> Array:
 
 func grade_up(id:String,expected:int) -> Dictionary:
 	var member:=crew.hero(id)
-	if member.is_empty() or id=="player" or expected!=int(member.get("color_grade",0)) or expected<0 or expected>=COLOR_GRADES.data.size()-1:
+	if member.is_empty() or expected!=int(member.get("color_grade",0)) or expected<0 or expected>=COLOR_GRADES.data.size()-1:
 		return {"ok":false,"message":"Bậc đồng đội đã thay đổi hoặc đạt tối đa."}
 	if not has_recipe(expected): return {"ok":false,"message":"Chưa đủ nguyên liệu của bậc này."}
 	var before:=data.duplicate(true)
@@ -270,6 +300,11 @@ func map_item(kind:String,level:int) -> String:
 	var chapter:int
 	var slot:int
 	match kind:
+		"voyage", "voyage_elite":
+			var route := Routes.encounter(kind, level)
+			if route.is_empty(): return ""
+			chapter = route.chapter
+			slot = int(route.stage.drop_slot)
 		"normal": chapter=floori((level-1)/3.0); slot=(level-1)%3
 		"elite": chapter=floori((level-1)/2.0); slot=3+(level-1)%2
 		"shrine": chapter=level-1; slot=5

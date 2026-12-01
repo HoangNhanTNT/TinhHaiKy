@@ -94,20 +94,19 @@ func comparison(after: Dictionary) -> void:
 	W.label(self,"Sinh lực    %.1f → %.1f   (%+.1f)\nTấn công   %.1f → %.1f   (%+.1f)\nLực chiến   %d → %d   (%+d)" % [before.hp,next.hp,next.hp-before.hp,before.atk,next.atk,next.atk-before.atk,C.power(h),C.power(after),delta],16,W.MINT)
 
 func levels() -> void:
-	if id!="player":
-		var grade:int=int(h.get("color_grade",0))
-		var grades:Array=profile.COLOR_GRADES.data
-		W.label(self,"Bậc đồng đội · "+str(grades[grade].name.vi),20,W.MINT)
-		if grade+1<grades.size():
-			var chapter:Dictionary=profile.MAPS.chapters[grade]
-			W.label(self,"Nguyên liệu · "+str(chapter.name),18,W.GOLD)
-			for slot in 6:
-				var item:String=chapter.items[slot]
-				var source:String="Thường" if slot<3 else ("Tinh anh" if slot<5 else "Điện thờ")
-				W.label(self,"%s · %d/1 · %s %d.%d" % [item,profile.data.grade_bag.get(item,0),source,grade+1,slot+1 if slot<3 else (slot-2 if slot<5 else 1)],15)
-			W.action(self,"Lên bậc "+str(grades[grade+1].name.vi),func():
-				var old:=C.power(h)
-				desk.finish(profile.grade_up(id,grade),old,"Đã nâng bậc đồng đội.")).disabled=not profile.has_recipe(grade)
+	var grade:int=int(h.get("color_grade",0))
+	var grades:Array=profile.COLOR_GRADES.data
+	W.label(self,"Bậc màu · "+str(grades[grade].name.vi),20,W.MINT)
+	if grade+1<grades.size():
+		var chapter:Dictionary=profile.MAPS.chapters[grade]
+		W.label(self,"Nguyên liệu · "+str(chapter.name),18,W.GOLD)
+		for slot in 6:
+			var item:String=chapter.items[slot]
+			var source:String="Thường" if slot<3 else ("Tinh anh" if slot<5 else "Điện thờ")
+			W.label(self,"%s · %d/1 · %s %d.%d" % [item,profile.data.grade_bag.get(item,0),source,grade+1,slot+1 if slot<3 else (slot-2 if slot<5 else 1)],15)
+		W.action(self,"Lên bậc "+str(grades[grade+1].name.vi),func():
+			var old:=C.power(h)
+			desk.finish(profile.grade_up(id,grade),old,"Đã nâng bậc màu.")).disabled=not profile.has_recipe(grade)
 	var xp:int=profile.data.xp if id=="player" else h.experience
 	var goal:int=profile.crew.exp_goal(h.level)
 	W.label(self,"Kinh nghiệm   %d / %d" % [xp,goal],18,W.GOLD)

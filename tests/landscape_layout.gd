@@ -67,11 +67,26 @@ func run():
 			main._show_tab(tab)
 			await settle()
 			bounds(main,tab)
-		for section in ["tower","dungeons","routes"]:
+		for section in ["tower","dungeons","routes","voyages"]:
 			main.section_tab=section
 			main._show_tab("activities")
 			await settle()
 			bounds(main,section)
+			if section == "voyages" and dims.x == 844:
+				var launch: Button
+				for button in main.content.find_children("*", "Button", true, false):
+					if button.text.begins_with("Thường · Bãi Triều Ngọc"): launch = button
+				verify(is_instance_valid(launch) and not launch.disabled, "voyage entry reachable")
+				if is_instance_valid(launch):
+					launch.pressed.emit()
+					await settle()
+					verify(main.activity_kind == "voyage" and main.battle.active, "voyage button starts encounter")
+					verify(main.battle_title.text.contains("Bãi Triều Ngọc"), "voyage battle title")
+					if "--frames" in OS.get_cmdline_user_args():
+						await RenderingServer.frame_post_draw
+						root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-voyage-reef.png"))
+					main.battle._finish(false)
+					await settle()
 		main._open_guild("","list")
 		await settle()
 		var guild=main.guild_screen
