@@ -3,7 +3,7 @@ extends Control
 signal destination(key:String)
 const Art=preload("res://game/hero_art.gd")
 const Catalog=preload("res://game/guild/catalog.gd")
-const HARBOR_ART=preload("res://art/arenas/meridian-harbor.webp")
+const HARBOR_ART=preload("res://art/arenas/starfall-port.webp")
 const INK=Color("#142836")
 const GOLD=Color("#e2bd78")
 const IVORY=Color("#fff4d7")
@@ -17,8 +17,11 @@ var ui_icons:Texture2D
 var safe_box:Rect2
 var focus_id:=""
 var hud_title:String
+var title_face:=SystemFont.new()
 
 func setup(p) -> void:
+	title_face.font_names=PackedStringArray(["Times New Roman","Noto Serif","serif"])
+	title_face.font_weight=700
 	profile=p
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui_icons=load("res://art/guild/harbor-emblems.webp")
@@ -81,7 +84,7 @@ func _process(dt:float) -> void:
 	queue_redraw()
 
 func txt(value:String,at:Vector2,width:float,pt:int,tint:Color=IVORY,align:=HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	var font:=ThemeDB.fallback_font
+	var font: Font = title_face if pt>=20 else ThemeDB.fallback_font
 	draw_string_outline(font,at,value,align,width,pt,4,Color("#132135dd"))
 	draw_string(font,at,value,align,width,pt,tint)
 
@@ -111,7 +114,7 @@ func _draw() -> void:
 		var tex:Texture2D=h.texture
 		if not tex:continue
 		var foot:Vector2=safe_box.position+safe_box.size*ANCHORS[i]
-		var extent:=minf(safe_box.size.y*.36,safe_box.size.x*.21)*(1.0 if i==0 else .76)
+		var extent:=minf(safe_box.size.y*.41,safe_box.size.x*.23)*(1.0 if i==0 else .76)
 		var dim:=tex.get_size()*extent/maxf(tex.get_width(),tex.get_height())
 		draw_set_transform(foot,0,Vector2(1,.25))
 		draw_circle(Vector2.ZERO,extent*.20,Color("#211c2c65"))
@@ -129,7 +132,7 @@ func _draw() -> void:
 	draw_texture_rect(Art.starter_texture(leader.job,leader.gender),Rect2(pr.position,Vector2(51,51)),false)
 	var x0:=pr.position+Vector2(51,20)
 	txt(hud_title,x0,pr.size.x-56,16)
-	txt("Cấp %d · %s"%[leader.level,leader.job],x0+Vector2(0,18),pr.size.x-56,12,AQUA)
+	txt("Cấp %d · Hạng %s"%[leader.level,leader.get("adventure_rank","F")],x0+Vector2(0,18),pr.size.x-56,12,AQUA)
 	var exp_width:=pr.size.x-65
 	draw_rect(Rect2(x0+Vector2(0,24),Vector2(exp_width,3)),Color("#304c57"))
 	draw_rect(Rect2(x0+Vector2(0,24),Vector2(exp_width*clampf(float(profile.data.xp)/profile.xp_goal(),0,1),3)),GOLD)
@@ -155,7 +158,8 @@ func _draw() -> void:
 		emblem(i+3,Rect2(center-Vector2.ONE*21,Vector2.ONE*42))
 		txt(["Đồng đội","Đội hình","Trang bị"][i],r.position+Vector2(0,60),r.size.x,13,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
 	var go:Rect2=handles.battle.get_rect()
-	plate(go,Color("#163b4df8"),GOLD,14)
+	plate(go,Color("#72452a"),Color("#ffe6a2"),14)
+	plate(go.grow(-4),Color("#855533"),Color("#dbad6c"),10)
 	draw_line(go.position+Vector2(16,3),go.position+Vector2(go.size.x-3,3),Color("#ffe1a1"),2)
 	emblem(0,Rect2(go.position+Vector2(4,5),Vector2(45,45)))
 	txt("Ra khơi",go.position+Vector2(51,25),go.size.x-54,21,GOLD)

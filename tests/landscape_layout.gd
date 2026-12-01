@@ -73,9 +73,18 @@ func run():
 			await settle()
 			bounds(main,section)
 			if section == "voyages" and dims.x == 844:
+				var atlas=main.content.get_child(-1)
+				atlas.markers[2].pressed.emit()
+				await settle()
+				verify(atlas.selection==2 and atlas.launch.disabled,"locked boss can be inspected")
+				atlas.markers[0].pressed.emit()
+				await settle()
+				if "--frames" in OS.get_cmdline_user_args():
+					await RenderingServer.frame_post_draw
+					root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-atlas.png"))
 				var launch: Button
 				for button in main.content.find_children("*", "Button", true, false):
-					if button.text.begins_with("Thường · Bãi Triều Ngọc"): launch = button
+					if button.name == "Challenge": launch = button
 				verify(is_instance_valid(launch) and not launch.disabled, "voyage entry reachable")
 				if is_instance_valid(launch):
 					launch.pressed.emit()

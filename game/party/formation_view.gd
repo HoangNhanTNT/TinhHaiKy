@@ -36,25 +36,25 @@ func refresh() -> void:
 		W.label(self,"Lực chiến dự kiến   %s" % profile.formations.power(draft),20,W.GOLD)
 	W.label(self,"Chọn hoặc kéo một nhân vật đến ô muốn xếp. Đội hình đã lưu có hiệu lực từ trận kế tiếp.",14,W.SOFT)
 	var field := PanelContainer.new()
-	field.add_theme_stylebox_override("panel",W.frame(Color("#12282d"),Color("#54716f"),10))
+	field.add_theme_stylebox_override("panel",W.Rim.make(Color("#1a2834"),W.GOLD.darkened(.2),6,true))
 	add_child(field)
 	var map := TextureRect.new()
 	map.texture=preload("res://art/arenas/blacktide-observatory.webp")
 	map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	map.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	map.modulate=Color(.5,.57,.63,.50)
+	map.modulate=Color(.87,.90,.92)
 	map.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	field.add_child(map)
-	var ranks:=W.column(field,3)
-	var slot := 0
-	for line in C.progression.lines:
-		W.label(ranks,line.name,16,W.MINT)
-		var row := GridContainer.new()
-		row.columns=line.y.size()
-		ranks.add_child(row)
-		for y in line.y:
-			tile(row,draft[slot],slot)
-			slot+=1
+	var ranks:=HBoxContainer.new()
+	field.add_child(ranks)
+	for index in range(C.progression.lines.size()-1,-1,-1):
+		var line:Dictionary=C.progression.lines[index]
+		var lane:=W.column(ranks,2)
+		var heading:=W.label(lane,line.name,15,W.GOLD,true)
+		heading.add_theme_constant_override("outline_size",4)
+		for row in line.y.size():
+			var slot: int = index*2+row
+			tile(lane,draft[slot],slot)
 	var actions := HFlowContainer.new()
 	add_child(actions)
 	if selected!="" and selected!="player" and selected in draft:
@@ -87,7 +87,10 @@ func tile(parent: Control,id: String,slot: int) -> void:
 	b.board=self
 	b.hero_id=id
 	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size=Vector2(110,58)
+	b.custom_minimum_size=Vector2(60,74) if slot>=0 else Vector2(110,58)
+	if slot>=0:
+		b.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
+		b.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var edge := W.SOFT.darkened(.5)
 	if id!="":
@@ -98,8 +101,9 @@ func tile(parent: Control,id: String,slot: int) -> void:
 		b.expand_icon=true
 		b.add_theme_constant_override("icon_max_width",40)
 		edge=C.tint(h.quality) if h.has("quality") else W.GOLD
-	else: b.text="Ô trống"
-	b.add_theme_stylebox_override("normal",W.frame(Color("#355653") if selected==id and id!="" else W.PANEL,W.GOLD if selected==id and id!="" else edge,7))
+	else: b.text="◇" if slot>=0 else "Ô trống"
+	b.accessibility_name=b.tooltip_text if id!="" else "Ô trống"
+	b.add_theme_stylebox_override("normal",W.Rim.make(Color("#38615be8") if selected==id and id!="" else Color("#1b29399e"),W.GOLD if selected==id and id!="" else edge,5))
 	b.pressed.connect(cell_pressed.bind(id,slot))
 	b.dropped.connect(move)
 	parent.add_child(b)

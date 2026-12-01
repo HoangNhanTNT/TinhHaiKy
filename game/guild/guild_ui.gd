@@ -198,10 +198,17 @@ func _grid() -> GridContainer:
 
 func _home() -> void:
 	heading.text = "Công Hội"
+	var spread := BoxContainer.new()
+	spread.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	spread.add_theme_constant_override("separation",8)
+	body.add_child(spread)
 	var banner := Panel.new()
+	banner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	banner.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	banner.size_flags_stretch_ratio = 1.35
 	banner.clip_contents = true
 	banner.custom_minimum_size.y = clampf(size.y*.34,118,236)
-	body.add_child(banner)
+	spread.add_child(banner)
 	var bg := TextureRect.new()
 	bg.texture = preload("res://art/guild/recruitment-banner.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -217,23 +224,33 @@ func _home() -> void:
 	band.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var copy := W.column(band, 0)
 	W.label(copy, "Bến hẹn Tinh Hải", 24, W.GOLD)
-	W.label(copy, "Dùng Lệnh Chiêu Mộ để mời đồng đội. Gặp lại đồng đội đã có sẽ nhận mảnh nâng sao.", 15)
-	selector()
+	var folio := PanelContainer.new()
+	folio.add_theme_stylebox_override("panel",W.Rim.make(Color("#202e3bee"),W.GOLD.darkened(.2),13,true))
+	folio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spread.add_child(folio)
+	var details := W.column(folio,7)
+	var adapt := func():
+		spread.vertical = size.x < 630
+		banner.custom_minimum_size.y = 162 if spread.vertical else clampf(size.y*.53,180,420)
+	resized.connect(adapt)
+	spread.tree_exiting.connect(func(): if resized.is_connected(adapt): resized.disconnect(adapt),CONNECT_ONE_SHOT)
+	adapt.call()
+	selector(details)
 	var odds:=current_odds()
 	var ticket:Dictionary=Catalog.rules.recruitment.items[item_id()]
-	W.label(body,"%s   ×%d   ·   Vàng %d" % [ticket.name,profile.guild.balance(item_id()),profile.data.gold],18,W.GOLD)
+	W.label(details,"%s   ×%d   ·   Vàng %d" % [ticket.name,profile.guild.balance(item_id()),profile.data.gold],18,W.GOLD)
 	if not policy.is_empty():
-		W.label(body,"Nghề bậc %d   ·   Giới hạn %s" % [profile.data.hero.tier,policy.caps[str(profile.data.hero.tier)]],15,W.MINT)
+		W.label(details,"Nghề bậc %d   ·   Giới hạn %s" % [profile.data.hero.tier,policy.caps[str(profile.data.hero.tier)]],15,W.MINT)
 	if not odds.is_empty():
 		var lines:=PackedStringArray()
 		var counters:Dictionary=profile.guild.state().pity_pools.get(odds.group,{})
 		for threshold in odds.floors:
 			lines.append("%s  %d/%d" % [threshold.rank,counters.get(threshold.rank,0),threshold.draws])
-		W.label(body,"Bảo hiểm   ·   "+"     ".join(lines) if not lines.is_empty() else "Bảo hiểm mở khi danh sách có phẩm chất B trở lên.",15,W.SOFT)
-	elif not policy.is_empty(): W.label(body,"Bậc nghề hiện tại chưa có nhân vật hợp lệ trong banner này.",16,W.GOLD)
-	else: W.action(body,"Tải thông tin chiêu mộ",_fetch_rates)
+		W.label(details,"Bảo hiểm   ·   "+"     ".join(lines) if not lines.is_empty() else "Bảo hiểm mở khi danh sách có phẩm chất B trở lên.",15,W.SOFT)
+	elif not policy.is_empty(): W.label(details,"Bậc nghề hiện tại chưa có nhân vật hợp lệ trong banner này.",16,W.GOLD)
+	else: W.action(details,"Tải thông tin chiêu mộ",_fetch_rates)
 	var links := HFlowContainer.new()
-	body.add_child(links)
+	details.add_child(links)
 	W.action(links, "Tỷ lệ", _show.bind("rates"))
 	W.action(links, "Sổ tay nhân vật", _show.bind("roster"))
 	W.action(links, "Đồng đội sở hữu",open_management.bind("list","","overview","home"))
@@ -335,10 +352,10 @@ func normalize_selection() -> void:
 	if not b.select_job: chosen_job=""
 	elif not b.options.has(chosen_job): chosen_job=b.options.keys().front() if not b.options.is_empty() else ""
 
-func selector() -> void:
+func selector(parent: Control) -> void:
 	if policy.is_empty(): return
 	var buttons:=HFlowContainer.new()
-	body.add_child(buttons)
+	parent.add_child(buttons)
 	for key in policy.banners:
 		W.action(buttons,policy.banners[key].name,select_banner.bind(key),banner_id==key)
 	if not policy.banners[banner_id].select_job: return
@@ -348,7 +365,7 @@ func selector() -> void:
 	jobs.add_theme_constant_override("icon_max_width",30)
 	for key in options:
 		jobs.add_icon_item(BannerArt.icon(key),Catalog.rules.recruitment.jobs[key].name)
-	body.add_child(jobs)
+	parent.add_child(jobs)
 	if not options.is_empty():
 		jobs.select(options.keys().find(chosen_job))
 		jobs.item_selected.connect(func(i): chosen_job=options.keys()[i]; _show("home"))

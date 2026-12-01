@@ -209,23 +209,30 @@ func draw_card(id: String) -> void:
 	var h:Dictionary=profile.crew.hero(id)
 	var panel:=PanelContainer.new()
 	var accent:=C.tint(h.quality) if h.has("quality") else W.GOLD
-	panel.add_theme_stylebox_override("panel",W.frame(W.PANEL.lerp(accent,.08),accent,8))
+	panel.add_theme_stylebox_override("panel",W.Rim.make(W.PANEL.lerp(accent,.10),accent,5,true))
 	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	cards.add_child(panel)
+	var scenery:=TextureRect.new()
+	scenery.texture=preload("res://art/arenas/meridian-guild.webp")
+	scenery.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	scenery.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	scenery.modulate=Color(.42,.39,.40)
+	scenery.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.add_child(scenery)
 	var row:=W.column(panel,1)
 	var badges:=PackedStringArray()
 	if h.get("is_new",false): badges.append("NEW")
 	if id in profile.formations.active(): badges.append("◆ Trong đội")
 	if profile.crew.evolvable(id): badges.append("↑ Sao")
 	if profile.crew.training(id,1).ok: badges.append("↑ Cấp")
-	W.label(row,str(h.get("quality","Nhân vật chính")),14,accent,true)
+	W.label(row,str(h.get("quality","Thuyền trưởng")),14,accent,true)
 	var picture:=TextureRect.new()
-	picture.texture=portrait(id)
+	picture.texture=load(C.all()[id].full_art_asset) if C.all().has(id) else portrait(id)
 	picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.custom_minimum_size.y=88
+	picture.custom_minimum_size.y=116
 	row.add_child(picture)
-	W.label(row,h.name,19,W.INK,true)
+	W.Rim.heading(W.label(row,h.name,19,W.INK,true))
 	W.label(row,"%s · Cấp %d" % [h.job,h.level],14,W.SOFT,true)
 	if h.has("evolution"): W.label(row,"%s %s" % [C.badge(h.evolution),C.evolution(h.evolution)],14,C.badge_color(h.evolution),true)
 	W.label(row,"%d lực chiến" % C.power(h),16,accent,true)

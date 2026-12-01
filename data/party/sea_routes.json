@@ -1,6 +1,7 @@
 [
   {
     "name": "Rạn Vỏ Trăng",
+    "chart": "res://art/arenas/moonshell-chart.webp",
     "arena": "res://art/arenas/moonshell-reef.webp",
     "monsters": {"melee":"Hải tặc khiên ngọc","diver":"Đột kích san hô","ranged":"Pháo thủ thủy triều","boss":"Vua Giáp Trăng"},
     "stages": [
@@ -11,6 +12,7 @@
   },
   {
     "name": "Hang Tinh Lam",
+    "chart": "res://art/arenas/azure-chart.webp",
     "arena": "res://art/arenas/azure-mine.webp",
     "monsters": {"melee":"Vệ binh thạch anh","diver":"Trinh sát hầm sâu","ranged":"Xạ thủ tinh lam","boss":"Chúa Mạch Pha Lê"},
     "stages": [

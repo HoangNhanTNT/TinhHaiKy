@@ -15,6 +15,9 @@ var creator_scale:=Vector2i.ZERO
 var journal:ScrollContainer
 var nav:HBoxContainer
 var section_tab:=""
+const Rim = preload("res://game/relic_frame.gd")
+const Atlas = preload("res://game/activity_atlas.gd")
+const Seal = preload("res://game/ultimate_seal.gd")
 const Frame=preload("res://game/mobile_frame.gd")
 
 const INK := Color("#e8edf5")
@@ -38,7 +41,7 @@ var battle_title: Label
 var hero_summary: Label
 var speed_button: Button
 var skill_button: Button
-var cast_button: Button
+var cast_button: Seal
 var current_tab := "battle"
 var next_round := -1.0
 var farming := false
@@ -77,9 +80,15 @@ func _process(delta: float) -> void:
 			pair[0].visible=i<battle.allies.size()
 			if pair[0].visible:
 				var actor:Dictionary=battle.allies[i]
-				pair[0].texture=actor.portrait
+				pair[2].texture=actor.portrait
+				pair[3].value=actor.energy
 				pair[0].modulate=Color.WHITE if actor.hp>0 else Color("#78818b")
 				pair[1].value=100.0*actor.hp/actor.max_hp
+	if battle_page.visible and current_tab=="battle":
+		var energy := 0.0
+		for ally in battle.allies:
+			if ally.hp > 0: energy=maxf(energy,ally.energy)
+		cast_button.update_meter(energy/100.0,battle.auto_skill)
 	cast_button.disabled = not battle.active or battle.auto_skill or not battle.allies.any(battle.ultimate_ready)
 
 func _build_shell() -> void:
@@ -98,7 +107,7 @@ func _build_shell() -> void:
 	add_child(inset)
 	inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Frame.pad(inset,8)
-	inset.resized.connect(func(): Frame.pad(inset,8))
+	inset.resized.connect(func(): Frame.pad(inset,0 if current_tab in ["activities","battle"] and is_instance_valid(battle) else 8))
 	page = _column(inset, 16)
 
 func _creator_scale() -> void:
@@ -335,6 +344,7 @@ func _build_battle() -> void:
 	command.position=Vector2(6,4)
 	_button(command,"‹ Cảng",_show_tab.bind("harbor"))
 	battle_title=_label(command,"",16,GOLD)
+	Rim.heading(battle_title)
 	battle_title.autowrap_mode=TextServer.AUTOWRAP_OFF
 	battle_title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	battle_title.add_theme_constant_override("outline_size",5)
@@ -343,9 +353,13 @@ func _build_battle() -> void:
 	battle.add_child(controls)
 	speed_button=_button(controls,"",_change_speed)
 	skill_button=_button(controls,"",_toggle_skill)
-	cast_button=_button(controls,"Tuyệt kỹ",func(): battle.cast_ready())
-	for btn in [speed_button,skill_button,cast_button]:
-		btn.add_theme_stylebox_override("normal",_style(Color("#15303fea"),GOLD.darkened(.25),14))
+	cast_button=Seal.new()
+	cast_button.glyph=HeroArt.skill_icon(profile.data.hero.job,true)
+	controls.add_child(cast_button)
+	cast_button.pressed.connect(func(): battle.cast_ready())
+	for btn in [speed_button,skill_button]:
+		btn.size_flags_vertical=Control.SIZE_SHRINK_END
+		btn.add_theme_stylebox_override("normal",Rim.make(Color("#283747"),GOLD.darkened(.16),9))
 		btn.add_theme_stylebox_override("disabled",_style(Color("#22313eda"),Color("#667b83"),14))
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
 	controls.grow_horizontal=Control.GROW_DIRECTION_BEGIN
@@ -360,31 +374,46 @@ func _build_battle() -> void:
 	strip.offset_left=8
 	strip.offset_bottom=-26
 	for i in 6:
+		var frame:=Panel.new()
+		frame.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		frame.custom_minimum_size=Vector2(38,47)
+		frame.add_theme_stylebox_override("panel",Rim.make(Color("#253340"),GOLD if i==0 else Color("#ac9877"),3))
+		strip.add_child(frame)
 		var face:=TextureRect.new()
+		frame.add_child(face)
 		face.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		face.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		face.custom_minimum_size=Vector2(36,36)
+		face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		face.offset_bottom=-6
 		face.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		strip.add_child(face)
-		var hp:=ProgressBar.new()
-		hp.show_percentage=false
-		hp.mouse_filter=Control.MOUSE_FILTER_IGNORE
-		face.add_child(hp)
-		hp.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		hp.max_value=100
-		hp.add_theme_stylebox_override("background",StyleBoxEmpty.new())
-		var meter:=StyleBoxFlat.new()
-		meter.bg_color=Color("#72dfbb")
-		hp.add_theme_stylebox_override("fill",meter)
-		hp.offset_top=-3
-		crew_badges.append([face,hp])
-	battle.resized.connect(func(): strip.visible=battle.size.x>600)
+		var hp:=_crew_meter(frame,-9,Color("#76e2be"))
+		var energy:=_crew_meter(frame,-5,Color("#ffd68b"))
+		crew_badges.append([frame,hp,face,energy])
+	battle.resized.connect(func():
+		for pair in crew_badges:
+			pair[0].custom_minimum_size=Vector2(30,39) if battle.size.x<630 else Vector2(38,47)
+		strip.visible=battle.size.x>=400)
 	hero_summary=Label.new()
 	page.add_child(hero_summary)
 	hero_summary.hide()
-	cast_button.icon=HeroArt.skill_icon(profile.data.hero.job,true)
-	cast_button.expand_icon=true
-	cast_button.add_theme_constant_override("icon_max_width",30)
+
+func _crew_meter(frame:Control, top:int, tint:Color) -> ProgressBar:
+	var bar:=ProgressBar.new()
+	bar.show_percentage=false
+	bar.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	frame.add_child(bar)
+	bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bar.offset_left=4
+	bar.offset_right=-4
+	bar.offset_top=top
+	bar.offset_bottom=top+3
+	var track:=StyleBoxFlat.new()
+	track.bg_color=Color("#14202a")
+	bar.add_theme_stylebox_override("background",track)
+	var fill:=StyleBoxFlat.new()
+	fill.bg_color=tint
+	bar.add_theme_stylebox_override("fill",fill)
+	return bar
 
 func _show_tab(tab: String) -> void:
 	current_tab = tab
@@ -393,10 +422,11 @@ func _show_tab(tab: String) -> void:
 	if tab=="harbor":
 		harbor.refresh_party()
 		return
-	top_hud.visible=tab!="battle"
-	nav.visible=tab!="battle"
+	Frame.pad(page.get_parent(),0 if tab in ["activities","battle"] else 8)
+	top_hud.visible=tab not in ["battle","activities"]
+	nav.visible=tab not in ["battle","activities"]
 	journal.scroll_vertical=0
-	journal.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED if tab=="battle" else ScrollContainer.SCROLL_MODE_AUTO
+	journal.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED if tab in ["battle","activities"] else ScrollContainer.SCROLL_MODE_AUTO
 	for i in nav.get_child_count(): nav.get_child(i).modulate=Color.WHITE if (tab=="battle" and i==0) or (tab=="activities" and i==1) else Color("#b9cbd3")
 	for child in content.get_children():
 		if child != battle_page:
@@ -528,10 +558,10 @@ func _refresh() -> void:
 	if active_tier < 4 and hero["level"] >= Jobs.PROMOTION_LEVELS[active_tier - 1]:
 		hero_summary.text += "\nCó thể chuyển chức"
 	speed_button.text = "×%d" % battle.speed
-	skill_button.text = "Tự động · %s" % ("Bật" if battle.auto_skill else "Tắt")
+	skill_button.text = "Tự động" if battle.auto_skill else "Thủ công"
 	notice.text = message
 	notice.tooltip_text=message
-	notice.visible=message!="" and current_tab!="battle"
+	notice.visible=message!="" and current_tab not in ["battle","activities"]
 
 func _change_speed() -> void:
 	battle.speed = battle.speed % 3 + 1
@@ -580,7 +610,7 @@ func _panel(parent: Control, expand := true) -> VBoxContainer:
 	var box := PanelContainer.new()
 	if expand:
 		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_stylebox_override("panel", _style(Color("#102631ed"), Color("#536565"), 6))
+	box.add_theme_stylebox_override("panel", Rim.make(Color("#182738ee"),Color("#a88961"),5,true))
 	parent.add_child(box)
 	var margin := MarginContainer.new()
 	_margins(margin, 16)
@@ -600,6 +630,7 @@ func _column(parent: Control, separation: int) -> VBoxContainer:
 func _label(parent: Control, value: String, text_size := 16, tint := INK) -> Label:
 	var label := Label.new()
 	label.text = value
+	if text_size>=20: Rim.heading(label)
 	label.add_theme_font_size_override("font_size", text_size)
 	label.add_theme_color_override("font_color", tint)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -630,10 +661,10 @@ func _theme() -> Theme:
 	var result := Theme.new()
 	result.default_font_size = 16
 	for node_type in ["Button", "OptionButton"]:
-		result.set_stylebox("normal", node_type, _style(Color("#18333e"), Color("#47616a"), 5))
-		result.set_stylebox("hover", node_type, _style(Color("#263d51"), TEAL.darkened(0.42), 8))
-		result.set_stylebox("pressed", node_type, _style(Color("#20443f"), TEAL.darkened(0.26), 8))
-		result.set_stylebox("disabled", node_type, _style(Color("#172130"), Color("#273547"), 8))
+		result.set_stylebox("normal", node_type, Rim.make(Color("#253447"),Color("#b99b6a")))
+		result.set_stylebox("hover", node_type, Rim.make(Color("#354e59"),GOLD))
+		result.set_stylebox("pressed", node_type, Rim.make(Color("#65502e"),GOLD))
+		result.set_stylebox("disabled", node_type, Rim.make(Color("#262d37"),Color("#565761")))
 		var focus := _style(Color.TRANSPARENT, GOLD, 8)
 		focus.draw_center = false
 		result.set_stylebox("focus", node_type, focus)
@@ -655,108 +686,10 @@ func loot_label(r:Dictionary) -> String:
 	return " · ".join(pieces)
 
 func _build_activities() -> void:
-	var box:=_panel(content)
-	var categories:=HFlowContainer.new()
-	box.add_child(categories)
-	if section_tab=="": section_tab="routes"
-	for pair in [["routes","Hải trình"],["voyages","Hải vực mới"],["tower","Tháp Bóng Tối"],["dungeons","Phó bản ngày"]]:
-		var choice:=_button(categories,pair[1],func(): section_tab=pair[0]; _show_tab("activities"))
-		if pair[0]==section_tab: choice.add_theme_color_override("font_color",GOLD)
-	var illustration:=TextureRect.new()
-	var paintings:={"routes":"meridian-harbor","tower":"blacktide-observatory","dungeons":"meridian-guild"}
-	if section_tab == "voyages":
-		illustration.texture = load(Progress.Routes.REGIONS.data[voyage_region].arena)
-	else:
-		illustration.texture=load("res://art/arenas/%s.webp" % paintings[section_tab])
-	illustration.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	illustration.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	illustration.custom_minimum_size.y=clampf(size.y*.22,64,148)
-	illustration.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	box.add_child(illustration)
-	if section_tab == "voyages":
-		var regions: Array = Progress.Routes.REGIONS.data
-		var selector := OptionButton.new()
-		box.add_child(selector)
-		for region in regions: selector.add_item(region.name)
-		selector.select(voyage_region)
-		selector.item_selected.connect(func(i): voyage_region = i; _show_tab("activities"))
-		var leader := Progress.Routes.enemy_rating(profile.data.hero, 0)
-		_label(box, "Chủ tướng %s · Thường +0–1 bậc · Tinh anh +1–3 bậc" % Progress.Routes.badge(leader), 15, GOLD)
-		for stage in regions[voyage_region].stages:
-			var kind: String = stage.kind
-			var level := int(stage.level)
-			var unlocked := profile.activity_allowed(kind, level)
-			var title := "%s · %s · %s" % [ACT_NAMES[kind], stage.name, profile.map_item(kind, level)]
-			if not unlocked:
-				var required := level - 1 if kind == "voyage" else (voyage_region + 1) * 2
-				title += "\nMở sau %s" % Progress.Routes.encounter("voyage", required).stage.name
-			elif (kind == "voyage" and level <= int(profile.data.get("voyage_cleared", 0))) or (kind == "voyage_elite" and profile.data.get("voyage_boss_wins", {}).has(str(level))):
-				title += " · Đã vượt"
-			var button := _map_button(box, kind, level, title)
-			button.disabled = button.disabled or not unlocked
-		var quest := Progress.Routes.promotion_quest(profile.data.hero)
-		if not quest.is_empty():
-			var target := Progress.Routes.encounter("voyage_elite", quest.boss)
-			var requirement := "Job 4" if quest.level == 0 else "cấp %d" % quest.level
-			_label(box, "Thi hạng %s · Đạt %s rồi hạ %s." % [quest.rank, requirement, target.region.monsters.boss], 15, MUTED)
-			if profile.data.get("voyage_promotion", "") == quest.rank:
-				_button(box, "Nhận hạng " + str(quest.rank), func(): profile.claim_voyage_promotion(); _show_tab("activities"))
-		return
-	if section_tab=="tower":
-		var cleared:=int(profile.data.get("tower_cleared",0))
-		_label(box,"Tháp Bóng Tối",24,TEAL)
-		_label(box,"Đã vượt %d / 500 tầng" % cleared,18)
-		if cleared<500:
-			var floor_no:=cleared+1
-			_label(box,loot_label(profile.activity_loot("tower",floor_no)),15,GOLD)
-			_button(box,("Đấu thủ lĩnh" if floor_no%10==0 else "Thách đấu")+" · Tầng %d" % floor_no,_challenge.bind("tower",floor_no))
-		return
-	if section_tab=="routes":
-		var eligible:=profile.daily_team(profile.daily_day())
-		_label(box,"Hải đồ nâng bậc",22,TEAL)
-		_label(box,"Mỗi ải thắng rơi 1 món. Lượt làm mới lúc 0h Việt Nam. Thể lực hồi 1 điểm mỗi 5 phút.",15,MUTED)
-		var chapters:=OptionButton.new()
-		box.add_child(chapters)
-		for i in profile.MAPS.chapters.size():
-			chapters.add_item("%d · %s" % [i+1,profile.MAPS.chapters[i].name])
-		chapters.select(map_chapter)
-		chapters.item_selected.connect(func(i): map_chapter=i; _show_tab("activities"))
-		for slot in 6:
-			var kind: String=["normal","normal","normal","elite","elite","shrine"][slot]
-			var level:int=map_chapter*3+slot+1 if slot<3 else (map_chapter*2+slot-2 if slot<5 else map_chapter+1)
-			var title:="%s %d.%d · %s" % [ACT_NAMES[kind],map_chapter+1,slot+1 if slot<3 else (slot-2 if slot<5 else 1),profile.map_item(kind,level)]
-			var btn:=_map_button(box,kind,level,title)
-			btn.disabled=btn.disabled or not profile.activity_allowed(kind,level) or (kind=="shrine" and eligible.is_empty())
-		return
-	var cleared:=int(profile.data.get("tower_cleared",0))
-	_label(box,"Phó bản nguyên liệu",22,TEAL)
-	var levels:=OptionButton.new()
-	box.add_child(levels)
-	for threshold in profile.TIER_UNLOCKS:
-		levels.add_item("Độ khó %d · Mở ở tầng %d" % [levels.item_count+1,threshold])
-		levels.set_item_disabled(levels.item_count-1,threshold>cleared)
-	levels.select(dungeon_level-1)
-	levels.item_selected.connect(func(i): dungeon_level=i+1; _show_tab("activities"))
-	for kind in ["archive","vault"]:
-		_map_button(box,kind,dungeon_level,ACT_NAMES[kind]+" · "+loot_label(profile.activity_loot(kind,dungeon_level)))
-	var day:=profile.daily_day()
-	var eligible:=profile.daily_team(day)
-	_label(box,"Điện truyền thừa · Phó bản ngày",21,TEAL)
-	_label(box,"Hôm nay: %s · %d tướng hợp lệ trong đội hình" % [profile.DAILY_LABEL[day],eligible.size()],16,GOLD)
-	_label(box,"T2/T5: nữ · T3/T6: vật lý · T4/T7: phép · CN: tất cả. Đổi lịch lúc 0h Việt Nam.",14,MUTED)
-	var names:=PackedStringArray()
-	for unit in eligible: names.append(unit.name)
-	_label(box,", ".join(names) if names.size()>0 else "Hãy xếp tướng phù hợp vào đội hình.",15)
-	var gate:=_map_button(box,"forge",dungeon_level,"Sách bậc · "+loot_label(profile.activity_loot("forge",dungeon_level)))
-	gate.disabled=gate.disabled or eligible.is_empty()
-	for key in ["exp_books","rank_books"]:
-		var amount:=int(profile.data.get(key,0))
-		var grade:=int(profile.data.hero.get("training_grade",0))
-		var title:="Dùng sách EXP · +100 EXP" if key=="exp_books" else "Luyện bậc %d/20 · Cần %d sách" % [grade,grade+1]
-		if key=="rank_books" and grade==20: title="Huấn luyện tối đa"
-		_button(box,title+" (%d)" % amount,_use_book.bind(key)).disabled=amount<=0 or (key=="rank_books" and (grade>=20 or amount<grade+1))
-
-	if message!="": _label(box,message,15,GOLD)
+	if section_tab == "": section_tab = "routes"
+	var atlas := Atlas.new()
+	content.add_child(atlas)
+	atlas.setup(self)
 
 func _use_book(key:String) -> void:
 	message="Đã dùng sách." if profile.use_activity_book(key) else "Chưa dùng được sách."
@@ -774,9 +707,3 @@ func _challenge(kind:String,level:int) -> void:
 	var boss:=level%(10 if kind=="tower" else 5)==0
 	battle.begin(team,difficulty,false,1 if boss or kind=="elite" else 0,kind)
 	_show_tab("battle")
-
-func _map_button(box:Control,kind:String,level:int,title:String) -> Button:
-	var button:=_button(box,"%s\n%d thể lực · còn %d/%d lượt" % [title,profile.MAPS.cost[kind],profile.map_left(kind,level),profile.MAPS.limits[kind]],_challenge.bind(kind,level))
-	button.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	button.disabled=not profile.map_ready(kind,level)
-	return button

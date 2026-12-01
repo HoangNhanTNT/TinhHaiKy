@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Rim = preload("res://game/relic_frame.gd")
 const Catalog = preload("res://game/guild/catalog.gd")
 const GOLD := Color("#f5cc83")
 const MINT := Color("#86e0d1")
@@ -20,6 +21,7 @@ static func frame(fill: Color, edge: Color, pad := 12) -> StyleBoxFlat:
 static func label(parent: Control, value: String, pt := 16, tint := INK, centered := false) -> Label:
 	var l := Label.new()
 	l.text = value
+	if pt>=20: Rim.heading(l)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", pt)
 	l.add_theme_color_override("font_color", tint)
@@ -39,9 +41,9 @@ static func action(parent: Control, title: String, callback: Callable, primary :
 	b.text = title
 	b.custom_minimum_size.y = 44
 	b.add_theme_font_size_override("font_size", 15)
-	b.add_theme_stylebox_override("normal", frame(Color("#69502e") if primary else PANEL, GOLD if primary else Color("#416372"), 9))
-	b.add_theme_stylebox_override("hover", frame(Color("#28505a"), MINT, 9))
-	b.add_theme_stylebox_override("pressed", frame(Color("#17343d"), GOLD, 9))
+	b.add_theme_stylebox_override("normal", Rim.make(Color("#78532e") if primary else Color("#24374a"), GOLD if primary else Color("#ac9368"), 9))
+	b.add_theme_stylebox_override("hover", Rim.make(Color("#375061"), GOLD, 9))
+	b.add_theme_stylebox_override("pressed", Rim.make(Color("#58462e"), GOLD, 9))
 	b.pressed.connect(callback)
 	parent.add_child(b)
 	return b
