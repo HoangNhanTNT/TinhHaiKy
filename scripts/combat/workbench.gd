@@ -84,6 +84,7 @@ func caption(parent: Control, text_value: String, font_size: int, color: Color) 
 func button(parent: Control, label: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text=label
+	b.custom_minimum_size.y=44
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
@@ -92,6 +93,7 @@ func check(parent: Control, label: String, initial: bool, action: Callable) -> C
 	var b := CheckButton.new()
 	b.text=label
 	b.button_pressed=initial
+	b.custom_minimum_size.y=44
 	b.toggled.connect(action)
 	parent.add_child(b)
 	return b
@@ -99,6 +101,7 @@ func check(parent: Control, label: String, initial: bool, action: Callable) -> C
 func menu(parent: Control, labels: Array, selection: int, action: Callable) -> OptionButton:
 	var b := OptionButton.new()
 	for label in labels: b.add_item(str(label))
+	b.custom_minimum_size.y=44
 	b.select(selection)
 	b.item_selected.connect(action)
 	parent.add_child(b)
@@ -112,6 +115,9 @@ func row(parent: Control) -> HFlowContainer:
 	return flow
 
 func build_ui() -> void:
+	var fit:=func(): preload("res://game/mobile_frame.gd").fit(get_window())
+	get_window().size_changed.connect(fit)
+	fit.call()
 	get_window().title="Tinh Hải Ký · Phòng thử chiêu" if preview else "Tinh Hải Ký · Bến Hải Đăng"
 	effects=Director.new()
 	world=Node2D.new()
@@ -140,7 +146,14 @@ func build_ui() -> void:
 	for side in ["top","bottom"]: margin.add_theme_constant_override("margin_"+side,10)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation",6)
-	margin.add_child(column)
+	var scroll:=ScrollContainer.new()
+	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	margin.add_child(scroll)
+	scroll.add_child(column)
+	column.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	column.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	margin.resized.connect(func(): preload("res://game/mobile_frame.gd").pad(margin,8))
+	preload("res://game/mobile_frame.gd").pad(margin,8)
 	var head := HBoxContainer.new()
 	column.add_child(head)
 	var headings := VBoxContainer.new()
@@ -166,6 +179,7 @@ func build_ui() -> void:
 	else:
 		ultimate=Button.new()
 		ultimate.text="Tung Nộ"
+		ultimate.custom_minimum_size.y=44
 		ultimate.pressed.connect(func(): session.command("ult",selected))
 		top.add_child(ultimate)
 		auto=check(top,"Tự tung Nộ",true,func(v): session.command("auto",int(v)))
@@ -221,7 +235,7 @@ func build_ui() -> void:
 		check(tuning,"Số",true,func(v): numbers=v)
 		check(tuning,"Rung",true,func(v): shake_on=v)
 	else:
-		var strip := HBoxContainer.new()
+		var strip := HFlowContainer.new()
 		strip.add_theme_constant_override("separation",5)
 		column.add_child(strip)
 		for i in ids.size():
@@ -233,6 +247,7 @@ func build_ui() -> void:
 	var foot := HBoxContainer.new()
 	column.add_child(foot)
 	note.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	note.text="Chọn chiêu rồi bấm Phát. Chạm sàn đấu để dời mục tiêu." if preview else "Chọn thẻ tướng để điều khiển Nộ. Chạm đối thủ để tập trung tấn công."
 	foot.add_child(note)
 	monitor.add_theme_color_override("font_color",AQUA)

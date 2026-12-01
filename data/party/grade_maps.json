@@ -1,0 +1,264 @@
+{
+  "stamina_cap": 120,
+  "regen_seconds": 300,
+  "cost": {
+    "normal": 3,
+    "elite": 6,
+    "shrine": 5,
+    "forge": 5,
+    "archive": 5,
+    "vault": 5
+  },
+  "limits": {
+    "normal": 20,
+    "elite": 10,
+    "shrine": 5,
+    "forge": 5,
+    "archive": 5,
+    "vault": 5
+  },
+  "chapters": [
+    {
+      "name": "Bãi Vỏ Ốc",
+      "items": [
+        "Mảnh Ốc Trắng",
+        "Sợi Ốc Trắng",
+        "Bột Ốc Trắng",
+        "Lõi Ốc Trắng",
+        "Ấn Ốc Trắng",
+        "Thánh tích Ốc Trắng"
+      ]
+    },
+    {
+      "name": "Rừng Rong",
+      "items": [
+        "Mảnh Rong Biếc",
+        "Sợi Rong Biếc",
+        "Bột Rong Biếc",
+        "Lõi Rong Biếc",
+        "Ấn Rong Biếc",
+        "Thánh tích Rong Biếc"
+      ]
+    },
+    {
+      "name": "Đầm Ngọc",
+      "items": [
+        "Mảnh Ngọc Đầm",
+        "Sợi Ngọc Đầm",
+        "Bột Ngọc Đầm",
+        "Lõi Ngọc Đầm",
+        "Ấn Ngọc Đầm",
+        "Thánh tích Ngọc Đầm"
+      ]
+    },
+    {
+      "name": "Ghềnh Lam",
+      "items": [
+        "Mảnh Sóng Lam",
+        "Sợi Sóng Lam",
+        "Bột Sóng Lam",
+        "Lõi Sóng Lam",
+        "Ấn Sóng Lam",
+        "Thánh tích Sóng Lam"
+      ]
+    },
+    {
+      "name": "Hang Thủy Tinh",
+      "items": [
+        "Mảnh Pha Lê",
+        "Sợi Pha Lê",
+        "Bột Pha Lê",
+        "Lõi Pha Lê",
+        "Ấn Pha Lê",
+        "Thánh tích Pha Lê"
+      ]
+    },
+    {
+      "name": "Cảng Hổ Phách",
+      "items": [
+        "Mảnh Hổ Phách",
+        "Sợi Hổ Phách",
+        "Bột Hổ Phách",
+        "Lõi Hổ Phách",
+        "Ấn Hổ Phách",
+        "Thánh tích Hổ Phách"
+      ]
+    },
+    {
+      "name": "Đảo Chuông",
+      "items": [
+        "Mảnh Ngân Chung",
+        "Sợi Ngân Chung",
+        "Bột Ngân Chung",
+        "Lõi Ngân Chung",
+        "Ấn Ngân Chung",
+        "Thánh tích Ngân Chung"
+      ]
+    },
+    {
+      "name": "Vịnh Bình Minh",
+      "items": [
+        "Mảnh Bình Minh",
+        "Sợi Bình Minh",
+        "Bột Bình Minh",
+        "Lõi Bình Minh",
+        "Ấn Bình Minh",
+        "Thánh tích Bình Minh"
+      ]
+    },
+    {
+      "name": "Đỉnh Gió",
+      "items": [
+        "Mảnh Phong Linh",
+        "Sợi Phong Linh",
+        "Bột Phong Linh",
+        "Lõi Phong Linh",
+        "Ấn Phong Linh",
+        "Thánh tích Phong Linh"
+      ]
+    },
+    {
+      "name": "Miếu Kim Ô",
+      "items": [
+        "Mảnh Kim Ô",
+        "Sợi Kim Ô",
+        "Bột Kim Ô",
+        "Lõi Kim Ô",
+        "Ấn Kim Ô",
+        "Thánh tích Kim Ô"
+      ]
+    },
+    {
+      "name": "Rạn Lửa",
+      "items": [
+        "Mảnh Hỏa San Hô",
+        "Sợi Hỏa San Hô",
+        "Bột Hỏa San Hô",
+        "Lõi Hỏa San Hô",
+        "Ấn Hỏa San Hô",
+        "Thánh tích Hỏa San Hô"
+      ]
+    },
+    {
+      "name": "Suối Dung Nham",
+      "items": [
+        "Mảnh Dung Nham",
+        "Sợi Dung Nham",
+        "Bột Dung Nham",
+        "Lõi Dung Nham",
+        "Ấn Dung Nham",
+        "Thánh tích Dung Nham"
+      ]
+    },
+    {
+      "name": "Đảo Hỏa Hồ",
+      "items": [
+        "Mảnh Hỏa Hồ",
+        "Sợi Hỏa Hồ",
+        "Bột Hỏa Hồ",
+        "Lõi Hỏa Hồ",
+        "Ấn Hỏa Hồ",
+        "Thánh tích Hỏa Hồ"
+      ]
+    },
+    {
+      "name": "Thành Diệm",
+      "items": [
+        "Mảnh Diệm Thành",
+        "Sợi Diệm Thành",
+        "Bột Diệm Thành",
+        "Lõi Diệm Thành",
+        "Ấn Diệm Thành",
+        "Thánh tích Diệm Thành"
+      ]
+    },
+    {
+      "name": "Lò Mặt Trời",
+      "items": [
+        "Mảnh Nhật Luân",
+        "Sợi Nhật Luân",
+        "Bột Nhật Luân",
+        "Lõi Nhật Luân",
+        "Ấn Nhật Luân",
+        "Thánh tích Nhật Luân"
+      ]
+    },
+    {
+      "name": "Cổng Tro",
+      "items": [
+        "Mảnh Tàn Tro",
+        "Sợi Tàn Tro",
+        "Bột Tàn Tro",
+        "Lõi Tàn Tro",
+        "Ấn Tàn Tro",
+        "Thánh tích Tàn Tro"
+      ]
+    },
+    {
+      "name": "Biển Sao",
+      "items": [
+        "Mảnh Tinh Hải",
+        "Sợi Tinh Hải",
+        "Bột Tinh Hải",
+        "Lõi Tinh Hải",
+        "Ấn Tinh Hải",
+        "Thánh tích Tinh Hải"
+      ]
+    },
+    {
+      "name": "Vực Hồng",
+      "items": [
+        "Mảnh Hồng Uyên",
+        "Sợi Hồng Uyên",
+        "Bột Hồng Uyên",
+        "Lõi Hồng Uyên",
+        "Ấn Hồng Uyên",
+        "Thánh tích Hồng Uyên"
+      ]
+    },
+    {
+      "name": "Điện Huyết Nguyệt",
+      "items": [
+        "Mảnh Huyết Nguyệt",
+        "Sợi Huyết Nguyệt",
+        "Bột Huyết Nguyệt",
+        "Lõi Huyết Nguyệt",
+        "Ấn Huyết Nguyệt",
+        "Thánh tích Huyết Nguyệt"
+      ]
+    },
+    {
+      "name": "Đảo Xích Long",
+      "items": [
+        "Mảnh Xích Long",
+        "Sợi Xích Long",
+        "Bột Xích Long",
+        "Lõi Xích Long",
+        "Ấn Xích Long",
+        "Thánh tích Xích Long"
+      ]
+    },
+    {
+      "name": "Tháp Nhật Thực",
+      "items": [
+        "Mảnh Nhật Thực",
+        "Sợi Nhật Thực",
+        "Bột Nhật Thực",
+        "Lõi Nhật Thực",
+        "Ấn Nhật Thực",
+        "Thánh tích Nhật Thực"
+      ]
+    },
+    {
+      "name": "Vực Hắc Triều",
+      "items": [
+        "Mảnh Hắc Triều",
+        "Sợi Hắc Triều",
+        "Bột Hắc Triều",
+        "Lõi Hắc Triều",
+        "Ấn Hắc Triều",
+        "Thánh tích Hắc Triều"
+      ]
+    }
+  ]
+}

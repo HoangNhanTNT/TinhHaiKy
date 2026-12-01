@@ -61,10 +61,16 @@ static func sheet_texture(job: String, gender: String) -> Texture2D:
 static func enemy_sheet(kind: String) -> Texture2D:
 	return ENEMY_SHEETS.get(kind, ENEMY_SHEETS["melee"])
 
+const GENERATED_STARTERS := {"Priest_Nam":"truc-cam","Archer_Nam":"nera","Rogue_Nam":"duong-vi","Fighter_Nữ":"mai-dang","Mage_Nữ":"yen-ha"}
+static func uses_starter_master(job: String, gender: String) -> bool:
+	return GENERATED_STARTERS.has(job+"_"+gender)
+
 static func starter_texture(job: String, gender: String) -> Texture2D:
 	if job == "Swordsman":
 		return SWORDSMAN_FEMALE if gender == "Nữ" else SWORDSMAN_MALE
 	var key := "%s_%s" % [job, gender]
+	if key=="Archer_Nam": return load("res://art/expedition/starters/archer-male.webp")
+	if GENERATED_STARTERS.has(key): return load("res://art/expedition/%s/%s.webp" % [job.to_lower(),GENERATED_STARTERS[key]])
 	if _atlas_cache.has(key):
 		return _atlas_cache[key]
 	var atlas := AtlasTexture.new()

@@ -69,7 +69,7 @@ func overview() -> void:
 	var stat_label:=W.label(self,"Sinh lực   %d      Tấn công   %.1f\nNhịp đánh   %.2f giây      Di chuyển   %d\nTầm đánh   %d" % [roundi(values.hp),values.atk,values.pace,values.speed,values.reach],17)
 	stat_label.mouse_filter=Control.MOUSE_FILTER_PASS
 	stat_label.tooltip_text="Nhịp đánh là số giây giữa hai đòn thường khi đã vào tầm. Di chuyển tính bằng đơn vị sân mỗi giây."
-	var names := {"base":"Cơ bản","level":"Level","job":"Bậc nghề","evolution":"Tiến hóa","gear":"Phụ kiện"}
+	var names := {"color_grade":"Bậc màu","base":"Cơ bản","level":"Level","job":"Bậc nghề","evolution":"Tiến hóa","gear":"Phụ kiện"}
 	var parts:=C.sources(h)
 	for source in parts:
 		if parts[source]<=0: continue
@@ -94,6 +94,20 @@ func comparison(after: Dictionary) -> void:
 	W.label(self,"Sinh lực    %.1f → %.1f   (%+.1f)\nTấn công   %.1f → %.1f   (%+.1f)\nLực chiến   %d → %d   (%+d)" % [before.hp,next.hp,next.hp-before.hp,before.atk,next.atk,next.atk-before.atk,C.power(h),C.power(after),delta],16,W.MINT)
 
 func levels() -> void:
+	if id!="player":
+		var grade:int=int(h.get("color_grade",0))
+		var grades:Array=profile.COLOR_GRADES.data
+		W.label(self,"Bậc đồng đội · "+str(grades[grade].name.vi),20,W.MINT)
+		if grade+1<grades.size():
+			var chapter:Dictionary=profile.MAPS.chapters[grade]
+			W.label(self,"Nguyên liệu · "+str(chapter.name),18,W.GOLD)
+			for slot in 6:
+				var item:String=chapter.items[slot]
+				var source:String="Thường" if slot<3 else ("Tinh anh" if slot<5 else "Điện thờ")
+				W.label(self,"%s · %d/1 · %s %d.%d" % [item,profile.data.grade_bag.get(item,0),source,grade+1,slot+1 if slot<3 else (slot-2 if slot<5 else 1)],15)
+			W.action(self,"Lên bậc "+str(grades[grade+1].name.vi),func():
+				var old:=C.power(h)
+				desk.finish(profile.grade_up(id,grade),old,"Đã nâng bậc đồng đội.")).disabled=not profile.has_recipe(grade)
 	var xp:int=profile.data.xp if id=="player" else h.experience
 	var goal:int=profile.crew.exp_goal(h.level)
 	W.label(self,"Kinh nghiệm   %d / %d" % [xp,goal],18,W.GOLD)
@@ -137,14 +151,14 @@ func evolution() -> void:
 	button.disabled=shards<cost
 	if shards<cost: W.action(self,"Đến Công Hội tìm mảnh",desk.go_guild)
 
-func skill_row(name_text: String, special: bool, description: String) -> void:
+func skill_row(name_text: String, special: bool, description: String, id := "") -> void:
 	var panel:=PanelContainer.new()
 	panel.add_theme_stylebox_override("panel",W.frame(W.PANEL,Color("#47616a")))
 	add_child(panel)
 	var row:=HBoxContainer.new()
 	panel.add_child(row)
 	var icon:=TextureRect.new()
-	icon.texture=Art.skill_icon(h.job,special)
+	icon.texture=C.skill_icon(id) if id!="" else Art.skill_icon(h.job,special)
 	icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.custom_minimum_size=Vector2(44,44)
@@ -154,6 +168,11 @@ func skill_row(name_text: String, special: bool, description: String) -> void:
 	W.label(col,description,15)
 
 func skills() -> void:
+	if C.all().has(h.get("guild_id","")):
+		for id in C.all()[h.guild_id].skills:
+			var sk:Dictionary=preload("res://data/skills/expedition.json").data[id]
+			skill_row(sk.name,sk.skill_slot==3,"%s · %.1fs · %d năng lượng\n%s" % [sk.skill_type,sk.cooldown,sk.mana_cost,sk.description],id)
+		return
 	var stats:=C.stats(h)
 	var force:=C.skill_force(stats.atk,h.tier,h.job,h.branch)
 	skill_row("Đánh thường",false,"%.1f sát thương lên địch gần nhất mỗi %.2f giây trong tầm. Hồi 25 năng lượng mỗi đòn." % [C.normal_damage(stats.atk,h.tier),stats.pace])

@@ -1,0 +1,78 @@
+extends SceneTree
+
+const Profile=preload("res://game/progress.gd")
+var failed:=0
+var count:=0
+var main
+func _initialize():
+	call_deferred("run")
+
+func settle():
+	for i in 6: await process_frame
+
+func verify(condition:bool,what:String):
+	count+=1
+	if not condition:
+		failed+=1
+		push_error(what+" at "+str(root.size))
+
+func bounds(screen:Control,description:String):
+	var viewport:=root.get_visible_rect()
+	verify(screen.size.x<=viewport.size.x+1,description+" root width")
+	for control in screen.find_children("*","Control",true,false):
+		if not control.is_visible_in_tree() or not (control is Button or control is Label): continue
+		var rect:Rect2=control.get_global_rect()
+		verify(rect.position.x>=-1 and rect.end.x<=viewport.end.x+1,description+" horizontal overflow "+control.text)
+		if control is Label and control.text.strip_edges().length()>3:
+			verify(rect.size.x>=12,description+" collapsed "+control.text)
+
+func run():
+	var path:=OS.get_temp_dir().path_join("thk-layout-%d.save"%Time.get_ticks_usec())
+	main=preload("res://game/main.tscn").instantiate()
+	main.profile=Profile.new(path)
+	main.profile.create_profile("Thuyền trưởng Hải Đăng","Mage","Nữ")
+	root.add_child(main)
+	for dims in [Vector2i(640,360),Vector2i(667,375),Vector2i(812,375),Vector2i(844,390),Vector2i(932,430),Vector2i(1180,740)]:
+		root.size=dims
+		await settle()
+		main._show_tab("battle")
+		await settle()
+		bounds(main,"campaign")
+		verify(root.get_visible_rect().encloses(main.cast_button.get_global_rect()),"ultimate on screen")
+		verify(root.get_visible_rect().encloses(main.nav.get_global_rect()),"navigation on screen")
+		if dims.x==844 and "--frames" in OS.get_cmdline_user_args():
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-landscape-hud.png"))
+		for tab in ["jobs","profile","activities"]:
+			main._show_tab(tab)
+			await settle()
+			bounds(main,tab)
+		for section in ["tower","dungeons","routes"]:
+			main.section_tab=section
+			main._show_tab("activities")
+			await settle()
+			bounds(main,section)
+		main._open_guild("","list")
+		await settle()
+		var guild=main.guild_screen
+		for view in ["crew","home","roster","job_tree","history"]:
+			guild._show(view)
+			await settle()
+			bounds(guild,view)
+		guild._leave()
+		await settle()
+	main.queue_free()
+	await settle()
+	for scene in ["res://scenes/combat/CombatArena.tscn","res://scenes/vfx/VFXPreview.tscn","res://scenes/party/CharacterLab.tscn"]:
+		var screen=load(scene).instantiate()
+		root.add_child(screen)
+		for dims in [Vector2i(640,360),Vector2i(844,390),Vector2i(932,430)]:
+			root.size=dims
+			await settle()
+			bounds(screen,scene)
+		screen.queue_free()
+		await settle()
+	for suffix in ["",".tmp",".bak"]:
+		if FileAccess.file_exists(path+suffix): DirAccess.remove_absolute(path+suffix)
+	print("LANDSCAPE checks=",count," failures=",failed)
+	quit(1 if failed else 0)

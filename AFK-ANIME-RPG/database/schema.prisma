@@ -184,12 +184,17 @@ model AfkClaim {
 }
 
 model NativeGuildJourney {
+  revision Int @default(0)
+  pityPools Json?
   id String @id @db.Char(32)
   pity Int @default(0)
   rolls NativeGuildRoll[]
 }
 
 model NativeGuildRoll {
+  banner String @default("standard")
+  chosenJob String @default("")
+  details Json?
   profileId String? @db.Char(32)
   profile NativeGuildJourney? @relation(fields: [profileId], references: [id])
   @@index([profileId])

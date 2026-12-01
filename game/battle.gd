@@ -2,6 +2,14 @@ extends Control
 
 signal resolved(victory: bool)
 
+const Motion=preload("res://game/party/skill_motion.gd")
+const Sound=preload("res://scripts/vfx/director.gd")
+const Notes={"tap":320,"chord":470,"crest":740,"chime":580}
+var spell_cache:Dictionary={}
+var notes:Dictionary={}
+var status_icons:Dictionary={}
+var channels:Array[AudioStreamPlayer]=[]
+const Techniques = preload("res://game/party/skill_runtime.gd")
 const Jobs = preload("res://game/jobs.gd")
 const HeroArt = preload("res://game/hero_art.gd")
 const Catalog = preload("res://game/guild/catalog.gd")
@@ -15,15 +23,18 @@ var allies: Array[Dictionary] = []
 var enemies: Array[Dictionary] = []
 var effects: Array[Dictionary] = []
 var vfx_sprites: Array[Dictionary] = []
+var recycled_vfx:Array[Dictionary]=[]
+var recycled_labels:Array[Dictionary]=[]
 var cutin := {}
 var status := "Đang chờ xuất trận"
 var speed := 1
 var auto_skill := true
 var active := false
+var preview_crit := false
 var stage := 1
 var clock := 0.0
 
-func begin(heroes: Array, stage_number: int, equipped: bool) -> void:
+func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1, activity := "") -> void:
 	allies.clear()
 	enemies.clear()
 	effects.clear()
@@ -42,9 +53,9 @@ func begin(heroes: Array, stage_number: int, equipped: bool) -> void:
 		var actor := _actor(hero["name"], hero["job"], hero["gender"], pos, stats.hp, stats.atk, Color(spec["color"]))
 		actor.merge({
 			"character_id":hero.get("character_id",""),
-			"reach": spec["reach"],
-			"pace": spec["pace"],
-			"speed": spec["speed"],
+			"reach": stats.reach,
+			"pace": stats.pace,
+			"speed": stats.speed,
 			"tier": hero["tier"],
 			"branch": hero["branch"],
 			"skill": Jobs.skill(hero),
@@ -52,18 +63,33 @@ func begin(heroes: Array, stage_number: int, equipped: bool) -> void:
 			"portrait": Catalog.portrait(hero.guild_id) if Catalog.all().has(hero.get("guild_id","")) else HeroArt.starter_texture(hero["job"], hero["gender"]),
 			"skill_icon": HeroArt.skill_icon(hero["job"], true),
 		})
-		if index == 0:
+		var definition:Dictionary=Catalog.all().get(hero.get("guild_id",""),{})
+		if not definition.is_empty():
+			actor.kit = definition.skills
+			actor.spell_texture=spell_texture(definition.vfx_asset)
+			actor.spell_cell=definition.vfx_cell
+			actor.still = definition.animation_config == "illustrated"
+			actor.skill = Techniques.BOOK.data[actor.kit[2]].name
+			actor.skill_icon = Catalog.skill_icon(actor.kit[2])
+			actor.ult_ready_at = float(Techniques.BOOK.data[actor.kit[2]].initial_cooldown)
+			actor.next_skill = float(Techniques.BOOK.data[actor.kit[1]].initial_cooldown)
+		elif hero.job!="Swordsman" and HeroArt.uses_starter_master(hero.job,hero.gender):
+			actor.sheet=HeroArt.starter_texture(hero.job,hero.gender)
+			actor.still=true
+		if hero.get("character_id","player" if index==0 else "")=="player":
 			actor["is_player"] = true
 		if actor["tier"] >= 3:
 			actor["energy"] = 25.0 if actor["tier"] == 3 else 50.0
 		allies.append(actor)
 	var count := mini(5, 2 + ceili(stage / 4.0))
 	for index in count:
-		var boss := index == 0 and stage % 5 == 0
+		var boss := index == 0 and (stage % 5 == 0 if boss_override<0 else boss_override==1)
 		var ranged := index % 3 == 2
 		var diver := not boss and not ranged and index % 2 == 1
+		if activity=="archive": ranged=index!=1
+		if activity=="vault": diver=index!=1
 		var enemy_kind := "boss" if boss else ("ranged" if ranged else ("diver" if diver else "melee"))
-		var scale_factor := 1.0 + 0.093 * (stage - 1)
+		var scale_factor := 1.0 + (.009 if activity!="" else .093) * (stage - 1)
 		var enemy := _actor("Hộ vệ vực sâu" if boss else ("Pháp đồ" if ranged else "Hải thú"), "", "", Vector2(548 + 45 * (index % 2), 104 + (index - (count - 1) / 2.0) * 43 + 42), (160.0 if boss else 91.0) * scale_factor, (21.0 if boss else 13.0) * scale_factor, Color("#ff7889"))
 		enemy.merge({
 			"reach": 151.0 if ranged else 37.0,
@@ -77,8 +103,10 @@ func begin(heroes: Array, stage_number: int, equipped: bool) -> void:
 			"skill_icon": HeroArt.skill_icon("boss") if boss else null,
 		})
 		enemies.append(enemy)
-	status = "Hộ vệ vực sâu" if stage % 5 == 0 else "Giao chiến"
+	status = "Hộ vệ vực sâu" if enemies[0].enemy_kind=="boss" else "Giao chiến"
 	active = true
+	for unit in allies:
+		_trait(unit,allies,enemies,"opening")
 	queue_redraw()
 
 func _spawn_position(job: String, reach: float, used_slots: Array) -> Vector2:
@@ -98,6 +126,7 @@ func _actor(unit_name: String, job: String, gender: String, pos: Vector2, hp: fl
 	return {
 		"name": unit_name, "job": job, "gender": gender, "pos": pos,
 		"hp": hp, "max_hp": hp, "atk": attack, "color": color,
+		"states":{}, "kit":[], "next_skill":0.0, "trait_ready":0.0, "still":false, "last_skill":"",
 		"cooldown": 0.45, "energy": 0.0, "shield": 0.0,
 		"anim_pose": 0, "anim_until": 0.0, "lunge_x": 0.0,
 		"flash_until": 0.0, "moving_until": 0.0,
@@ -108,10 +137,12 @@ func _process(delta: float) -> void:
 	for index in range(effects.size() - 1, -1, -1):
 		effects[index]["life"] -= dt
 		if effects[index]["life"] <= 0.0:
+			recycled_labels.append(effects[index])
 			effects.remove_at(index)
 	for index in range(vfx_sprites.size() - 1, -1, -1):
 		vfx_sprites[index]["age"] += dt
 		if vfx_sprites[index]["age"] >= vfx_sprites[index]["life"]:
+			recycled_vfx.append(vfx_sprites[index])
 			vfx_sprites.remove_at(index)
 	if not cutin.is_empty():
 		cutin["life"] -= minf(delta, 0.05)
@@ -123,6 +154,8 @@ func _process(delta: float) -> void:
 			actor["lunge_x"] = 0.0
 	if active:
 		clock += dt
+		for unit in allies+enemies:
+			if unit.hp>0: Techniques.tick(self,unit,dt)
 		_step(allies, enemies, dt, true)
 		_step(enemies, allies, dt, false)
 		if _nearest(Vector2.ZERO, enemies).is_empty():
@@ -140,34 +173,54 @@ func _finish(victory: bool) -> void:
 
 func _step(group: Array[Dictionary], opponents: Array[Dictionary], dt: float, player_side: bool) -> void:
 	for actor in group:
-		if actor["hp"] <= 0:
+		if actor.hp <= 0 or actor.states.has("stun"):
 			continue
+		if actor.hp <= actor.max_hp*.5: _trait(actor,group,opponents,"low_hp")
+		_trait(actor,group,opponents,"interval")
 		var pos: Vector2 = actor["pos"]
 		var target := _nearest(pos, opponents)
 		if target.is_empty():
 			return
-		actor["cooldown"] -= dt
+		var tempo := 1.0 + (float(Techniques.BALANCE.data.speed_change) if actor.states.has("haste") else 0.0) - (float(Techniques.BALANCE.data.speed_change) if actor.states.has("slow") else 0.0)
+		actor["cooldown"] -= dt*tempo
 		var target_pos: Vector2 = target["pos"]
 		if pos.distance_to(target_pos) > float(actor["reach"]):
-			actor["pos"] = pos.move_toward(target_pos, float(actor["speed"]) * dt)
+			actor["pos"] = pos.move_toward(target_pos, float(actor["speed"]) * dt * tempo)
 			actor["moving_until"] = clock + 0.14
 			continue
+		if not actor.kit.is_empty() and clock >= actor.next_skill:
+			var tech:Dictionary=Techniques.BOOK.data[actor.kit[1]]
+			if actor.energy >= tech.mana_cost:
+				actor.energy -= tech.mana_cost
+				actor.next_skill = clock + maxf(.5,tech.cooldown)
+				_perform(actor,tech,group,opponents)
 		if actor["cooldown"] <= 0.0:
 			actor["cooldown"] = actor["pace"]
 			actor["anim_pose"] = 2
 			actor["anim_until"] = clock + 0.32
 			actor["lunge_x"] = 10.0 if player_side else -10.0
 			var amount := Catalog.normal_damage(actor.atk,actor.tier)
-			_damage(actor, target, amount, false)
+			if actor.kit.is_empty(): _damage(actor, target, amount, false)
+			else:
+				var basic:Dictionary=Techniques.BOOK.data[actor.kit[0]]
+				if actor.energy >= basic.mana_cost:
+					actor.cooldown=maxf(actor.pace,basic.cooldown)
+					actor.energy-=basic.mana_cost
+					_perform(actor,basic,group,opponents)
 			actor["energy"] = minf(100.0, float(actor["energy"]) + 25.0)
-			if actor["energy"] >= 100.0 and (auto_skill or not player_side):
+			if ultimate_ready(actor) and (auto_skill or not player_side):
 				_cast(actor, group, opponents)
+
+func ultimate_ready(actor:Dictionary) -> bool:
+	if actor.hp<=0 or actor.states.has("stun"): return false
+	if actor.kit.is_empty(): return actor.energy>=100
+	return actor.energy>=Techniques.BOOK.data[actor.kit[2]].mana_cost and clock>=actor.ult_ready_at
 
 func cast_ready() -> void:
 	if not active:
 		return
 	for actor in allies:
-		if actor["hp"] > 0.0 and actor["energy"] >= 100.0:
+		if ultimate_ready(actor):
 			_cast(actor, allies, enemies)
 
 func _nearest(pos: Vector2, group: Array[Dictionary]) -> Dictionary:
@@ -185,7 +238,11 @@ func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Diction
 	var target := _nearest(actor["pos"], opponents)
 	if target.is_empty():
 		return
-	actor["energy"] = 0.0
+	if actor.kit.is_empty(): actor.energy=0
+	else:
+		var ult:Dictionary=Techniques.BOOK.data[actor.kit[2]]
+		actor.energy=maxf(0,actor.energy-ult.mana_cost)
+		actor.ult_ready_at=clock+maxf(.5,ult.cooldown)
 	var is_ally := not String(actor["job"]).is_empty()
 	actor["anim_pose"] = 4
 	actor["anim_until"] = clock + 0.56
@@ -200,6 +257,10 @@ func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Diction
 			"life": 1.05,
 			"total": 1.05,
 		}
+	if not actor.kit.is_empty():
+		_perform(actor,Techniques.BOOK.data[actor.kit[2]],group,opponents)
+		_trait(actor,group,opponents,"after_ultimate")
+		return
 	var tier: int = actor["tier"]
 	var branch: int = actor["branch"]
 	var job: String = actor["job"]
@@ -233,10 +294,53 @@ func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Diction
 			_heal(actor, actor, force * (0.19 if tier < 4 else 0.32))
 	_flash(actor["pos"], actor["pos"], actor["color"], actor["skill"], 0.72)
 
+func _trait(actor: Dictionary, friends: Array, foes: Array, event: String) -> void:
+	if actor.kit.is_empty() or clock < actor.trait_ready: return
+	var skill:Dictionary=Techniques.BOOK.data[actor.kit[3]]
+	if skill.trigger_event != event or actor.energy < skill.mana_cost: return
+	actor.trait_ready=clock+maxf(1.0,skill.cooldown)
+	actor.energy-=skill.mana_cost
+	_perform(actor,skill,friends,foes)
+
+func _perform(actor: Dictionary, skill: Dictionary, friends: Array, foes: Array) -> void:
+	actor.spell_texture=spell_texture(skill.vfx_asset)
+	actor.spell_cell=skill.vfx_cell
+	actor.motion=skill.animation_id
+	actor.motion_start=clock
+	if skill.skill_slot>1: _play_note(skill.get("sfx_id",""))
+	actor.anim_pose=2 if skill.skill_slot==1 else 4
+	actor.anim_until=clock+(.26 if skill.skill_slot==1 else .5)
+	Techniques.run(self,skill,actor,friends,foes)
+	if skill.skill_slot>1:
+		_flash(actor.pos,actor.pos,actor.color,skill.name,.55)
+
+func spell_texture(path:String) -> Texture2D:
+	if not spell_cache.has(path): spell_cache[path]=load(path)
+	return spell_cache[path]
+
+func _play_note(id:String) -> void:
+	if not Notes.has(id) or not is_inside_tree() or DisplayServer.get_name()=="headless": return
+	if not notes.has(id): notes[id]=Sound.tone({"frequency":Notes[id],"tail":.16,"wave":"chime"})
+	var channel:AudioStreamPlayer
+	for available in channels:
+		if not available.playing: channel=available; break
+	if not channel:
+		if channels.size()>=3: return
+		channel=AudioStreamPlayer.new()
+		channel.volume_db=-20
+		add_child(channel)
+		channels.append(channel)
+	channel.stream=notes[id]
+	channel.play()
+
 func _damage(actor: Dictionary, target: Dictionary, amount: float, special := false) -> void:
+	if preview_crit and randf()<.25: amount*=1.5
+	if actor.states.has("weaken"): amount *= 1.0-float(Techniques.BALANCE.data.attack_change)
+	if target.states.has("expose"): amount *= 1.0+float(Techniques.BALANCE.data.defense_change)
 	var absorbed := minf(float(target["shield"]), amount)
 	target["shield"] -= absorbed
 	target["hp"] = maxf(0.0, float(target["hp"]) - amount + absorbed)
+	if target.hp<=0: target.fall_time=clock
 	if clock >= float(target["anim_until"]):
 		target["anim_pose"] = 5
 		target["anim_until"] = clock + 0.28
@@ -263,8 +367,10 @@ func _spawn_vfx(actor: Dictionary, target: Dictionary, heal: bool, special: bool
 	var vscale := 0.42 if special else 0.28
 	if enemy_kind == "boss":
 		vscale = 0.50 if special else 0.34
-	vfx_sprites.append({
+	var sprite:=reuse_effect(vfx_sprites,recycled_vfx,96)
+	sprite.merge({
 		"sheet": sheet,
+		"spell_texture":actor.get("spell_texture"), "cell":actor.get("spell_cell",[]),
 		"emblem": JOB_EMBLEMS.get(job,-1) if heal or job!="Priest" else -1,
 		"from": Vector2(actor["pos"]) + Vector2(0, -14),
 		"to": Vector2(target["pos"]) + Vector2(0, -14),
@@ -275,17 +381,29 @@ func _spawn_vfx(actor: Dictionary, target: Dictionary, heal: bool, special: bool
 		"scale": vscale,
 		"flip_x": enemy_kind == "ranged",
 		"tint": Color("#88e6ff") if enemy_kind == "ranged" else Color.WHITE,
-	})
+	},true)
 
 func _flash(from: Vector2, to: Vector2, color: Color, caption: String, lifetime: float) -> void:
-	effects.append({"from": from, "to": to, "color": color, "caption": caption, "life": lifetime, "total": lifetime})
+	var label:=reuse_effect(effects,recycled_labels,64)
+	label.merge({"from": from, "to": to, "color": color, "caption": caption, "life": lifetime, "total": lifetime},true)
+
+func reuse_effect(live:Array[Dictionary],free:Array[Dictionary],limit:int) -> Dictionary:
+	var record:Dictionary={}
+	if not free.is_empty(): record=free.pop_back()
+	elif live.size()>=limit: record=live.pop_front()
+	live.append(record)
+	return record
+
+func field_transform() -> Transform2D:
+	var k:=minf(size.x/FIELD.x,size.y/FIELD.y)
+	return Transform2D(0,Vector2.ONE*k,0,(size-FIELD*k)*.5)
 
 func _draw() -> void:
-	draw_texture_rect(QUAY, Rect2(Vector2.ZERO, size), false)
-	draw_set_transform(Vector2.ZERO, 0.0, size / FIELD)
+	var src:=QUAY.get_size()
+	var crop:=size/maxf(.001,maxf(size.x/src.x,size.y/src.y))
+	draw_texture_rect_region(QUAY,Rect2(Vector2.ZERO,size),Rect2((src-crop)*.5,crop))
+	draw_set_transform_matrix(field_transform())
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(23, 28), "ĐỘI VIỄN CHINH", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#8fded9"))
-	draw_string(font, Vector2(575, 28), "QUÁI VỰC SÂU", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f39dab"))
 	var actors := allies + enemies
 	actors.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["pos"].y < b["pos"].y)
 	for actor in actors:
@@ -308,7 +426,13 @@ func _draw() -> void:
 		var dest := Rect2(center - box_size * 0.5, draw_size)
 		var vtint: Color = vfx["tint"]
 		vtint.a = (1.0 - p) * 3.5 if p > 0.72 else 1.0
-		if int(vfx["emblem"])>=0:
+		if vfx.get("spell_texture") != null:
+			var tex:Texture2D=vfx.spell_texture
+			var dim:=tex.get_size()/Vector2(7,3)
+			var source:=Rect2(Vector2(vfx.cell[0],vfx.cell[1])*dim,dim)
+			var extent:Vector2=box_size*(.53+.45*sin(p*PI))
+			draw_texture_rect_region(tex,Rect2(center-extent*.5,extent),source,vtint)
+		elif int(vfx["emblem"])>=0:
 			var tile: int = vfx["emblem"]
 			var width := box_size.x * (.52 + .16 * sin(p * PI))
 			draw_texture_rect_region(EMBLEMS, Rect2(center-Vector2.ONE*width/2,Vector2.ONE*width),Rect2(tile%3*320,floori(tile/3.0)*320,320,320),vtint)
@@ -316,7 +440,11 @@ func _draw() -> void:
 			draw_texture_rect_region(vfx["sheet"], dest, Rect2(frame * 256, 0, 256, 256), vtint)
 	if not cutin.is_empty():
 		_draw_cutin(font)
-	draw_string(font, Vector2(23, 305), "%s   /   %02ds" % [status, floori(clock)], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#c3d0e0"))
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+	var stamp:="%s · %02ds" % [status,floori(clock)]
+	var width:=minf(size.x,font.get_string_size(stamp,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x+16)
+	draw_rect(Rect2(0,size.y-22,width,22),Color("#132632dc"))
+	draw_string(font,Vector2(8,size.y-6),stamp,HORIZONTAL_ALIGNMENT_LEFT,width-12,13,Color("#f5dab4"))
 
 func _draw_cutin(font: Font) -> void:
 	var p: float = 1.0 - float(cutin["life"]) / float(cutin["total"])
@@ -336,8 +464,7 @@ func _draw_cutin(font: Font) -> void:
 	draw_string(font, Vector2(106 + slide, 77), String(cutin["skill"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.88, 0.98, 0.95, alpha))
 
 func _draw_actor(actor: Dictionary, font: Font) -> void:
-	if actor["hp"] <= 0.0:
-		return
+	if actor.hp<=0 and (not actor.has("fall_time") or clock-actor.fall_time>.4): return
 	var pos: Vector2 = actor["pos"]
 	var tint: Color = actor["color"]
 	var is_ally := not String(actor["job"]).is_empty()
@@ -356,14 +483,37 @@ func _draw_actor(actor: Dictionary, font: Font) -> void:
 	var bob := -absf(sin(clock * 14.0)) * 3.2 if frame == 1 else sin(clock * 3.6 + pos.x * 0.05) * 1.4
 	var sheet: Texture2D = actor.get("sheet")
 	if sheet != null:
-		var sprite_dim := 104.0 if is_boss else 84.0
+		var sprite_dim := (104.0 if is_boss else 84.0) * (1.13 if size.y<235 else 1.0)
 		var sprite_size := Vector2(sprite_dim, sprite_dim)
 		var feet := draw_pos + Vector2(0, 20 + bob)
 		var mod := Color(1.5, 1.5, 1.5, 1.0) if clock < float(actor["flash_until"]) else Color.WHITE
-		draw_texture_rect_region(sheet, Rect2(feet - sprite_size * Vector2(0.5, 0.94), sprite_size), Rect2(frame * 256, 0, 256, 256), mod)
+		if actor.get("still",false):
+			var dim:=sheet.get_size()
+			dim *= (sprite_dim*.92)/maxf(dim.x,dim.y)
+			draw_set_transform_matrix(field_transform()*Motion.pose(actor,clock,feet))
+			draw_texture_rect(sheet,Rect2(-dim*Vector2(.5,1),dim),false,mod)
+			draw_set_transform_matrix(field_transform())
+		else:
+			draw_texture_rect_region(sheet, Rect2(feet - sprite_size * Vector2(0.5, 0.94), sprite_size), Rect2(frame * 256, 0, 256, 256), mod)
 	else:
 		draw_circle(draw_pos, radius, tint.darkened(0.58), true, -1.0, true)
 		draw_arc(draw_pos, radius, 0, TAU, 28, tint, 1.6, true)
+
+	var shown:=0
+	for state in actor.states:
+		if shown>=3: break
+		if not Techniques.BALANCE.data.status_icons.has(state): continue
+		if not status_icons.has(state):
+			var loc:Array=Techniques.BALANCE.data.status_icons[state]
+			var tx:=AtlasTexture.new()
+			tx.atlas=load("res://art/expedition/icons/%s.webp" % loc[0])
+			var cell:=tx.atlas.get_size()/Vector2(7,9)
+			tx.region=Rect2(Vector2(loc[1],loc[2])*cell,cell)
+			status_icons[state]=tx
+		var at:=draw_pos+Vector2(-18+shown*13,-55)
+		draw_texture_rect(status_icons[state],Rect2(at,Vector2(12,12)),false)
+		draw_rect(Rect2(at+Vector2(0,12),Vector2(minf(1,actor.states[state].left/3)*12,1)),tint)
+		shown+=1
 
 	if actor.get("is_player", false):
 		draw_circle(draw_pos + Vector2(-23, 24), 2.5, Color("#f5cc83"), true, -1.0, true)

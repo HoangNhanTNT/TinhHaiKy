@@ -1,0 +1,3032 @@
+{
+  "auto": true,
+  "fights": [
+    {
+      "id": "torren",
+      "rank": "F",
+      "seconds": 5.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "torren",
+      "rank": "F",
+      "seconds": 8.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "torren",
+      "rank": "F",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "van-kieu",
+      "rank": "E",
+      "seconds": 5.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "van-kieu",
+      "rank": "E",
+      "seconds": 9.4,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "van-kieu",
+      "rank": "E",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "to-hanh",
+      "rank": "D",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "to-hanh",
+      "rank": "D",
+      "seconds": 7.4,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "to-hanh",
+      "rank": "D",
+      "seconds": 4.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tuong-vi",
+      "rank": "C",
+      "seconds": 5.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tuong-vi",
+      "rank": "C",
+      "seconds": 8.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tuong-vi",
+      "rank": "C",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "bach-nghi",
+      "rank": "C",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bach-nghi",
+      "rank": "C",
+      "seconds": 13.25,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bach-nghi",
+      "rank": "C",
+      "seconds": 6.1,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "yen-dan",
+      "rank": "B",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "yen-dan",
+      "rank": "B",
+      "seconds": 7.6,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "yen-dan",
+      "rank": "B",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thanh-lieu",
+      "rank": "C",
+      "seconds": 5.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thanh-lieu",
+      "rank": "C",
+      "seconds": 9.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thanh-lieu",
+      "rank": "C",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hung-nham",
+      "rank": "C",
+      "seconds": 6.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hung-nham",
+      "rank": "C",
+      "seconds": 11.45,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hung-nham",
+      "rank": "C",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "chieu-minh",
+      "rank": "B",
+      "seconds": 7.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "chieu-minh",
+      "rank": "B",
+      "seconds": 12.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "chieu-minh",
+      "rank": "B",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nguyet-sa",
+      "rank": "A",
+      "seconds": 5.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nguyet-sa",
+      "rank": "A",
+      "seconds": 13.9,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "nguyet-sa",
+      "rank": "A",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "khai-tung",
+      "rank": "A",
+      "seconds": 6.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "khai-tung",
+      "rank": "A",
+      "seconds": 10.1,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "khai-tung",
+      "rank": "A",
+      "seconds": 6.1,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hong-loan",
+      "rank": "S",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hong-loan",
+      "rank": "S",
+      "seconds": 20.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hong-loan",
+      "rank": "S",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tich-lam",
+      "rank": "A",
+      "seconds": 4.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tich-lam",
+      "rank": "A",
+      "seconds": 5.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tich-lam",
+      "rank": "A",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tan-hao",
+      "rank": "A",
+      "seconds": 8.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tan-hao",
+      "rank": "A",
+      "seconds": 12.85,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tan-hao",
+      "rank": "A",
+      "seconds": 6.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tieu-dao",
+      "rank": "S",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tieu-dao",
+      "rank": "S",
+      "seconds": 15.4,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tieu-dao",
+      "rank": "S",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lien-hoa",
+      "rank": "SS",
+      "seconds": 4.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lien-hoa",
+      "rank": "SS",
+      "seconds": 6.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lien-hoa",
+      "rank": "SS",
+      "seconds": 7.4,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "dong-quan",
+      "rank": "SS",
+      "seconds": 6.65,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "dong-quan",
+      "rank": "SS",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "dong-quan",
+      "rank": "SS",
+      "seconds": 8.25,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "minh-tue",
+      "rank": "SSS",
+      "seconds": 4.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "minh-tue",
+      "rank": "SSS",
+      "seconds": 11.05,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "minh-tue",
+      "rank": "SSS",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "huyen-nga",
+      "rank": "SS",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "huyen-nga",
+      "rank": "SS",
+      "seconds": 8.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "huyen-nga",
+      "rank": "SS",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lac-vien",
+      "rank": "SS",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lac-vien",
+      "rank": "SS",
+      "seconds": 9.4,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lac-vien",
+      "rank": "SS",
+      "seconds": 6.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thanh-suong",
+      "rank": "SSS",
+      "seconds": 4.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thanh-suong",
+      "rank": "SSS",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thanh-suong",
+      "rank": "SSS",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "mai-dang",
+      "rank": "F",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "mai-dang",
+      "rank": "F",
+      "seconds": 9.4,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "mai-dang",
+      "rank": "F",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "ngan-chau",
+      "rank": "E",
+      "seconds": 7.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "ngan-chau",
+      "rank": "E",
+      "seconds": 11.15,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "ngan-chau",
+      "rank": "E",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kael",
+      "rank": "D",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kael",
+      "rank": "D",
+      "seconds": 7.5,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kael",
+      "rank": "D",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "bich-sam",
+      "rank": "C",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bich-sam",
+      "rank": "C",
+      "seconds": 9.55,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bich-sam",
+      "rank": "C",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kinh-vu",
+      "rank": "C",
+      "seconds": 5.3,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kinh-vu",
+      "rank": "C",
+      "seconds": 8.55,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kinh-vu",
+      "rank": "C",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hanh-van",
+      "rank": "B",
+      "seconds": 4.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hanh-van",
+      "rank": "B",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hanh-van",
+      "rank": "B",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "yen-phi",
+      "rank": "C",
+      "seconds": 5.3,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "yen-phi",
+      "rank": "C",
+      "seconds": 7.5,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "yen-phi",
+      "rank": "C",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "khuong-hai",
+      "rank": "C",
+      "seconds": 5.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "khuong-hai",
+      "rank": "C",
+      "seconds": 14.0,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "khuong-hai",
+      "rank": "C",
+      "seconds": 6.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thu-mien",
+      "rank": "B",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thu-mien",
+      "rank": "B",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thu-mien",
+      "rank": "B",
+      "seconds": 6.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tu-lien",
+      "rank": "A",
+      "seconds": 3.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tu-lien",
+      "rank": "A",
+      "seconds": 5.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tu-lien",
+      "rank": "A",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "du-muc",
+      "rank": "A",
+      "seconds": 6.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "du-muc",
+      "rank": "A",
+      "seconds": 10.65,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "du-muc",
+      "rank": "A",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "han-anh",
+      "rank": "S",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "han-anh",
+      "rank": "S",
+      "seconds": 7.5,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "han-anh",
+      "rank": "S",
+      "seconds": 5.85,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tinh-di",
+      "rank": "A",
+      "seconds": 3.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tinh-di",
+      "rank": "A",
+      "seconds": 6.55,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tinh-di",
+      "rank": "A",
+      "seconds": 6.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kieu-nham",
+      "rank": "A",
+      "seconds": 6.35,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kieu-nham",
+      "rank": "A",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kieu-nham",
+      "rank": "A",
+      "seconds": 6.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "moc-lan",
+      "rank": "S",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "moc-lan",
+      "rank": "S",
+      "seconds": 5.6,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "moc-lan",
+      "rank": "S",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "phuong-y",
+      "rank": "SS",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "phuong-y",
+      "rank": "SS",
+      "seconds": 6.55,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "phuong-y",
+      "rank": "SS",
+      "seconds": 6.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "truc-phong",
+      "rank": "SS",
+      "seconds": 5.55,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "truc-phong",
+      "rank": "SS",
+      "seconds": 7.5,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "truc-phong",
+      "rank": "SS",
+      "seconds": 6.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thai-am",
+      "rank": "SSS",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thai-am",
+      "rank": "SSS",
+      "seconds": 7.5,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thai-am",
+      "rank": "SSS",
+      "seconds": 6.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nhan-chi",
+      "rank": "SS",
+      "seconds": 4.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nhan-chi",
+      "rank": "SS",
+      "seconds": 6.55,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nhan-chi",
+      "rank": "SS",
+      "seconds": 6.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hoang-son",
+      "rank": "SS",
+      "seconds": 7.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hoang-son",
+      "rank": "SS",
+      "seconds": 10.35,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hoang-son",
+      "rank": "SS",
+      "seconds": 6.1,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hai-tran",
+      "rank": "SSS",
+      "seconds": 3.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hai-tran",
+      "rank": "SSS",
+      "seconds": 5.9,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hai-tran",
+      "rank": "SSS",
+      "seconds": 10.15,
+      "stage": 15,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "yen-ha",
+      "rank": "F",
+      "seconds": 5.6,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "yen-ha",
+      "rank": "F",
+      "seconds": 10.6,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "yen-ha",
+      "rank": "F",
+      "seconds": 5.4,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "cam-giang",
+      "rank": "E",
+      "seconds": 6.45,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "cam-giang",
+      "rank": "E",
+      "seconds": 9.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "cam-giang",
+      "rank": "E",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thien-ca",
+      "rank": "D",
+      "seconds": 6.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thien-ca",
+      "rank": "D",
+      "seconds": 6.95,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thien-ca",
+      "rank": "D",
+      "seconds": 5.25,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "luu-dan",
+      "rank": "C",
+      "seconds": 5.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "luu-dan",
+      "rank": "C",
+      "seconds": 7.65,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "luu-dan",
+      "rank": "C",
+      "seconds": 6.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "dam-vu",
+      "rank": "C",
+      "seconds": 5.6,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "dam-vu",
+      "rank": "C",
+      "seconds": 7.5,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "dam-vu",
+      "rank": "C",
+      "seconds": 5.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "orin",
+      "rank": "B",
+      "seconds": 5.6,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "orin",
+      "rank": "B",
+      "seconds": 8.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "orin",
+      "rank": "B",
+      "seconds": 5.85,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "bich-tuyet",
+      "rank": "C",
+      "seconds": 4.45,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bich-tuyet",
+      "rank": "C",
+      "seconds": 7.25,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bich-tuyet",
+      "rank": "C",
+      "seconds": 5.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lam-nghi-thuat-si",
+      "rank": "C",
+      "seconds": 5.65,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lam-nghi-thuat-si",
+      "rank": "C",
+      "seconds": 6.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lam-nghi-thuat-si",
+      "rank": "C",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "ngoc-co",
+      "rank": "B",
+      "seconds": 6.2,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "ngoc-co",
+      "rank": "B",
+      "seconds": 6.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "ngoc-co",
+      "rank": "B",
+      "seconds": 5.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "man-da",
+      "rank": "A",
+      "seconds": 4.35,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "man-da",
+      "rank": "A",
+      "seconds": 5.6,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "man-da",
+      "rank": "A",
+      "seconds": 6.15,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thanh-uyen",
+      "rank": "A",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thanh-uyen",
+      "rank": "A",
+      "seconds": 13.25,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "thanh-uyen",
+      "rank": "A",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "an-tra",
+      "rank": "S",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "an-tra",
+      "rank": "S",
+      "seconds": 10.05,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "an-tra",
+      "rank": "S",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "moc-khe",
+      "rank": "A",
+      "seconds": 4.35,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "moc-khe",
+      "rank": "A",
+      "seconds": 9.35,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "moc-khe",
+      "rank": "A",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hac-nghiem",
+      "rank": "A",
+      "seconds": 4.6,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hac-nghiem",
+      "rank": "A",
+      "seconds": 8.45,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hac-nghiem",
+      "rank": "A",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tuyen-co",
+      "rank": "S",
+      "seconds": 6.1,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tuyen-co",
+      "rank": "S",
+      "seconds": 9.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tuyen-co",
+      "rank": "S",
+      "seconds": 5.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tinh-la",
+      "rank": "SS",
+      "seconds": 4.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tinh-la",
+      "rank": "SS",
+      "seconds": 11.85,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "tinh-la",
+      "rank": "SS",
+      "seconds": 5.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "bach-trieu",
+      "rank": "SS",
+      "seconds": 7.5,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bach-trieu",
+      "rank": "SS",
+      "seconds": 12.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "bach-trieu",
+      "rank": "SS",
+      "seconds": 6.25,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "uyen-thi",
+      "rank": "SSS",
+      "seconds": 5.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "uyen-thi",
+      "rank": "SSS",
+      "seconds": 10.6,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "uyen-thi",
+      "rank": "SSS",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hu-lam",
+      "rank": "SS",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hu-lam",
+      "rank": "SS",
+      "seconds": 11.85,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "hu-lam",
+      "rank": "SS",
+      "seconds": 6.55,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "vo-tran",
+      "rank": "SS",
+      "seconds": 3.1,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "vo-tran",
+      "rank": "SS",
+      "seconds": 7.55,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "vo-tran",
+      "rank": "SS",
+      "seconds": 5.9,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lieu-my",
+      "rank": "SSS",
+      "seconds": 5.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lieu-my",
+      "rank": "SSS",
+      "seconds": 13.1,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "lieu-my",
+      "rank": "SSS",
+      "seconds": 5.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "an-nhi",
+      "rank": "F",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "an-nhi",
+      "rank": "F",
+      "seconds": 7.8,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "an-nhi",
+      "rank": "F",
+      "seconds": 5.45,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "truc-cam",
+      "rank": "E",
+      "seconds": 7.5,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "truc-cam",
+      "rank": "E",
+      "seconds": 7.65,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "truc-cam",
+      "rank": "E",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sen-hong",
+      "rank": "D",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "sen-hong",
+      "rank": "D",
+      "seconds": 7.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sen-hong",
+      "rank": "D",
+      "seconds": 5.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "san-diep",
+      "rank": "C",
+      "seconds": 8.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "san-diep",
+      "rank": "C",
+      "seconds": 10.4,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "san-diep",
+      "rank": "C",
+      "seconds": 6.1,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "giac-hai",
+      "rank": "C",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "giac-hai",
+      "rank": "C",
+      "seconds": 9.65,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "giac-hai",
+      "rank": "C",
+      "seconds": 6.1,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nhu-y",
+      "rank": "B",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nhu-y",
+      "rank": "B",
+      "seconds": 7.8,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nhu-y",
+      "rank": "B",
+      "seconds": 5.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "cam-duong",
+      "rank": "C",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "cam-duong",
+      "rank": "C",
+      "seconds": 8.35,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "cam-duong",
+      "rank": "C",
+      "seconds": 5.7,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "dam-vinh",
+      "rank": "C",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "dam-vinh",
+      "rank": "C",
+      "seconds": 9.1,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "dam-vinh",
+      "rank": "C",
+      "seconds": 6.35,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nguyet-nhi",
+      "rank": "B",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nguyet-nhi",
+      "rank": "B",
+      "seconds": 7.8,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nguyet-nhi",
+      "rank": "B",
+      "seconds": 5.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lyra",
+      "rank": "A",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lyra",
+      "rank": "A",
+      "seconds": 11.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lyra",
+      "rank": "A",
+      "seconds": 6.25,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thien-an",
+      "rank": "A",
+      "seconds": 8.5,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thien-an",
+      "rank": "A",
+      "seconds": 12.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thien-an",
+      "rank": "A",
+      "seconds": 6.35,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hanh-nguyen",
+      "rank": "S",
+      "seconds": 7.2,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hanh-nguyen",
+      "rank": "S",
+      "seconds": 8.95,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hanh-nguyen",
+      "rank": "S",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "linh-to",
+      "rank": "A",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "linh-to",
+      "rank": "A",
+      "seconds": 17.95,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "linh-to",
+      "rank": "A",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "vien-minh",
+      "rank": "A",
+      "seconds": 7.3,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "vien-minh",
+      "rank": "A",
+      "seconds": 11.45,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "vien-minh",
+      "rank": "A",
+      "seconds": 6.4,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tu-dung",
+      "rank": "S",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tu-dung",
+      "rank": "S",
+      "seconds": 7.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tu-dung",
+      "rank": "S",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kim-lien",
+      "rank": "SS",
+      "seconds": 8.4,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kim-lien",
+      "rank": "SS",
+      "seconds": 15.0,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kim-lien",
+      "rank": "SS",
+      "seconds": 7.45,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "bao-dinh",
+      "rank": "SS",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "bao-dinh",
+      "rank": "SS",
+      "seconds": 40.85,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "bao-dinh",
+      "rank": "SS",
+      "seconds": 6.5,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nhac-khue",
+      "rank": "SSS",
+      "seconds": 8.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nhac-khue",
+      "rank": "SSS",
+      "seconds": 7.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nhac-khue",
+      "rank": "SSS",
+      "seconds": 5.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sao-mai",
+      "rank": "SS",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "sao-mai",
+      "rank": "SS",
+      "seconds": 14.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sao-mai",
+      "rank": "SS",
+      "seconds": 6.45,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "da-huy",
+      "rank": "SS",
+      "seconds": 9.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "da-huy",
+      "rank": "SS",
+      "seconds": 39.9,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "da-huy",
+      "rank": "SS",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "phu-van",
+      "rank": "SSS",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "phu-van",
+      "rank": "SSS",
+      "seconds": 8.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "phu-van",
+      "rank": "SSS",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kha-yen",
+      "rank": "F",
+      "seconds": 4.25,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kha-yen",
+      "rank": "F",
+      "seconds": 6.95,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "kha-yen",
+      "rank": "F",
+      "seconds": 5.15,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nera",
+      "rank": "E",
+      "seconds": 7.5,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nera",
+      "rank": "E",
+      "seconds": 7.3,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nera",
+      "rank": "E",
+      "seconds": 5.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "luc-truc",
+      "rank": "D",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "luc-truc",
+      "rank": "D",
+      "seconds": 7.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "luc-truc",
+      "rank": "D",
+      "seconds": 4.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tu-anh",
+      "rank": "C",
+      "seconds": 3.8,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tu-anh",
+      "rank": "C",
+      "seconds": 6.95,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tu-anh",
+      "rank": "C",
+      "seconds": 5.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "trieu-nguyen",
+      "rank": "C",
+      "seconds": 7.8,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "trieu-nguyen",
+      "rank": "C",
+      "seconds": 6.75,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "trieu-nguyen",
+      "rank": "C",
+      "seconds": 5.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "yen-thao",
+      "rank": "B",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "yen-thao",
+      "rank": "B",
+      "seconds": 10.3,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "yen-thao",
+      "rank": "B",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "mien-du",
+      "rank": "C",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "mien-du",
+      "rank": "C",
+      "seconds": 12.35,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "mien-du",
+      "rank": "C",
+      "seconds": 5.7,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "khai-binh",
+      "rank": "C",
+      "seconds": 4.8,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "khai-binh",
+      "rank": "C",
+      "seconds": 6.75,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "khai-binh",
+      "rank": "C",
+      "seconds": 5.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tung-lan",
+      "rank": "B",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tung-lan",
+      "rank": "B",
+      "seconds": 8.95,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tung-lan",
+      "rank": "B",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hai-duong",
+      "rank": "A",
+      "seconds": 4.25,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hai-duong",
+      "rank": "A",
+      "seconds": 6.95,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "hai-duong",
+      "rank": "A",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "liem-son",
+      "rank": "A",
+      "seconds": 5.5,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "liem-son",
+      "rank": "A",
+      "seconds": 12.85,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "liem-son",
+      "rank": "A",
+      "seconds": 5.9,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thi-nhan",
+      "rank": "S",
+      "seconds": 6.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thi-nhan",
+      "rank": "S",
+      "seconds": 9.3,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thi-nhan",
+      "rank": "S",
+      "seconds": 5.65,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "diep-ha",
+      "rank": "A",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "diep-ha",
+      "rank": "A",
+      "seconds": 9.65,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "diep-ha",
+      "rank": "A",
+      "seconds": 5.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sam-dang",
+      "rank": "A",
+      "seconds": 6.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "sam-dang",
+      "rank": "A",
+      "seconds": 10.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sam-dang",
+      "rank": "A",
+      "seconds": 5.9,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "uyen-linh",
+      "rank": "S",
+      "seconds": 5.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "uyen-linh",
+      "rank": "S",
+      "seconds": 9.2,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "uyen-linh",
+      "rank": "S",
+      "seconds": 5.8,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "ha-san",
+      "rank": "SS",
+      "seconds": 4.25,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "ha-san",
+      "rank": "SS",
+      "seconds": 7.2,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "ha-san",
+      "rank": "SS",
+      "seconds": 6.55,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "phong-tam",
+      "rank": "SS",
+      "seconds": 6.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "phong-tam",
+      "rank": "SS",
+      "seconds": 10.2,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "phong-tam",
+      "rank": "SS",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "chu-tuoc",
+      "rank": "SSS",
+      "seconds": 5.9,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "chu-tuoc",
+      "rank": "SSS",
+      "seconds": 10.1,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "chu-tuoc",
+      "rank": "SSS",
+      "seconds": 6.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nha-senh",
+      "rank": "SS",
+      "seconds": 2.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nha-senh",
+      "rank": "SS",
+      "seconds": 6.05,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "nha-senh",
+      "rank": "SS",
+      "seconds": 6.35,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "son-vi",
+      "rank": "SS",
+      "seconds": 4.6,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "son-vi",
+      "rank": "SS",
+      "seconds": 11.55,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "son-vi",
+      "rank": "SS",
+      "seconds": 5.95,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hac-van",
+      "rank": "SSS",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "hac-van",
+      "rank": "SSS",
+      "seconds": 10.4,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "hac-van",
+      "rank": "SSS",
+      "seconds": 6.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "mong-dao",
+      "rank": "F",
+      "seconds": 3.8,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "mong-dao",
+      "rank": "F",
+      "seconds": 8.75,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "mong-dao",
+      "rank": "F",
+      "seconds": 4.85,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "duong-vi",
+      "rank": "E",
+      "seconds": 4.2,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "duong-vi",
+      "rank": "E",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "duong-vi",
+      "rank": "E",
+      "seconds": 4.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kim-oanh",
+      "rank": "D",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "kim-oanh",
+      "rank": "D",
+      "seconds": 6.4,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "kim-oanh",
+      "rank": "D",
+      "seconds": 4.3,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sable",
+      "rank": "C",
+      "seconds": 4.05,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "sable",
+      "rank": "C",
+      "seconds": 10.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "sable",
+      "rank": "C",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "nghe-vu",
+      "rank": "C",
+      "seconds": 4.5,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "nghe-vu",
+      "rank": "C",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "nghe-vu",
+      "rank": "C",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "phi-thuy",
+      "rank": "B",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "phi-thuy",
+      "rank": "B",
+      "seconds": 7.7,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "phi-thuy",
+      "rank": "B",
+      "seconds": 4.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "la-yen",
+      "rank": "C",
+      "seconds": 4.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "la-yen",
+      "rank": "C",
+      "seconds": 10.1,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "la-yen",
+      "rank": "C",
+      "seconds": 4.9,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "mieu-hai",
+      "rank": "C",
+      "seconds": 4.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "mieu-hai",
+      "rank": "C",
+      "seconds": 9.05,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "mieu-hai",
+      "rank": "C",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "da-huong",
+      "rank": "B",
+      "seconds": 4.8,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "da-huong",
+      "rank": "B",
+      "seconds": 12.3,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "da-huong",
+      "rank": "B",
+      "seconds": 4.75,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tuyet-ly",
+      "rank": "A",
+      "seconds": 4.4,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tuyet-ly",
+      "rank": "A",
+      "seconds": 8.55,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "tuyet-ly",
+      "rank": "A",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "thach-an",
+      "rank": "A",
+      "seconds": 3.2,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thach-an",
+      "rank": "A",
+      "seconds": 4.4,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "thach-an",
+      "rank": "A",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lam-vu",
+      "rank": "S",
+      "seconds": 5.7,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lam-vu",
+      "rank": "S",
+      "seconds": 9.45,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lam-vu",
+      "rank": "S",
+      "seconds": 4.9,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lien-tin",
+      "rank": "A",
+      "seconds": 3.1,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lien-tin",
+      "rank": "A",
+      "seconds": 4.4,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lien-tin",
+      "rank": "A",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "giang-ky",
+      "rank": "A",
+      "seconds": 3.15,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "giang-ky",
+      "rank": "A",
+      "seconds": 4.6,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "giang-ky",
+      "rank": "A",
+      "seconds": 7.8,
+      "stage": 15,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "chau-sa",
+      "rank": "S",
+      "seconds": 8.0,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "chau-sa",
+      "rank": "S",
+      "seconds": 8.15,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "chau-sa",
+      "rank": "S",
+      "seconds": 4.9,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "lam-nghi",
+      "rank": "SS",
+      "seconds": 2.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lam-nghi",
+      "rank": "SS",
+      "seconds": 4.45,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "lam-nghi",
+      "rank": "SS",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "huyet-phong",
+      "rank": "SS",
+      "seconds": 3.2,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "huyet-phong",
+      "rank": "SS",
+      "seconds": 4.5,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "huyet-phong",
+      "rank": "SS",
+      "seconds": 6.2,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "da-lan",
+      "rank": "SSS",
+      "seconds": 6.95,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "da-lan",
+      "rank": "SSS",
+      "seconds": 8.25,
+      "stage": 5,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "da-lan",
+      "rank": "SSS",
+      "seconds": 5.0,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "moc-tam",
+      "rank": "SS",
+      "seconds": 3.25,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "moc-tam",
+      "rank": "SS",
+      "seconds": 4.85,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "moc-tam",
+      "rank": "SS",
+      "seconds": 6.2,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "tai-van",
+      "rank": "SS",
+      "seconds": 3.85,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tai-van",
+      "rank": "SS",
+      "seconds": 5.85,
+      "stage": 5,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "tai-van",
+      "rank": "SS",
+      "seconds": 6.05,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    },
+    {
+      "id": "khanh-du",
+      "rank": "SSS",
+      "seconds": 4.75,
+      "stage": 1,
+      "survivors": 2,
+      "victory": true
+    },
+    {
+      "id": "khanh-du",
+      "rank": "SSS",
+      "seconds": 11.7,
+      "stage": 5,
+      "survivors": 1,
+      "victory": true
+    },
+    {
+      "id": "khanh-du",
+      "rank": "SSS",
+      "seconds": 5.6,
+      "stage": 15,
+      "survivors": 0,
+      "victory": false
+    }
+  ],
+  "formation": "Swordsman + candidate",
+  "level": 5,
+  "step_seconds": 0.05
+}

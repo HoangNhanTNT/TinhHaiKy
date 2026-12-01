@@ -21,6 +21,7 @@ MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
 
 [display]
 
+window/handheld/orientation=4
 window/size/viewport_width=1180
 window/size/viewport_height=740
 window/stretch/mode="canvas_items"

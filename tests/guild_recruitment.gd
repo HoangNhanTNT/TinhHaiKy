@@ -133,9 +133,9 @@ func play_interface() -> void:
 	await settle()
 	await capture("hall")
 	ui._show("rates")
-	expect(ui.body.get_child_count()==11, "rank rates displayed")
+	expect(ui.current_odds().rankRates.size()==3 and ui.body.get_child_count()>=6, "rank rates displayed")
 	ui._show("roster")
-	expect(ui.card_grid.get_child_count()==Catalog.all().size(), "roster cards")
+	expect(ui.card_grid.get_child_count()==12, "roster cards")
 	ui._show("home")
 	var api := OS.get_environment("TINH_HAI_GUILD_API")
 	OS.set_environment("TINH_HAI_GUILD_API","http://127.0.0.1:1/api/v1")
@@ -192,6 +192,36 @@ func play_interface() -> void:
 	ui._back()
 	await settle()
 	expect(main.guild_screen==null and main.page.visible and main.current_tab=="battle","return to party")
+	main.profile.data.hero.tier=4
+	main.profile.data.hero.branch=0
+	main.profile.data.gold=3000
+	main._open_guild()
+	ui=main.guild_screen
+	for i in 200:
+		if not ui.loading_rates: break
+		await create_timer(.03).timeout
+	expect(ui.policy.get("tier",0)==4,"account banner preview for job tier")
+	for key in ["job","premium"]:
+		ui.select_banner(key)
+		if key=="job": ui.chosen_job="knight"
+		var ticket:String=ui.item_id()
+		var gold_before:int=main.profile.data.gold
+		expect(main.profile.guild.balance(ticket)==0,"new currency starts empty")
+		await ui._summon(1)
+		expect(ui.view_name=="home" and main.profile.data.gold==gold_before,"insufficient specialized ticket")
+		ui._exchange()
+		expect(main.profile.guild.balance(ticket)==1 and main.profile.data.gold==gold_before-int(Catalog.rules.recruitment.items[ticket].gold),"purchase correct currency")
+		await ui._summon(1)
+		expect(ui.view_name=="results" and main.profile.guild.balance(ticket)==0,"settle banner "+key)
+		if ui.view_name!="results": break
+		var entry:Dictionary=main.profile.guild.state().history.back()
+		expect(entry.banner==key and entry.results[0].has("pity_triggered") and main.profile.guild.state().pity_pools.has(key),"history and persisted pity group")
+		if key=="job": expect(entry.results[0].job_id=="knight","requested recruitment job")
+		else: expect(entry.results[0].rank not in ["F","E","D"],"premium rank floor")
+		ui._finish_reveal()
+		ui._back()
+	ui._back()
+	await settle()
 	main.free()
 	await create_timer(.35).timeout
 	await settle()

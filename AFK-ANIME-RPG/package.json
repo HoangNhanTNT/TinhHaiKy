@@ -8,6 +8,7 @@
     "pnpm": ">=10"
   },
   "scripts": {
+    "simulate:recruitment": "node scripts/simulate-recruitment.mjs",
     "db:generate": "dotenv -e .env -- prisma generate --schema database/schema.prisma",
     "db:prepare": "dotenv -e .env -- node scripts/prepare-prisma.mjs",
     "db:migrate": "dotenv -e .env -- prisma migrate deploy --schema database/schema.prisma",

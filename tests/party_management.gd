@@ -157,7 +157,7 @@ func check_formations() -> void:
 		var actor:Dictionary=battle.allies[i]
 		var real:Dictionary=profile.crew.hero(member.character_id)
 		sum_power+=C.power(real)
-		expect(actor.pos==manager.slots_meta()[draft.find(member.character_id)].position and is_equal_approx(actor.max_hp,C.stats(real).hp) and actor.skill==Progress.Jobs.skill(real),"live battle slot and stats "+member.character_id)
+		expect(actor.pos==manager.slots_meta()[draft.find(member.character_id)].position and is_equal_approx(actor.max_hp,C.stats(real).hp) and actor.skill==(Progress.Jobs.skill(real) if member.character_id=="player" else preload("res://data/skills/expedition.json").data[C.all()[member.character_id].skills[2]].name),"live battle slot and stats "+member.character_id)
 	party[0].level=999
 	expect(profile.data.hero.level!=999 and manager.power(draft)==sum_power,"detached snapshot and team power")
 	battle.free()
@@ -204,7 +204,13 @@ func check_ui() -> void:
 		var candidate:Button=card.get_child(-1)
 		if candidate.tooltip_text=="Mở hồ sơ Nera": hit=candidate
 	if not is_instance_valid(hit): expect(false,"tap target exists"); main.free(); return
+	shell.scroll.ensure_control_visible(hit)
+	await settle()
 	var cursor:=hit.get_global_rect().get_center()
+	var motion:=InputEventMouseMotion.new()
+	motion.position=cursor
+	motion.global_position=cursor
+	root.push_input(motion,true)
 	mouse(cursor,true)
 	mouse(cursor,false)
 	await settle()
@@ -263,7 +269,7 @@ func check_ui() -> void:
 	main._battle_result(true)
 	expect(profile.crew.hero("torren").experience==participant_xp+12 and profile.crew.hero("lyra").experience==bench_xp,"reward earned by starting party")
 	main._begin_round()
-	expect(main.battle.allies.any(func(a): return a.character_id=="lyra"),"new lineup enters next round")
+	expect(main.battle.allies.map(func(a): return a.character_id)==profile.party().map(func(h): return h.character_id),"new lineup enters next round")
 	for dims in [Vector2i(390,844),Vector2i(320,568),Vector2i(844,390),Vector2i(1180,740)]:
 		root.size=dims
 		await settle()

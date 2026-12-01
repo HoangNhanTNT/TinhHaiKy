@@ -1,0 +1,1 @@
+ALTER TABLE "NativeGuildJourney" ADD COLUMN revision INTEGER NOT NULL DEFAULT 0;

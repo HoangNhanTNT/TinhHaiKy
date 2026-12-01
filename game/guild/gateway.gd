@@ -12,6 +12,9 @@ func request_data(route: String, order: Dictionary = {}) -> Dictionary:
 	var error := req.request(base.trim_suffix("/") + "/native-guild/" + route, ["Content-Type: application/json"], method, body)
 	if error == OK:
 		var reply: Array = await req.request_completed
+		if reply[0]==HTTPRequest.RESULT_SUCCESS and reply[1]==422:
+			req.queue_free()
+			return {"rejected":true}
 		if reply[0] == HTTPRequest.RESULT_SUCCESS and reply[1] == 200:
 			var parsed = JSON.parse_string(reply[3].get_string_from_utf8())
 			if parsed is Dictionary and parsed.get("data") is Dictionary:

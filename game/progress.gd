@@ -35,7 +35,8 @@ func load_profile() -> bool:
 			return true
 	return false
 
-func create_profile(hero_name: String, job: String, gender: String) -> void:
+func create_profile(hero_name: String, job: String, gender: String) -> Error:
+	var previous := data
 	var recruits: Array = []
 	for index in START_RECRUITS:
 		var source: Dictionary = Jobs.COMPANIONS[index]
@@ -49,11 +50,17 @@ func create_profile(hero_name: String, job: String, gender: String) -> void:
 	migrate()
 	data.hero.acquired_at=now()
 	for starter in data.recruits: starter.acquired_at=data.hero.acquired_at
-	save_profile()
+	var result := save_profile()
+	if result != OK: data = previous
+	return result
 
 func migrate() -> void:
+	data.get_or_add("grade_bag",{})
+	data.get_or_add("stamina",MAPS.stamina_cap)
+	data.get_or_add("stamina_at",now())
 	guild.migrate(data)
 	crew.migrate(data)
+	guild.trim_history(data.guild)
 	formations.migrate(data)
 
 func save_profile() -> Error:
@@ -109,7 +116,9 @@ func clear_stage(participants: Array = []) -> Dictionary:
 		"xp": 42 + 8 * stage, "gold": 28 + 4 * stage, "materials": 4 + stage,
 		"gear": [GEAR[(stage / 3 - 1) % GEAR.size()]] if stage % 3 == 0 else [],
 	}
-	var before := data.duplicate(true)
+	var before:=data.duplicate(true)
+	if not spend_map("normal",stage): return {}
+	award_drop("normal",stage,reward)
 	grant(reward,participants)
 	data["best_stage"] = maxi(data["best_stage"], stage)
 	data["stage"] += 1
@@ -117,11 +126,14 @@ func clear_stage(participants: Array = []) -> Dictionary:
 
 func farm_stage(stage: int, participants: Array = []) -> Dictionary:
 	var reward := {"xp": 18 + 4 * stage, "gold": 14 + 2 * stage, "materials": 2 + stage / 2, "gear": []}
-	var before := data.duplicate(true)
+	var before:=data.duplicate(true)
+	if not spend_map("normal",stage): return {}
+	award_drop("normal",stage,reward)
 	grant(reward,participants)
 	return reward if crew.commit(before).ok else {}
 
 func grant(reward: Dictionary, participants: Array = []) -> void:
+	data["grade_stones"]=data.get("grade_stones",0)+reward.get("grade_stones",0)
 	data["gold"] += reward["gold"]
 	data["materials"] += reward["materials"]
 	for name in reward.gear: data.gear.append(crew.gear_copy(name))
@@ -152,3 +164,120 @@ func party() -> Array:
 
 static func now() -> int:
 	return int(Time.get_unix_time_from_system())
+
+const TIER_UNLOCKS=[0,10,25,50,100,150,225,300,400,500]
+
+func activity_allowed(kind:String,level:int) -> bool:
+	var cleared:=int(data.get("tower_cleared",0))
+	if kind=="normal": return level>=1 and level<=int(data.stage)
+	if kind=="shrine": return level>=1 and level<=22 and int(data.best_stage)>=(level-1)*3+1
+	if kind=="elite": return level>=1 and level<=44 and floori((level-1)/2.0)*3+(level-1)%2+1<=int(data.best_stage) and level<=int(data.get("elite_cleared",0))+1
+	if kind=="tower": return level==cleared+1 and level<=500
+	return kind in ["archive","forge","vault"] and level>=1 and level<=10 and cleared>=TIER_UNLOCKS[level-1]
+
+func activity_loot(kind:String,level:int) -> Dictionary:
+	if kind in ["normal","elite","shrine"]: return {}
+	return {"gold":260*level if kind=="vault" else (50+6*level if kind=="tower" else 0),
+		"exp_books":3+2*level if kind=="archive" else (1+floori(level/25.0) if kind=="tower" else 0),
+		"rank_books":1+level if kind=="forge" else (2+floori(level/10.0) if kind=="tower" and level%10==0 else 0)}
+
+func activity_reward(kind:String,level:int,participants:Array=[]) -> Dictionary:
+	if not activity_allowed(kind,level): return {}
+	if kind=="normal": return clear_stage(participants) if level==int(data.stage) else farm_stage(level,participants)
+	var before:=data.duplicate(true)
+	if not spend_map(kind,level): return {}
+	var reward:=activity_loot(kind,level)
+	for k in reward: data[k]=data.get(k,0)+reward[k]
+	award_drop(kind,level,reward)
+	if kind=="elite": data.elite_cleared=maxi(level,int(data.get("elite_cleared",0)))
+	if kind=="tower": data.tower_cleared=level
+	return reward if crew.commit(before).ok else {}
+
+func use_activity_book(key:String) -> bool:
+	if key not in ["exp_books","rank_books"] or data.get(key,0)<1: return false
+	var before:=data.duplicate(true)
+	data[key]-=1
+	if key=="exp_books":
+		grant({"xp":100,"gold":0,"materials":0,"gear":[]})
+	else:
+		var grade:=int(data.hero.get("training_grade",0))
+		if grade>=20 or int(before[key])<grade+1:
+			data[key]+=1
+			return false
+		data[key]-=grade
+		data.hero.training_grade=grade+1
+	return crew.commit(before).ok
+
+const COLOR_GRADES=preload("res://data/party/color_grades.json")
+const DAILY_LABEL=["Mọi tướng","Tướng nữ","Sát thương vật lý","Sát thương phép","Tướng nữ","Sát thương vật lý","Sát thương phép"]
+func daily_day() -> int:
+	return int(Time.get_datetime_dict_from_unix_time(now()+7*3600).weekday)
+
+func daily_team(day:int) -> Array:
+	var result:=[]
+	for unit in party():
+		var def:Dictionary=crew.Catalog.all().get(unit.get("guild_id",""),{})
+		var damage:String=def.get("attack_type","phép" if unit.job in ["Mage","Priest"] else "vật lý")
+		if day==0 or (day in [1,4] and unit.gender=="Nữ") or (day in [2,5] and damage=="vật lý") or (day in [3,6] and damage=="phép"):
+			result.append(unit)
+	return result
+
+func grade_up(id:String,expected:int) -> Dictionary:
+	var member:=crew.hero(id)
+	if member.is_empty() or id=="player" or expected!=int(member.get("color_grade",0)) or expected<0 or expected>=COLOR_GRADES.data.size()-1:
+		return {"ok":false,"message":"Bậc đồng đội đã thay đổi hoặc đạt tối đa."}
+	if not has_recipe(expected): return {"ok":false,"message":"Chưa đủ nguyên liệu của bậc này."}
+	var before:=data.duplicate(true)
+	for item in MAPS.chapters[expected].items: data.grade_bag[item]-=1
+	member.color_grade=expected+1
+	return crew.commit(before)
+
+const MAP_FILE=preload("res://data/party/grade_maps.json")
+static var MAPS:Dictionary=MAP_FILE.data
+
+func has_recipe(grade:int) -> bool:
+	for item in MAPS.chapters[grade].items:
+		if data.grade_bag.get(item,0)<1: return false
+	return true
+
+func refresh_energy() -> void:
+	var t:=now()
+	var ticks:=floori(float(maxi(0,t-int(data.stamina_at)))/MAPS.regen_seconds)
+	data.stamina=mini(int(MAPS.stamina_cap),int(data.stamina)+ticks)
+	if data.stamina==MAPS.stamina_cap: data.stamina_at=t
+	else: data.stamina_at+=ticks*int(MAPS.regen_seconds)
+	var day:=floori(float(t+7*3600)/86400)
+	if day>int(data.get("map_day",-1)):
+		data.map_day=day
+		data.map_runs={}
+
+func map_left(kind:String,level:int) -> int:
+	refresh_energy()
+	return int(MAPS.limits[kind])-int(data.map_runs.get("%s:%d"%[kind,level],0))
+
+func map_ready(kind:String,level:int) -> bool:
+	return kind=="tower" or (map_left(kind,level)>0 and data.stamina>=MAPS.cost[kind])
+
+func spend_map(kind:String,level:int) -> bool:
+	if kind=="tower": return true
+	if not map_ready(kind,level): return false
+	var key:="%s:%d"%[kind,level]
+	data.stamina-=int(MAPS.cost[kind])
+	data.map_runs[key]=int(data.map_runs.get(key,0))+1
+	return true
+
+func map_item(kind:String,level:int) -> String:
+	var chapter:int
+	var slot:int
+	match kind:
+		"normal": chapter=floori((level-1)/3.0); slot=(level-1)%3
+		"elite": chapter=floori((level-1)/2.0); slot=3+(level-1)%2
+		"shrine": chapter=level-1; slot=5
+		_: return ""
+	return MAPS.chapters[chapter].items[slot] if chapter>=0 and chapter<22 else ""
+
+func award_drop(kind:String,level:int,reward:Dictionary) -> void:
+	var item:=map_item(kind,level)
+	if item!="":
+		data.grade_bag[item]=int(data.grade_bag.get(item,0))+1
+		reward.drop=item

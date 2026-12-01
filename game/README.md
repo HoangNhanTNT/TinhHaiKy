@@ -62,10 +62,10 @@ Quản lý toàn bộ trạng thái hồ sơ người chơi (`data: Dictionary`)
   - `save_profile()` cập nhật `last_seen = now()`, ghi ra `tinh_hai_ky.save.tmp`, xoay bản cũ thành `.bak` rồi đổi `.tmp` thành `.save` (tránh hỏng file nếu tắt đột ngột).
   - `load_profile()` thử đọc tuần tự `[.save, .save.tmp, .save.bak]`.
 - **Khởi tạo hồ sơ (`create_profile`)**:
-  - Nhân vật chính ở `stage = 1`, `best_stage = 0`, `gold = 60`, `xp = 0`, `materials = 0`, `gear = []`, `equipped = ""`, `auto_skill = true`, `speed = 1`.
-  - Mở sẵn 2 đồng đội đầu tiên (`Lyra`, `Kael`) và đưa cả 2 vào `formation = [0, 1]`.
+  - Nhân vật chính ở `stage = 1`, `best_stage = 0`, `gold = 60`, `xp = 0`, `materials = 0`, `gear = []`, `auto_skill = true`, `speed = 1`.
+  - Mở sẵn 2 đồng đội đầu tiên (`Lyra`, `Kael`) và đưa cả hai vào các vị trí phù hợp của đội hình thứ nhất.
 - **Hằng số & danh sách trang bị**:
-  - `PARTY_SIZE = 6` (1 nhân vật chính + `MAX_COMPANIONS = 5` đồng đội).
+  - Ba tuyến với hai ô mỗi tuyến trong `data/party/progression.json`. Đội hình luôn có nhân vật chính.
   - Giá đổi vàng sang Lệnh Chiêu Mộ nằm trong `data/guild/companions.json`.
   - `GEAR = ["Hộ phù san hô", "Nhẫn tinh thạch", "Tinh bàn bạc", "Bùa hải đăng"]`.
 - **Tiến độ ải & Lên cấp**:
@@ -84,9 +84,9 @@ Quản lý toàn bộ trạng thái hồ sơ người chơi (`data: Dictionary`)
     - `materials = floori(minutes * (1.0 + cleared * 0.12))`
   - Nếu offline `>= 10` phút: có xác suất `minf(0.8, minutes / 360.0)` nhận thêm 1 trang bị ngẫu nhiên. Nếu lưu file lỗi sẽ rollback toàn bộ `data`.
 - **Quản lý đội hình & Chuyển chức**:
-  - `profile.guild` quản lý Lệnh, mảnh, đồng đội trùng và lịch sử. Đồng đội mới tự vào đội khi còn chỗ.
-  - `upgrade(index)`: nâng 1 cấp cho đồng đội với giá `24 + 16 * level` vàng (không được vượt cấp nhân vật chính).
-  - `toggle_companion(index)`: đưa đồng đội vào/ra khỏi `formation` (tối đa 5 đồng đội).
+  - `profile.guild` quản lý Lệnh, mảnh, đồng đội trùng và lịch sử. Đồng đội mới chờ ở danh sách dự bị.
+  - `crew.train()` nâng 1, 5, 10 hoặc số cấp mua được. EXP đã có giảm chi phí.
+  - `formations.save()` lưu các vị trí theo ID và có thể chọn đội hình ra trận.
   - `promote(branch)`: yêu cầu `tier < 4` và cấp độ đạt `PROMOTION_LEVELS[tier - 1]` (`5`, `12`, `20`). Nhánh (`0` hoặc `1`) được chốt vĩnh viễn khi chuyển chức từ bậc 1 lên bậc 2.
 
 ---
@@ -102,7 +102,7 @@ Kế thừa `Control`, phát tín hiệu `resolved(victory: bool)` khi kết th�
     - `Rogue` ưu tiên hàng giữa `[1, 0, 2]`.
     - Các nghề cận chiến (`Swordsman`, `Fighter`) ưu tiên hàng trước `[0, 1, 2]`.
   - **Quy đổi chỉ số tướng**:
-    - `rank = 1.0 + 0.105 * (level - 1) + 0.24 * (tier - 1)` (+ `0.22` cho nhân vật chính nếu đang đeo trang bị).
+    - `rank = 1.0 + 0.105 * (level - 1) + 0.24 * (tier - 1)` (+ `0.22` khi đeo phụ kiện và `0.08` mỗi bước tiến hóa cao hơn mức ban đầu).
     - `hp = spec.hp * rank`, `atk = spec.atk * rank`.
     - Tướng bậc 3 khởi đầu với `25` năng lượng, bậc 4 khởi đầu với `50` năng lượng.
   - **Sinh quái địch**:
@@ -136,17 +136,19 @@ Kế thừa `Control`, phát tín hiệu `resolved(victory: bool)` khi kết th�
   - Nếu chưa có file lưu: mở màn hình **Tạo nhân vật** (`_build_creator()`).
 - **Màn hình Tạo nhân vật (`_build_creator`)**:
   - Nhập tên (tối đa 20 ký tự), chọn giới tính (`Nam`/`Nữ`), chọn 1 trong 6 nghề khởi đầu và xem trước sprite (nếu là Swordsman) + 2 nhánh tiến cấp.
-- **Màn hình Game chính (`_build_game`)** gồm 4 tab và lối vào Công Hội:
+- **Màn hình Game chính (`_build_game`)** có các lối vào sau:
   1. **`Chiến đấu` (`_build_battle`)**: Khung đấu trường `Battle`, nút đổi tốc độ (`×1 / ×2 / ×3`), bật/tắt `Auto Skill`, nút `Thi triển kỹ năng` (chỉ bật khi tắt Auto Skill và có ít nhất 1 tướng đủ 100 năng lượng), cùng cột bên phải hiển thị thông tin nhân vật chính & trạng thái có thể chuyển chức.
-  2. **`Đội hình` (`_build_party`)**: Danh sách đồng đội đã chiêu mộ, nút `Vào đội`/`Rút khỏi đội`, nút `Nâng` cấp bằng vàng, nút `Nâng sao` cho từng đồng đội và lối vào Công Hội.
+  2. **Đồng đội và Đội hình** mở danh sách sở hữu, hồ sơ chi tiết và bàn xếp đội.
   3. **`Chuyển chức` (`_build_jobs`)**: Hiển thị cây 2 nhánh × 3 bậc của nhân vật chính và nút chuyển chức khi đủ cấp `[5, 12, 20]`.
-  4. **`Trang bị` (`_build_gear`)**: Hiển thị các món trang bị sở hữu kèm số lượng và nút `Trang bị`/`Gỡ`.
+  4. **Trang bị** mở ô phụ kiện của nhân vật chính. Mỗi đồng đội có cùng chức năng trong hồ sơ riêng.
 - **Vòng lặp tự động cày ải (`_battle_result`, `_begin_round`)**:
   - Thắng ải mới: nhận thưởng, chờ `2.2s` rồi tự vào ải kế tiếp.
   - Thua ải mới khi đã từng qua ít nhất 1 ải (`best_stage > 0`): tự chuyển sang trạng thái `farming = true` sau `4.0s`, đánh lại `best_stage` một trận để kiếm thêm tài nguyên rồi quay lại thử thách ải hiện tại sau `2.2s`. Nếu thua ngay ải 1 (`best_stage == 0`), thử lại sau `4.0s`.
 - **Tự động lưu**: lưu định kỳ mỗi `12.0` giây trong `_process()` và ngay khi người chơi đóng cửa sổ (`NOTIFICATION_WM_CLOSE_REQUEST`).
 
 ## Công Hội và tiến hóa đồng đội
+
+[Báo cáo hệ thống đồng đội, đội hình và chiêu mộ theo nghề](CREW_AND_RECRUITMENT.md) liệt kê cấu hình cân bằng, thay đổi dữ liệu và kiểm thử.
 
 Từ sảnh, chọn **Công Hội** để xem hồ sơ đồng đội, tỷ lệ theo nghề hoặc mở 1/10 thẻ. Trong **Đội hình**, nút **Nâng sao** mở chi tiết đồng đội. Một hồ sơ nhận 10 Lệnh khi dùng hệ thống lần đầu. Có thể đổi thêm Lệnh với giá 90 vàng. Mỗi cấp tiến hóa sau cấp ban đầu cộng thêm 8% máu và công cơ bản của nghề.
 
@@ -161,6 +163,8 @@ Từ sảnh, chọn **Công Hội** để xem hồ sơ đồng đội, tỷ lệ
 | `AFK-ANIME-RPG/database/schema.prisma`, hai migration `202611300001_native_guild_roll` và `202611300002_native_guild_pity` | Biên nhận mỗi lượt và tiến độ bảo đảm của hồ sơ |
 | `tests/guild_recruitment.gd`, `AFK-ANIME-RPG/apps/game-server/src/api.integration.test.ts` | Kiểm tra kinh tế, lưu và mở lại, tăng chỉ số, kích thước giao diện, yêu cầu song song và bảo đảm |
 
-Máy chủ game cần chạy cùng PostgreSQL với các migration của dự án. Godot kết nối đến `http://127.0.0.1:3000/api/v1` theo mặc định. Khi chạy trên điện thoại hay máy khác, đặt `guild/api_url` trong Project Settings hoặc biến môi trường `TINH_HAI_GUILD_API` thành địa chỉ máy chủ. Nếu triển khai máy chủ ngoài cây mã nguồn, đóng gói bản sao của `data/guild/companions.json` và đặt `NATIVE_GUILD_CATALOG` trỏ đến tệp đó.
+Máy chủ game cần chạy cùng PostgreSQL với các migration của dự án. Godot kết nối đến `http://127.0.0.1:3000/api/v1` theo mặc định. Khi chạy trên điện thoại hay máy khác, đặt `guild/api_url` trong Project Settings hoặc biến môi trường `TINH_HAI_GUILD_API` thành địa chỉ máy chủ. Nếu triển khai máy chủ ngoài cây mã nguồn, đóng gói cả `data/guild/companions.json` và `data/skills/expedition.json` theo cấu trúc thư mục gốc. Có thể chỉ định từng đường dẫn bằng `NATIVE_GUILD_CATALOG` và `NATIVE_GUILD_SKILLS`.
 
 Lệnh, đồng đội, bậc nghề, mảnh và lịch sử nằm trong hồ sơ Godot trên thiết bị. Máy chủ giữ kết quả và bộ đếm bảo đảm theo mã hồ sơ. Khi kết nối bị ngắt, Công Hội giữ mã lượt đang chờ để thử lại. Chạy thử xuyên suốt bằng `godot --headless --path . --script res://tests/guild_recruitment.gd -- --online` khi máy chủ đang hoạt động. Bộ thử dùng hồ sơ tạm riêng.
+
+Xem [bản mở rộng 42 nghề, sổ tay, phòng thử và kết quả kiểm thử](CHARACTER_EXPANSION.md).

@@ -37,14 +37,12 @@ static func fragments_for(pulled_level: int) -> int:
 
 static func portrait(id: String) -> Texture2D:
 	if not portraits.has(id):
-		var tex := AtlasTexture.new()
-		tex.atlas = load(all()[id].sheet)
-		tex.region = Rect2(0,0,256,256)
-		portraits[id] = tex
+		if portraits.size() >= 32: portraits.erase(portraits.keys()[0])
+		portraits[id] = load(all()[id].portrait_asset)
 	return portraits[id]
 
 static func stats(hero: Dictionary, equipped := false, preview := 0) -> Dictionary:
-	var spec: Dictionary = JOBS.JOBS[hero.job]
+	var spec: Dictionary = all().get(hero.get("guild_id",""),{}).get("base_stats",JOBS.JOBS[hero.job])
 	var factors := sources(hero, equipped, preview)
 	var factor := 0.0
 	for contribution in factors.values(): factor += float(contribution)
@@ -56,7 +54,7 @@ static func sources(hero: Dictionary, equipped := false, preview := 0) -> Dictio
 		var step := int(hero.evolution) if preview==0 else preview
 		evolution_bonus = maxf(0,step-initial(hero.quality))*float(rules.growth_per_step)
 	return {
-		"base":1.0, "level":(hero.level-1)*progression.level_growth,
+		"color_grade":0.025*int(hero.get("color_grade",0)), "base":1.0+0.02*hero.get("training_grade",0), "level":(hero.level-1)*all().get(hero.get("guild_id",""),{}).get("growth_stats",{}).get("per_level",progression.level_growth),
 		"job":(hero.tier-1)*progression.job_growth, "evolution":evolution_bonus,
 		"gear":progression.accessory_growth if equipped or not str(hero.get("accessory_id","")).is_empty() else 0.0
 	}
@@ -72,3 +70,13 @@ static func skill_force(attack: float, tier: int, job: String, branch: int) -> f
 	var force := attack * (1.85 + 0.38 * (tier - 1))
 	if branch == 0 and job in ["Swordsman","Fighter","Archer","Rogue"]: force *= 1.25
 	return force
+
+static func skill_icon(id: String) -> Texture2D:
+	var skill:Dictionary=preload("res://data/skills/expedition.json").data[id]
+	var atlas:=AtlasTexture.new()
+	atlas.atlas=load(skill.icon_asset)
+	if not atlas.atlas: return null
+	var grid:Array=skill.get("icon_grid",[7,9])
+	var dim:=atlas.atlas.get_size()/Vector2(grid[0],grid[1])
+	atlas.region=Rect2(Vector2(skill.icon_cell[0],skill.icon_cell[1])*dim,dim)
+	return atlas

@@ -19,6 +19,11 @@ var return_to_crew := false
 var view_name := "home"
 var gateway := Gateway.new()
 var sound := AudioStreamPlayer.new()
+const BannerArt=preload("res://game/guild/banner_art.gd")
+var banner_id := "standard"
+var codex:=preload("res://game/guild/character_codex.gd").new()
+var chosen_job := ""
+var rates_tab := "rank"
 var policy: Dictionary = {}
 var waiting := false
 var loading_rates := false
@@ -63,7 +68,7 @@ func _ready() -> void:
 	hall_light.texture = preload("res://art/arenas/meridian-guild.webp")
 	hall_light.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hall_light.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	hall_light.modulate = Color(.12,.17,.21,.42)
+	hall_light.modulate = Color(.47,.52,.61,.90)
 	hall_light.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hall_light)
 	hall_light.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -104,10 +109,7 @@ func _ready() -> void:
 	create_tween().tween_property(self, "modulate:a", 1, .2)
 
 func _fit_window() -> void:
-	var pixels := get_window().size
-	var target := Vector2i(clampi(pixels.x, 320, 1180), clampi(pixels.y, 400, 740))
-	if get_window().content_scale_size != target:
-		get_window().set_deferred("content_scale_size", target)
+	preload("res://game/mobile_frame.gd").fit(get_window())
 
 func _exit_tree() -> void:
 	if is_instance_valid(sound): sound.stop()
@@ -118,16 +120,16 @@ func _exit_tree() -> void:
 
 func _resize_content() -> void:
 	if not margin: return
-	var inset := 12 if size.x < 600 else 24
-	for side in ["left","right","top","bottom"]:
-		margin.add_theme_constant_override("margin_"+side, inset)
+	var inset := 8 if size.y < 500 else 16
+	preload("res://game/mobile_frame.gd").pad(margin,inset)
 	if is_instance_valid(crew_panel): crew_panel.adjust(size.x)
 	if is_instance_valid(card_grid):
 		card_grid.columns = clampi(floori((size.x - inset * 2 - 16) / 150.0), 1, 5)
 
 func _wallet() -> void:
-	wallet.text = "%d Lệnh" % profile.guild.state().tickets
-	wallet.tooltip_text = "Lệnh Chiêu Mộ"
+	var item:=item_id()
+	wallet.text = "%d Lệnh" % profile.guild.balance(item)
+	wallet.tooltip_text = Catalog.rules.recruitment.items[item].name
 
 func _note(value: String) -> void:
 	message.text = value
@@ -156,7 +158,9 @@ func _show(which: String) -> void:
 	match which:
 		"home": _home()
 		"rates": _rates()
-		"roster": _roster()
+		"roster": codex.open(self)
+		"showcase": codex.showcase(self)
+		"job_tree": codex.tree(self)
 		"history": _history()
 		"results": _results()
 		"crew":
@@ -167,7 +171,8 @@ func _show(which: String) -> void:
 
 func _back() -> void:
 	if waiting: return
-	if view_name=="crew":
+	if view_name in ["showcase","job_tree"]: _show("roster")
+	elif view_name=="crew":
 		crew_panel.back()
 	elif view_name=="home" and return_to_crew:
 		return_to_crew=false
@@ -195,15 +200,16 @@ func _home() -> void:
 	heading.text = "Công Hội"
 	var banner := Panel.new()
 	banner.clip_contents = true
-	banner.custom_minimum_size.y = 200
+	banner.custom_minimum_size.y = clampf(size.y*.34,118,236)
 	body.add_child(banner)
 	var bg := TextureRect.new()
-	bg.texture = preload("res://art/arenas/meridian-guild.webp")
+	bg.texture = preload("res://art/guild/recruitment-banner.png")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner.add_child(bg)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	banner.resized.connect(frame_banner.bind(banner,bg))
+	frame_banner(banner,bg)
 	var band := PanelContainer.new()
 	band.add_theme_stylebox_override("panel", W.frame(Color(.035,.08,.13,.9), Color("#8c815f"), 8))
 	banner.add_child(band)
@@ -212,61 +218,67 @@ func _home() -> void:
 	var copy := W.column(band, 0)
 	W.label(copy, "Bến hẹn Tinh Hải", 24, W.GOLD)
 	W.label(copy, "Dùng Lệnh Chiêu Mộ để mời đồng đội. Gặp lại đồng đội đã có sẽ nhận mảnh nâng sao.", 15)
-	var lineup := HBoxContainer.new()
-	body.add_child(lineup)
-	var featured: Array = Catalog.rules.featured.duplicate()
+	selector()
+	var odds:=current_odds()
+	var ticket:Dictionary=Catalog.rules.recruitment.items[item_id()]
+	W.label(body,"%s   ×%d   ·   Vàng %d" % [ticket.name,profile.guild.balance(item_id()),profile.data.gold],18,W.GOLD)
 	if not policy.is_empty():
-		var cap: String = policy.caps[str(profile.data.hero.tier)]
-		for entry in Catalog.all().values():
-			if entry.rank == cap and entry.id not in featured:
-				featured[0] = entry.id
-				break
-	for id in featured:
-		var entry: Dictionary = Catalog.all()[id]
-		var access := ""
-		if not policy.is_empty():
-			for tier in range(1,5):
-				if policy.ranks.find(policy.caps[str(tier)]) >= policy.ranks.find(entry.rank):
-					access = "Có thể chiêu mộ" if tier<=profile.data.hero.tier else "Mở ở nghề bậc %d" % tier
-					break
-		W.card(lineup, entry, Catalog.initial(entry.rank), 92, access)
-	var hero: Dictionary = profile.data.hero
-	var info := "Nghề bậc %d  ·  %s" % [hero.tier, hero.job]
-	if not policy.is_empty():
-		info += "   |   Tối đa %s   |   Bảo đảm %d/%d" % [policy.caps[str(hero.tier)],profile.guild.state().pity,policy.guarantee]
-	W.label(body, info, 16, W.MINT)
+		W.label(body,"Nghề bậc %d   ·   Giới hạn %s" % [profile.data.hero.tier,policy.caps[str(profile.data.hero.tier)]],15,W.MINT)
+	if not odds.is_empty():
+		var lines:=PackedStringArray()
+		var counters:Dictionary=profile.guild.state().pity_pools.get(odds.group,{})
+		for threshold in odds.floors:
+			lines.append("%s  %d/%d" % [threshold.rank,counters.get(threshold.rank,0),threshold.draws])
+		W.label(body,"Bảo hiểm   ·   "+"     ".join(lines) if not lines.is_empty() else "Bảo hiểm mở khi danh sách có phẩm chất B trở lên.",15,W.SOFT)
+	elif not policy.is_empty(): W.label(body,"Bậc nghề hiện tại chưa có nhân vật hợp lệ trong banner này.",16,W.GOLD)
+	else: W.action(body,"Tải thông tin chiêu mộ",_fetch_rates)
 	var links := HFlowContainer.new()
 	body.add_child(links)
 	W.action(links, "Tỷ lệ", _show.bind("rates"))
-	W.action(links, "Sổ chiêu mộ", _show.bind("roster"))
+	W.action(links, "Sổ tay nhân vật", _show.bind("roster"))
 	W.action(links, "Đồng đội sở hữu",open_management.bind("list","","overview","home"))
 	W.action(links, "Lịch sử", func(): history_page = 0; _show("history"))
-	var price := int(Catalog.rules.ticket_gold)
+	var price := int(ticket.gold)
 	W.action(links, "Đổi 1 Lệnh · %d vàng" % price, _exchange)
-	W.label(body, "Vàng hiện có  ·  %d" % profile.data.gold, 14, W.SOFT)
 	if profile.guild.state().pending.is_empty():
-		W.action(footer, "Chiêu mộ ×1", _summon.bind(1))
-		W.action(footer, "Chiêu mộ ×10", _summon.bind(10), true)
+		BannerArt.summon_button(footer, "Chiêu mộ ×1", _summon.bind(1),false).disabled=odds.is_empty()
+		BannerArt.summon_button(footer, "Chiêu mộ ×10", _summon.bind(10),true).disabled=odds.is_empty()
 	else:
 		W.action(footer, "Tiếp tục lượt ×%d" % profile.guild.state().pending.count, _summon.bind(int(profile.guild.state().pending.count)), true)
 
+func frame_banner(banner: Control,bg: TextureRect) -> void:
+	if not is_instance_valid(banner) or not is_instance_valid(bg): return
+	var source:=bg.texture.get_size()
+	var scale_factor:=maxf(banner.size.x/source.x,banner.size.y/source.y)
+	bg.size=source*scale_factor
+	bg.position=Vector2((banner.size.x-bg.size.x)*.5,clampf(banner.size.y*.38-bg.size.y*.30,banner.size.y-bg.size.y,0))
+
 func _exchange() -> void:
 	if waiting: return
-	var result := profile.guild.exchange()
+	var result := profile.guild.exchange(item_id())
 	if result.ok: _show("home")
-	_note("Đã nhận 1 Lệnh Chiêu Mộ." if result.ok else result.message)
+	_note("Đã nhận 1 %s." % Catalog.rules.recruitment.items[item_id()].name if result.ok else result.message)
 
 func _fetch_rates() -> void:
 	if loading_rates: return
 	loading_rates = true
-	var config := await gateway.request_data("config")
+	var previous_id:=latest_receipt_id()
+	var config := await gateway.request_data("config",{"job":profile.data.hero.tier,"profileId":profile.guild.state().profile_id})
 	loading_rates = false
-	if config.has("rates") and config.has("caps") and config.has("guarantee"):
+	if config.has("banners") and config.has("caps"):
 		policy = config
+		if not waiting and config.has("pools") and previous_id==latest_receipt_id():
+			profile.guild.state().pity_pools=config.pools
+			if profile.guild.state().pending.is_empty(): profile.guild.state().revision=int(config.get("revision",0))
+		normalize_selection()
 	if view_name in ["rates","roster","home"] and not waiting:
 		var old_note := message.text
 		_show(view_name)
 		_note(old_note)
+
+func latest_receipt_id() -> String:
+	var history:Array=profile.guild.state().history
+	return history.back().id if not history.is_empty() else ""
 
 func _rates() -> void:
 	heading.text = "Tỷ lệ"
@@ -274,25 +286,78 @@ func _rates() -> void:
 		W.label(body, "Đang tải tỷ lệ…" if loading_rates else "Chưa tải được tỷ lệ từ máy chủ.", 18)
 		W.action(footer, "Tải lại", _fetch_rates)
 		return
-	var job := str(profile.data.hero.tier)
-	W.label(body, "Nghề bậc %s  ·  Phẩm chất cao nhất %s" % [job,policy.caps[job]], 21, W.GOLD)
-	W.label(body, "Bảo đảm nhận %s trong %d lần. Nhận phẩm chất này sẽ bắt đầu lại bộ đếm. Tiến độ hiện tại %d/%d." % [policy.caps[job],policy.guarantee,profile.guild.state().pity,policy.guarantee], 16, W.SOFT)
-	for rate in policy.rates[job]:
-		W.label(body, "%s    ·    %.2f%%" % [rate.rank,rate.basisPoints/100.0], 18, Catalog.tint(rate.rank))
+	var odds:=current_odds()
+	if odds.is_empty():
+		W.label(body,"Chưa có nhân vật hợp lệ cho lựa chọn này.",17)
+		return
+	W.label(body,Catalog.rules.recruitment.banners[banner_id].name+"   ·   Tỷ lệ thường",21,W.GOLD)
+	var tabs:=HFlowContainer.new()
+	body.add_child(tabs)
+	for pair in [["rank","Phẩm chất"],["jobs","Nghề"],["heroes","Nhân vật"]]:
+		W.action(tabs,pair[1],func(): rates_tab=pair[0]; _show("rates"),rates_tab==pair[0])
+	var values:Dictionary=odds.rankRates if rates_tab=="rank" else odds[rates_tab]
+	var keys:Array=Catalog.rules.recruitment.jobs.keys() if rates_tab=="jobs" else values.keys()
+	for key in keys:
+		var title:String=key
+		if rates_tab=="jobs": title=Catalog.rules.recruitment.jobs[key].name
+		if rates_tab=="heroes": title=Catalog.all()[key].name
+		if rates_tab=="jobs":
+			var row:=HBoxContainer.new()
+			body.add_child(row)
+			var emblem:=TextureRect.new()
+			emblem.texture=BannerArt.icon(key)
+			emblem.custom_minimum_size=Vector2(38,38)
+			emblem.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+			emblem.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			row.add_child(emblem)
+			var line:=W.label(row,"%s   ·   %.3f%%   ·   Trọng số gốc %d" % [title,100.0*float(values.get(key,0)),Catalog.rules.recruitment.jobs[key].weight],16)
+			line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		else:
+			W.label(body,"%s    ·    %.3f%%" % [title,100.0*values[key]],18,Catalog.tint(key) if rates_tab=="rank" else W.MINT)
+		if rates_tab=="rank":
+			var details:=PackedStringArray()
+			for j in odds.byRank[key]:
+				details.append("%s %.2f%%" % [Catalog.rules.recruitment.jobs[j].name,100.0*odds.byRank[key][j]])
+			W.label(body," / ".join(details),14,W.SOFT)
+	W.label(body,"Tỷ lệ trên đã tính theo banner, giới hạn nghề và danh sách hợp lệ. Khi đến mốc bảo hiểm, lượt đó đạt ít nhất phẩm chất được bảo đảm.",14,W.SOFT)
 
-func _roster() -> void:
-	heading.text = "Đồng đội"
-	var grid := _grid()
-	for entry in Catalog.all().values():
-		var idx := profile.guild.roster_index(entry.id)
-		var level := int(profile.data.recruits[idx].evolution) if idx>=0 else Catalog.initial(entry.rank)
-		var available := true
-		if not policy.is_empty():
-			available = policy.ranks.find(entry.rank) <= policy.ranks.find(policy.caps[str(profile.data.hero.tier)])
-		var status := "Đã sở hữu" if idx>=0 else ("Chưa sở hữu" if available else "Khóa theo nghề")
-		var slot := W.column(grid, 3)
-		W.card(slot, entry, level, 86, status)
-		if idx>=0: W.action(slot, "Nâng sao", _open_detail.bind(entry.id))
+func item_id() -> String:
+	return Catalog.rules.recruitment.banners[banner_id].item
+
+func current_odds() -> Dictionary:
+	var banner:Dictionary=policy.get("banners",{}).get(banner_id,{})
+	var key:=chosen_job if banner.get("select_job",false) else "all"
+	return banner.get("options",{}).get(key,{})
+
+func normalize_selection() -> void:
+	if not policy.banners.has(banner_id): banner_id="standard"
+	var b:Dictionary=policy.banners[banner_id]
+	if not b.select_job: chosen_job=""
+	elif not b.options.has(chosen_job): chosen_job=b.options.keys().front() if not b.options.is_empty() else ""
+
+func selector() -> void:
+	if policy.is_empty(): return
+	var buttons:=HFlowContainer.new()
+	body.add_child(buttons)
+	for key in policy.banners:
+		W.action(buttons,policy.banners[key].name,select_banner.bind(key),banner_id==key)
+	if not policy.banners[banner_id].select_job: return
+	var options:Dictionary=policy.banners[banner_id].options
+	var jobs:=OptionButton.new()
+	jobs.custom_minimum_size.y=44
+	jobs.add_theme_constant_override("icon_max_width",30)
+	for key in options:
+		jobs.add_icon_item(BannerArt.icon(key),Catalog.rules.recruitment.jobs[key].name)
+	body.add_child(jobs)
+	if not options.is_empty():
+		jobs.select(options.keys().find(chosen_job))
+		jobs.item_selected.connect(func(i): chosen_job=options.keys()[i]; _show("home"))
+
+func select_banner(key: String) -> void:
+	if waiting or not profile.guild.state().pending.is_empty(): return
+	banner_id=key
+	normalize_selection()
+	_show("home")
 
 func _open_detail(id: String) -> void:
 	open_management("detail",id,"evolution","roster")
@@ -326,7 +391,7 @@ func _history() -> void:
 	for offset in range(history_page*12, mini(records.size(),(history_page+1)*12)):
 		var record: Dictionary = records[records.size()-1-offset]
 		var date := Time.get_datetime_string_from_unix_time(int(record.time),true)
-		W.action(body, "%s UTC   ·   Chiêu mộ ×%d" % [date,record.results.size()], _review.bind(record))
+		W.action(body, "%s UTC   ·   %s ×%d" % [date,Catalog.rules.recruitment.banners.get(record.get("banner","standard"),{}).get("name","Chiêu mộ"),record.results.size()], _review.bind(record))
 	if history_page>0: W.action(footer, "Mới hơn", _history_move.bind(-1))
 	if (history_page+1)*12<records.size(): W.action(footer, "Cũ hơn", _history_move.bind(1))
 
@@ -341,7 +406,10 @@ func _review(record: Dictionary) -> void:
 
 func _summon(count: int) -> void:
 	if waiting or (reveal and reveal.is_running()): return
-	var reserved := profile.guild.reserve(count)
+	if profile.guild.state().pending.is_empty() and current_odds().is_empty():
+		_note("Hãy chọn banner có nhân vật hợp lệ.")
+		return
+	var reserved := profile.guild.reserve(count,banner_id,chosen_job)
 	if not reserved.ok:
 		_note(reserved.message)
 		return
@@ -352,12 +420,18 @@ func _summon(count: int) -> void:
 	_note("Đang mở ấn chiêu mộ…")
 	var order: Dictionary = reserved.order
 	var receipt := await gateway.request_data("draw", order)
-	var result := profile.guild.resolve(receipt) if not receipt.is_empty() else profile.guild.connection_failed()
+	var result:Dictionary
+	if receipt.get("rejected",false): result=profile.guild.reject_order()
+	elif receipt.is_empty(): result=profile.guild.connection_failed()
+	else: result=profile.guild.resolve(receipt)
 	waiting = false
 	if not result.get("ok",false):
 		_show("home")
 		_note(result.message)
+		if receipt.get("rejected",false): _fetch_rates()
 		return
+	banner_id=order.get("banner","standard")
+	chosen_job=order.get("chosenJob","")
 	latest_count = int(order.count)
 	history_batch = false
 	results = result.results
@@ -373,8 +447,11 @@ func _results() -> void:
 		parent = center
 	else: parent = _grid()
 	for result in results:
-		var entry: Dictionary = Catalog.all()[result.id]
+		var entry: Dictionary = Catalog.all()[result.id].duplicate()
+		entry.rank=result.rank
+		entry.job=Catalog.rules.recruitment.jobs.get(result.get("job_id",entry.job_id),Catalog.rules.recruitment.legacy_jobs.get(result.get("job_id",""),{"name":entry.job})).name
 		var status := "NEW  ·  Đồng đội mới" if result["new"] else "TRÙNG  ·  +%d mảnh" % result.fragments
+		if result.get("pity_triggered","")!="": status+=" · Bảo hiểm "+str(result.pity_triggered)
 		var panel := W.card(parent, entry, result.level, 170 if results.size()==1 else 73, status)
 		if results.size()==1: panel.custom_minimum_size.x = 228
 		card_controls.append(panel)

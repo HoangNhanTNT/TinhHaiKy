@@ -1,4 +1,5 @@
 import { BayCombat, bayStages, activityEncounter } from '@afk/shared-utils'
+import { book } from './guild-pool'
 import { randomUUID } from 'node:crypto'
 import type { INestApplication } from '@nestjs/common'
 import { Test } from '@nestjs/testing'
@@ -124,22 +125,44 @@ test('native guild caps rolls, owns pity and replays concurrent orders once', as
   const endpoint = prefix + '/native-guild/draw'
   const config = (await http().get(prefix + '/native-guild/config').expect(200)).body.data
   try {
-    for (const [job, hero] of [[1, 'kael'], [2, 'orin'], [3, 'lam-vu'], [4, 'hai-tran']] as const) {
-      await db.$executeRaw`INSERT INTO "NativeGuildJourney" (id,pity) VALUES (${profileId},${config.guarantee-1})
-        ON CONFLICT (id) DO UPDATE SET pity=EXCLUDED.pity`
-      const order = { id: orderId(), profileId, job, count: 1 }
-      const [a,b] = await Promise.all([order,order].map(x => http().post(endpoint).send(x).expect(200)))
-      expect(a.body.data).toEqual({ id: order.id, heroes:[hero], pity:0 })
+    expect(config.banners.standard.options.all.rankRates).toEqual({F:1/3,E:1/3,D:1/3})
+    for (const [job,rank] of [[2,'B'],[3,'S'],[4,'SSS']] as const) {
+      const forced=JSON.stringify({standard:{[rank]:299}})
+      await db.$executeRaw`INSERT INTO "NativeGuildJourney" (id,"pityPools") VALUES (${profileId},${forced}::jsonb)
+        ON CONFLICT (id) DO UPDATE SET "pityPools"=EXCLUDED."pityPools"`
+      const order={id:orderId(),profileId,job,count:1,banner:'standard'}
+      const [a,b]=await Promise.all([order,order].map(x=>http().post(endpoint).send(x).expect(200)))
+      expect(book.heroes.find(h=>h.id===a.body.data.heroes[0])).toMatchObject({rank,job_tier:job})
+      expect(a.body.data.picks[0].pity_triggered).toBe(rank)
       expect(a.body).toEqual(b.body)
-      await http().post(endpoint).send({...order,count:10}).expect(409)
+      await http().post(endpoint).send({...order,banner:'premium'}).expect(409)
     }
+    const jobOrder={id:orderId(),profileId,job:4,count:10,banner:'job',chosenJob:'guardian'}
+    const byJob=(await http().post(endpoint).send(jobOrder).expect(200)).body.data
+    expect(byJob.heroes.every((x:string)=>['hai-tran','torren'].includes(x))).toBe(true)
+    await http().post(endpoint).send({...jobOrder,id:orderId(),chosenJob:'summoner'}).expect(422)
+    await http().post(endpoint).send({...jobOrder,id:orderId(),banner:'limited',chosenJob:''}).expect(422)
     const order = { id: orderId(), profileId, job:1, count:10 }
     const batch = (await http().post(endpoint).send(order).expect(200)).body.data
     expect(batch.heroes).toHaveLength(10)
-    expect(batch.heroes.every((hero:string) => ['torren','nera','kael'].includes(hero))).toBe(true)
+    expect(batch.heroes.every((hero:string) => book.heroes.some(h=>h.id===hero && h.job_tier===1))).toBe(true)
     const [journey] = await db.$queryRaw<{pity:number}[]>`SELECT pity FROM "NativeGuildJourney" WHERE id=${profileId}`
     expect(batch.pity).toBe(journey.pity)
     await http().post(endpoint).send({...order,id:orderId(),count:-1}).expect(400)
+    const modern={...order,id:orderId(),sequence:1,count:1}
+    const first=(await http().post(endpoint).send(modern).expect(200)).body
+    expect((await http().post(endpoint).send(modern).expect(200)).body).toEqual(first)
+    await http().post(endpoint).send({...modern,id:orderId()}).expect(422)
+    const limit=100
+    await db.$executeRaw`INSERT INTO "NativeGuildRoll"(id,"profileId",job,count,pity,heroes,"nextPity","createdAt")
+      SELECT md5(${profileId}||n::text),${profileId},1,1,0,ARRAY['torren'],0,NOW()+interval '1 millisecond'
+      FROM generate_series(1,${limit-1}::int) n`
+    await http().post(endpoint).send({...modern,id:orderId(),sequence:2}).expect(200)
+    const [size]=await db.$queryRaw<{count:number}[]>`SELECT COUNT(*)::int AS count FROM "NativeGuildRoll" WHERE "profileId"=${profileId}`
+    expect(size.count).toBe(limit)
+    await http().post(endpoint).send(modern).expect(422)
+    expect((await http().post(prefix+'/native-guild/config').send({profileId,job:4}).expect(200)).body.data.revision).toBe(2)
+
   } finally {
     await db.$executeRaw`DELETE FROM "NativeGuildRoll" WHERE "profileId"=${profileId}`
     await db.$executeRaw`DELETE FROM "NativeGuildJourney" WHERE id=${profileId}`

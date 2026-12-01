@@ -74,4 +74,11 @@ static func card(parent: Control, entry: Dictionary, level: int, height: float, 
 	label(body, entry.job, 13, SOFT, true)
 	label(body, Catalog.badge(level) + "  " + Catalog.evolution(level), 14, Catalog.badge_color(level), true)
 	if not status.is_empty(): label(body, status, 13, MINT, true)
+	var rim_art:=NinePatchRect.new()
+	rim_art.texture=preload("res://art/guild/legend-frame.png") if Catalog.initial(entry.rank)>=4 else preload("res://art/guild/frame.png")
+	rim_art.draw_center=false
+	rim_art.modulate=Color(rim,.82)
+	for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]: rim_art.set_patch_margin(side,9)
+	rim_art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	panel.add_child(rim_art)
 	return panel

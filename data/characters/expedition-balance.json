@@ -1,0 +1,202 @@
+{
+  "rank": {
+    "F": 1,
+    "E": 1.01,
+    "D": 1.02,
+    "C": 1.04,
+    "B": 1.06,
+    "A": 1.08,
+    "S": 1.1,
+    "SS": 1.12,
+    "SSS": 1.14
+  },
+  "status_duration": 3,
+  "status_stack_cap": 3,
+  "shield_cap": 0.4,
+  "tick_interval": 1,
+  "status_power": 0.16,
+  "speed_change": 0.18,
+  "defense_change": 0.2,
+  "attack_change": 0.16,
+  "fourth_cooldown": 9,
+  "status_icons": {
+    "burn": [
+      "mage",
+      1,
+      2
+    ],
+    "bleed": [
+      "fighter",
+      1,
+      1
+    ],
+    "poison": [
+      "rogue",
+      2,
+      0
+    ],
+    "slow": [
+      "mage",
+      2,
+      4
+    ],
+    "mark": [
+      "archer",
+      0,
+      1
+    ],
+    "weaken": [
+      "rogue",
+      3,
+      4
+    ],
+    "expose": [
+      "swordsman",
+      1,
+      1
+    ],
+    "stun": [
+      "fighter",
+      3,
+      1
+    ],
+    "haste": [
+      "archer",
+      4,
+      1
+    ],
+    "ward": [
+      "priest",
+      3,
+      1
+    ]
+  },
+  "job_weapons": {
+    "swordsman": [
+      "đoản kiếm"
+    ],
+    "swordmaster": [
+      "song kiếm"
+    ],
+    "knight": [
+      "kiếm và khiên"
+    ],
+    "blade-master": [
+      "trường kiếm"
+    ],
+    "crusader": [
+      "đại khiên"
+    ],
+    "sword-saint": [
+      "kiếm trận"
+    ],
+    "paladin": [
+      "kiếm thánh"
+    ],
+    "fighter": [
+      "quyền sáo"
+    ],
+    "berserker": [
+      "búa neo"
+    ],
+    "dragoon": [
+      "thương"
+    ],
+    "warlord": [
+      "trống quyền"
+    ],
+    "dragon-knight": [
+      "long thương"
+    ],
+    "warbringer": [
+      "thiết thủ"
+    ],
+    "dragon-lord": [
+      "long kích"
+    ],
+    "mage": [
+      "trượng sao"
+    ],
+    "elementalist": [
+      "pháp cầu"
+    ],
+    "sorcerer": [
+      "bút chú"
+    ],
+    "elemental-master": [
+      "lăng kính"
+    ],
+    "warlock": [
+      "ma thư"
+    ],
+    "arch-elementalist": [
+      "phong trượng"
+    ],
+    "void-arcanist": [
+      "tinh bàn"
+    ],
+    "priest": [
+      "chuông"
+    ],
+    "cleric": [
+      "lư hương"
+    ],
+    "oracle": [
+      "ngọc cầu"
+    ],
+    "high-priest": [
+      "quyền trượng"
+    ],
+    "prophet": [
+      "gương bói"
+    ],
+    "archbishop": [
+      "thánh trượng"
+    ],
+    "seraph": [
+      "chuông lông vũ"
+    ],
+    "archer": [
+      "cung gỗ"
+    ],
+    "sniper": [
+      "nỏ dài"
+    ],
+    "ranger": [
+      "cung săn"
+    ],
+    "sharpshooter": [
+      "cung ghép"
+    ],
+    "beastmaster": [
+      "ưng cung"
+    ],
+    "deadeye": [
+      "tinh cung"
+    ],
+    "wildwarden": [
+      "linh cung"
+    ],
+    "rogue": [
+      "dao găm"
+    ],
+    "assassin": [
+      "song đao"
+    ],
+    "thief": [
+      "móc dây"
+    ],
+    "shadowblade": [
+      "ám kiếm"
+    ],
+    "phantom-thief": [
+      "dây rối"
+    ],
+    "nightblade": [
+      "lưỡi liềm"
+    ],
+    "treasure-hunter": [
+      "khóa ngọc"
+    ]
+  }
+}

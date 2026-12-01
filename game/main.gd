@@ -8,6 +8,11 @@ const HeroArt = preload("res://game/hero_art.gd")
 const Guild = preload("res://scenes/guild/Guild.tscn")
 const Catalog = preload("res://game/guild/catalog.gd")
 var guild_screen: Control
+var creator_scale:=Vector2i.ZERO
+var journal:ScrollContainer
+var nav:HBoxContainer
+var section_tab:=""
+const Frame=preload("res://game/mobile_frame.gd")
 
 const INK := Color("#e8edf5")
 const MUTED := Color("#9daec5")
@@ -20,7 +25,11 @@ var content: VBoxContainer
 var resources: Label
 var notice: Label
 var battle: Battle
-var battle_page: HBoxContainer
+var activity_kind := ""
+var map_chapter:=0
+var activity_level := 1
+var dungeon_level := 1
+var battle_page: BoxContainer
 var battle_title: Label
 var hero_summary: Label
 var speed_button: Button
@@ -58,7 +67,7 @@ func _process(delta: float) -> void:
 		next_round -= delta
 		if next_round < 0.0:
 			_begin_round()
-	cast_button.disabled = not battle.active or battle.auto_skill or not battle.allies.any(func(actor: Dictionary) -> bool: return actor["hp"] > 0.0 and actor["energy"] >= 100.0)
+	cast_button.disabled = not battle.active or battle.auto_skill or not battle.allies.any(battle.ultimate_ready)
 
 func _build_shell() -> void:
 	for child in get_children():
@@ -75,20 +84,34 @@ func _build_shell() -> void:
 	var inset := MarginContainer.new()
 	add_child(inset)
 	inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_margins(inset, 27)
+	Frame.pad(inset,8)
+	inset.resized.connect(func(): Frame.pad(inset,8))
 	page = _column(inset, 16)
 
+func _creator_scale() -> void:
+	Frame.fit(get_window())
+
 func _build_creator() -> void:
+	creator_scale=get_window().content_scale_size
+	get_window().size_changed.connect(_creator_scale)
+	_creator_scale()
 	_build_shell()
-	_label(page, "TINH HẢI KÝ", 18, TEAL)
-	_label(page, "Tạo nhân vật", 41)
-	_label(page, "Chọn một nghề khởi đầu cho chuyến viễn chinh.", 16, MUTED)
-	var layout := HBoxContainer.new()
-	layout.add_theme_constant_override("separation", 16)
-	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page.add_child(layout)
-	var form := _panel(layout, false)
-	form.custom_minimum_size.x = 284
+	var inset := page.get_parent() as MarginContainer
+	Frame.pad(inset,8)
+	page.add_theme_constant_override("separation", 8)
+	_label(page, "TINH HẢI KÝ", 16, TEAL)
+	_label(page, "Tạo nhân vật", 30)
+	var scroll := ScrollContainer.new()
+	scroll.name = "CreatorScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(scroll)
+	var layout := BoxContainer.new()
+	layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	layout.add_theme_constant_override("separation", 12)
+	scroll.add_child(layout)
+	var form := _panel(layout)
 	_label(form, "Nhân vật chính", 23)
 	_label(form, "Tên nhân vật", 15, MUTED)
 	var hero_name := LineEdit.new()
@@ -112,23 +135,29 @@ func _build_creator() -> void:
 	var skill_icon := _avatar(skill_row, HeroArt.skill_icon(selected["job"], true), 34)
 	skill_icon.custom_minimum_size = Vector2(34, 34)
 	var paths := _label(skill_row, "", 15, MUTED)
+	paths.name = "BranchPreview"
+	paths.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	paths.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var techniques: Array = Jobs.JOBS[selected["job"]]["paths"]
 	preview.text = selected["job"]
 	paths.text = "%s  /  %s" % [techniques[0][0], techniques[1][0]]
 	var error := _label(form, "", 14, Color("#ff99a5"))
-	var start := _button(form, "Bắt đầu viễn chinh", func() -> void:
+	error.hide()
+	var start := _button(page, "Bắt đầu viễn chinh", func() -> void:
 		var player_name := hero_name.text.strip_edges()
 		if player_name.is_empty():
+			error.show()
 			error.text = "Hãy nhập tên nhân vật."
 			hero_name.grab_focus()
 			return
-		profile.create_profile(player_name, selected["job"], gender.get_item_text(gender.selected))
+		if profile.create_profile(player_name, selected["job"], gender.get_item_text(gender.selected)) != OK:
+			error.show()
+			error.text = "Chưa lưu được nhân vật. Hãy thử lại."
+			return
 		_build_game()
 	)
 	start.add_theme_color_override("font_color", TEAL)
-	_button(form, "Đấu trường thử nghiệm 6v6", _open_arena)
-	_button(form, "Tháp và phó bản · Web", _open_activities)
+	start.name = "StartJourney"
 	hero_name.text_submitted.connect(func(_name: String) -> void: start.pressed.emit())
 	var right := _panel(layout)
 	_label(right, "Nghề khởi đầu", 23)
@@ -140,7 +169,7 @@ func _build_creator() -> void:
 	var job_group := ButtonGroup.new()
 	for job in Jobs.JOBS:
 		var spec: Dictionary = Jobs.JOBS[job]
-		var option := _button(grid, "%s\n%s  ·  %s" % [job, spec["role"], spec["skill"]], func() -> void:
+		var option := _button(grid, "%s\n%s" % [job, spec["role"]], func() -> void:
 			selected["job"] = job
 			avatar.texture = HeroArt.starter_texture(job, gender.get_item_text(gender.selected))
 			avatar.visible = avatar.texture != null
@@ -157,37 +186,80 @@ func _build_creator() -> void:
 		option.toggle_mode = true
 		option.button_group = job_group
 		option.set_pressed_no_signal(job == selected["job"])
+	var fit := func() -> void:
+		var narrow := size.x < 640
+		layout.vertical = narrow
+		form.custom_minimum_size.x = 0 if narrow else 225
+		grid.columns = 1 if size.x < 350 else 2
+		avatar.custom_minimum_size.y = 90 if narrow else 126
+		if narrow: layout.move_child(right.get_parent().get_parent(), 0)
+		else: layout.move_child(form.get_parent().get_parent(), 0)
+	resized.connect(fit)
+	scroll.tree_exiting.connect(func(): if resized.is_connected(fit): resized.disconnect(fit), CONNECT_ONE_SHOT)
+	fit.call()
 
 func _build_game() -> void:
+	if get_window().size_changed.is_connected(_creator_scale):
+		get_window().size_changed.disconnect(_creator_scale)
+		get_window().content_scale_size=creator_scale
 	_build_shell()
-	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 12)
-	page.add_child(header)
-	var heading := _label(header, "TINH HẢI KÝ", 30, TEAL)
-	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	resources = _label(header, "", 16, GOLD)
-	resources.autowrap_mode = TextServer.AUTOWRAP_OFF
-	resources.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_button(header, "Đấu trường 6v6", _open_arena)
-	_button(header, "Tháp và phó bản · Web", _open_activities)
-	var tabs := HBoxContainer.new()
-	tabs.add_theme_constant_override("separation", 8)
-	page.add_child(tabs)
-	var tab_group := ButtonGroup.new()
-	for tab in [["battle", "Chiến đấu"], ["jobs", "Chuyển chức"]]:
-		var button := _button(tabs, tab[1], _show_tab.bind(tab[0]))
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.toggle_mode = true
-		button.button_group = tab_group
-		button.set_pressed_no_signal(tab[0] == current_tab)
-	_button(tabs, "Đồng đội", _open_guild.bind("","list"))
-	_button(tabs, "Đội hình", _open_guild.bind("","formation"))
-	_button(tabs, "Trang bị", _open_guild.bind("player","gear"))
-	_button(tabs, "Công Hội", _open_guild)
-	content = _column(page, 8)
-	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	notice = _label(page, "", 15, MUTED)
-	notice.custom_minimum_size.y = 25
+	if not get_window().size_changed.is_connected(_creator_scale): get_window().size_changed.connect(_creator_scale)
+	_creator_scale()
+	page.add_theme_constant_override("separation",4)
+	var hud:=HBoxContainer.new()
+	var trim:=PanelContainer.new()
+	trim.add_theme_stylebox_override("panel",_style(Color("#102230e6"),Color("#a28a5c"),6))
+	page.add_child(trim)
+	trim.add_child(hud)
+	var player:Dictionary=profile.data.hero
+	var portrait:=_avatar(hud,HeroArt.starter_texture(player.job,player.gender),44)
+	portrait.custom_minimum_size.x=44
+	var badge:=_label(hud,"%s · %s" % [player.name,player.job],17,GOLD)
+	badge.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	badge.autowrap_mode=TextServer.AUTOWRAP_OFF
+	badge.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	badge.tooltip_text=badge.text
+	resources=_label(hud,"",15,INK)
+	resources.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	resources.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	var menu:=MenuButton.new()
+	menu.text="Hành trang"
+	menu.custom_minimum_size.y=44
+	hud.add_child(menu)
+	var actions:=[_show_tab.bind("profile"),_show_tab.bind("jobs"),_open_guild.bind("player","gear"),_open_arena]
+	for title in ["Nhân vật","Chuyển chức","Trang bị","Đấu trường"]: menu.get_popup().add_item(title)
+	menu.get_popup().id_pressed.connect(func(i): actions[i].call())
+	journal=ScrollContainer.new()
+	journal.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	journal.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	page.add_child(journal)
+	content=_column(journal,6)
+	content.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	notice=_label(page,"",14,GOLD)
+	notice.autowrap_mode=TextServer.AUTOWRAP_OFF
+	notice.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	nav=HBoxContainer.new()
+	page.add_child(nav)
+	var destinations:=[_show_tab.bind("battle"),_open_activities,_open_guild.bind("","list"),_open_guild.bind("","formation"),_open_guild]
+	var names:=["Viễn chinh","Hải đồ","Đồng đội","Đội hình","Công hội"]
+	for i in names.size():
+		var btn:=_button(nav,names[i],destinations[i])
+		var motifs:=[HeroArt.skill_icon("Swordsman",false),preload("res://art/skills/orin-ult.png"),Catalog.portrait("lyra"),Catalog.portrait("kael"),preload("res://art/skills/lyra-skill.png")]
+		btn.icon=motifs[i]
+		btn.expand_icon=true
+		btn.add_theme_constant_override("icon_max_width",30)
+		btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		btn.clip_text=true
+		btn.tooltip_text=names[i]
+		btn.add_theme_font_size_override("font_size",14)
+		btn.add_theme_stylebox_override("normal",_style(Color("#152d3bf5"),Color("#9a8058"),8))
+		var compact:=func():
+			btn.icon=null if size.x<535 else motifs[i]
+			btn.add_theme_font_size_override("font_size",12 if size.x<535 else 14)
+		resized.connect(compact)
+		btn.tree_exiting.connect(func(): if resized.is_connected(compact): resized.disconnect(compact),CONNECT_ONE_SHOT)
+		compact.call()
 	_build_battle()
 	_show_tab("battle")
 	_begin_round()
@@ -207,7 +279,7 @@ func _open_guild(detail_id := "", landing := "home") -> void:
 	add_child(guild_screen)
 
 func _open_activities() -> void:
-	OS.shell_open("http://127.0.0.1:5173/?play=tower")
+	_show_tab("activities")
 
 func _open_arena() -> void:
 	if profile.data.has("hero"):
@@ -215,46 +287,54 @@ func _open_arena() -> void:
 	get_tree().change_scene_to_file("res://scenes/combat/CombatArena.tscn")
 
 func _build_battle() -> void:
-	battle_page = HBoxContainer.new()
-	battle_page.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	battle_page.add_theme_constant_override("separation", 16)
+	battle_page = BoxContainer.new()
+	battle_page.vertical=true
+	battle_page.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	battle_page.add_theme_constant_override("separation",2)
 	content.add_child(battle_page)
-	var field := _panel(battle_page)
-	battle_title = _label(field, "", 28)
-	battle = Battle.new()
-	battle.custom_minimum_size.y = 326
+	var field:=battle_page
+	battle_title=_label(field,"",18,GOLD)
+	battle_title.add_theme_constant_override("outline_size",4)
+	battle_title.add_theme_color_override("font_outline_color",Color("#152433"))
+	battle=Battle.new()
+	battle.custom_minimum_size.y=100
 	battle.clip_contents = true
 	battle.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	battle.speed = profile.data["speed"]
 	battle.auto_skill = profile.data["auto_skill"]
 	battle.resolved.connect(_battle_result)
 	field.add_child(battle)
-	var controls := HBoxContainer.new()
+	var controls := HFlowContainer.new()
 	controls.add_theme_constant_override("separation", 9)
 	field.add_child(controls)
 	speed_button = _button(controls, "", _change_speed)
 	skill_button = _button(controls, "", _toggle_skill)
 	cast_button = _button(controls, "Thi triển kỹ năng", func() -> void: battle.cast_ready())
-	var sidebar := _panel(battle_page, false)
-	sidebar.custom_minimum_size.x = 264
-	_label(sidebar, "Nhân vật chính", 21, TEAL)
-	var hero: Dictionary = profile.data["hero"]
-	_avatar(sidebar, HeroArt.starter_texture(hero["job"], hero["gender"]), 150)
-	cast_button.icon = HeroArt.skill_icon(hero["job"], true)
-	cast_button.expand_icon = true
-	hero_summary = _label(sidebar, "", 17)
-	_label(sidebar, "Tích lũy offline", 21, TEAL)
-	_label(sidebar, "Tối đa 8 giờ. Thưởng theo ải cao nhất đã vượt và được cộng khi mở lại game.", 15, MUTED)
+	hero_summary=Label.new()
+	page.add_child(hero_summary)
+	hero_summary.hide()
+	cast_button.icon=HeroArt.skill_icon(profile.data.hero.job,true)
+	cast_button.expand_icon=true
+	cast_button.add_theme_constant_override("icon_max_width",30)
 
 func _show_tab(tab: String) -> void:
 	current_tab = tab
+	journal.scroll_vertical=0
+	journal.vertical_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED if tab=="battle" else ScrollContainer.SCROLL_MODE_AUTO
+	for i in nav.get_child_count(): nav.get_child(i).modulate=Color.WHITE if (tab=="battle" and i==0) or (tab=="activities" and i==1) else Color("#b9cbd3")
 	for child in content.get_children():
 		if child != battle_page:
 			content.remove_child(child)
 			child.queue_free()
 	battle_page.visible = tab == "battle"
 	match tab:
+		"profile":
+			var card:=_panel(content)
+			_avatar(card,HeroArt.starter_texture(profile.data.hero.job,profile.data.hero.gender),130)
+			_label(card,hero_summary.text,18,GOLD)
+			_label(card,"Thưởng AFK tích lũy tối đa 8 giờ theo ải cao nhất đã vượt.",15,MUTED)
 		"jobs": _build_jobs()
+		"activities": _build_activities()
 	_refresh()
 
 func _build_jobs() -> void:
@@ -270,8 +350,10 @@ func _build_jobs() -> void:
 	var job_icon := _avatar(job_head, HeroArt.skill_icon(hero["job"], tier >= 2), 36)
 	job_icon.custom_minimum_size = Vector2(36, 36)
 	var job_info := _label(job_head, "%s  ·  Bậc %d/4  ·  Kỹ năng %s" % [Jobs.title(hero), tier, Jobs.skill(hero)], 19, GOLD)
+	job_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	job_info.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var columns := HBoxContainer.new()
+	var columns := BoxContainer.new()
+	columns.resized.connect(func(): columns.vertical=columns.size.x<620)
 	columns.add_theme_constant_override("separation", 13)
 	panel.add_child(columns)
 	for branch in 2:
@@ -293,6 +375,11 @@ func _build_jobs() -> void:
 func _begin_round() -> void:
 	var stage: int = profile.data["best_stage"] if farming else profile.data["stage"]
 	var team := profile.party()
+	if not profile.map_ready("normal",stage):
+		message="Chiến dịch tạm nghỉ · Hết lượt hoặc thể lực."
+		next_round=5.0
+		_refresh()
+		return
 	if team.is_empty():
 		message = "Hãy lưu một đội hình hợp lệ để ra trận."
 		_refresh()
@@ -301,6 +388,16 @@ func _begin_round() -> void:
 	_refresh()
 
 func _battle_result(victory: bool) -> void:
+	if activity_kind!="":
+		message="Đội đã rút lui. Có thể thử lại."
+		if victory:
+			var outcome:=profile.activity_reward(activity_kind,activity_level,battle.allies.map(func(a): return a.character_id))
+			message="Chiến thắng · "+loot_label(outcome) if not outcome.is_empty() else "Chưa lưu được thưởng."
+		activity_kind=""
+		farming=false
+		_begin_round()
+		_show_tab("activities")
+		return
 	var participants := battle.allies.map(func(actor): return actor.character_id)
 	if farming:
 		farming = false
@@ -319,6 +416,7 @@ func _battle_result(victory: bool) -> void:
 			_reward_failed()
 			return
 		message = "Vượt ải %d  ·  +%d EXP  +%d vàng  +%d nguyên liệu" % [battle.stage, reward["xp"], reward["gold"], reward["materials"]]
+		if reward.has("drop"): message+=" · "+str(reward.drop)
 		if not reward["gear"].is_empty():
 			message += "  ·  %s" % reward["gear"][0]
 		next_round = 2.2
@@ -340,9 +438,12 @@ func _refresh() -> void:
 	var data: Dictionary = profile.data
 	var hero: Dictionary = data["hero"]
 	var active_tier: int = hero["tier"]
-	resources.text = "Vàng  %d    ·    Nguyên liệu  %d" % [data["gold"], data["materials"]]
+	profile.refresh_energy()
+	resources.text = "Vàng %d · NL %d · Thể lực %d/%d" % [data.gold,data.materials,data.stamina,profile.MAPS.stamina_cap]
+	resources.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	battle_title.text = "Ải %02d  ·  Vịnh Triều Đen" % battle.stage
-	if battle.active and battle.stage < data["stage"]:
+	if activity_kind!="": battle_title.text="%s · %d" % [ACT_NAMES[activity_kind],activity_level]
+	elif battle.active and battle.stage < data["stage"]:
 		battle_title.text += "  ·  Quét ải"
 	hero_summary.text = "%s  ·  %s\n%s\nCấp %d  ·  Bậc %d/4\nEXP %d / %d\nKỹ năng  ·  %s\nĐội hình  ·  %d/%d" % [hero["name"], hero["gender"], Jobs.title(hero), hero["level"], active_tier, data["xp"], profile.xp_goal(), Jobs.skill(hero), profile.formations.active().size()-profile.formations.active().count(""), profile.formations.active().size()]
 	if active_tier < 4 and hero["level"] >= Jobs.PROMOTION_LEVELS[active_tier - 1]:
@@ -350,6 +451,8 @@ func _refresh() -> void:
 	speed_button.text = "Tốc độ  ×%d" % battle.speed
 	skill_button.text = "Auto Skill  %s" % ("Bật" if battle.auto_skill else "Tắt")
 	notice.text = message
+	notice.tooltip_text=message
+	notice.visible=message!=""
 
 func _change_speed() -> void:
 	battle.speed = battle.speed % 3 + 1
@@ -381,7 +484,7 @@ func _offline_report(reward: Dictionary) -> void:
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 	add_child(dialog)
-	dialog.popup_centered(Vector2i(490, 215))
+	dialog.popup_centered_clamped(Vector2i(490, 215))
 
 func _avatar(parent: Control, texture: Texture2D, height: float) -> TextureRect:
 	var avatar := TextureRect.new()
@@ -427,7 +530,7 @@ func _label(parent: Control, value: String, text_size := 16, tint := INK) -> Lab
 func _button(parent: Control, value: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = value
-	button.custom_minimum_size.y = 40
+	button.custom_minimum_size.y = 44
 	button.pressed.connect(action)
 	parent.add_child(button)
 	return button
@@ -462,3 +565,107 @@ func _theme() -> Theme:
 	result.set_stylebox("normal", "LineEdit", _style(Color("#0d1624"), Color("#334761"), 8))
 	result.set_stylebox("focus", "LineEdit", _style(Color("#111c2b"), TEAL, 8))
 	return result
+
+const ACT_NAMES={"normal":"Hải trình thường","shrine":"Điện thờ","tower":"Tháp Bóng Tối","archive":"Thư viện thủy triều","elite":"Hải trình tinh anh","forge":"Điện truyền thừa","vault":"Kho vàng hải tặc"}
+
+func loot_label(r:Dictionary) -> String:
+	var pieces:=PackedStringArray()
+	for key in ["gold","exp_books","rank_books","xp","materials"]:
+		if r.get(key,0)>0: pieces.append("%d %s" % [r[key],{"xp":"EXP","materials":"nguyên liệu","gold":"vàng","exp_books":"sách EXP","rank_books":"sách bậc"}[key]])
+	if r.has("drop"): pieces.append(r.drop)
+	return " · ".join(pieces)
+
+func _build_activities() -> void:
+	var box:=_panel(content)
+	var categories:=HFlowContainer.new()
+	box.add_child(categories)
+	if section_tab=="": section_tab="routes"
+	for pair in [["routes","Hải trình"],["tower","Tháp Bóng Tối"],["dungeons","Phó bản ngày"]]:
+		var choice:=_button(categories,pair[1],func(): section_tab=pair[0]; _show_tab("activities"))
+		if pair[0]==section_tab: choice.add_theme_color_override("font_color",GOLD)
+	var illustration:=TextureRect.new()
+	var paintings:={"routes":"meridian-harbor","tower":"blacktide-observatory","dungeons":"meridian-guild"}
+	illustration.texture=load("res://art/arenas/%s.webp" % paintings[section_tab])
+	illustration.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	illustration.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	illustration.custom_minimum_size.y=clampf(size.y*.22,64,148)
+	illustration.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	box.add_child(illustration)
+	if section_tab=="tower":
+		var cleared:=int(profile.data.get("tower_cleared",0))
+		_label(box,"Tháp Bóng Tối",24,TEAL)
+		_label(box,"Đã vượt %d / 500 tầng" % cleared,18)
+		if cleared<500:
+			var floor_no:=cleared+1
+			_label(box,loot_label(profile.activity_loot("tower",floor_no)),15,GOLD)
+			_button(box,("Đấu thủ lĩnh" if floor_no%10==0 else "Thách đấu")+" · Tầng %d" % floor_no,_challenge.bind("tower",floor_no))
+		return
+	if section_tab=="routes":
+		var eligible:=profile.daily_team(profile.daily_day())
+		_label(box,"Hải đồ nâng bậc",22,TEAL)
+		_label(box,"Mỗi ải thắng rơi 1 món. Lượt làm mới lúc 0h Việt Nam. Thể lực hồi 1 điểm mỗi 5 phút.",15,MUTED)
+		var chapters:=OptionButton.new()
+		box.add_child(chapters)
+		for i in profile.MAPS.chapters.size():
+			chapters.add_item("%d · %s" % [i+1,profile.MAPS.chapters[i].name])
+		chapters.select(map_chapter)
+		chapters.item_selected.connect(func(i): map_chapter=i; _show_tab("activities"))
+		for slot in 6:
+			var kind: String=["normal","normal","normal","elite","elite","shrine"][slot]
+			var level:int=map_chapter*3+slot+1 if slot<3 else (map_chapter*2+slot-2 if slot<5 else map_chapter+1)
+			var title:="%s %d.%d · %s" % [ACT_NAMES[kind],map_chapter+1,slot+1 if slot<3 else (slot-2 if slot<5 else 1),profile.map_item(kind,level)]
+			var btn:=_map_button(box,kind,level,title)
+			btn.disabled=btn.disabled or not profile.activity_allowed(kind,level) or (kind=="shrine" and eligible.is_empty())
+		return
+	var cleared:=int(profile.data.get("tower_cleared",0))
+	_label(box,"Phó bản nguyên liệu",22,TEAL)
+	var levels:=OptionButton.new()
+	box.add_child(levels)
+	for threshold in profile.TIER_UNLOCKS:
+		levels.add_item("Độ khó %d · Mở ở tầng %d" % [levels.item_count+1,threshold])
+		levels.set_item_disabled(levels.item_count-1,threshold>cleared)
+	levels.select(dungeon_level-1)
+	levels.item_selected.connect(func(i): dungeon_level=i+1; _show_tab("activities"))
+	for kind in ["archive","vault"]:
+		_map_button(box,kind,dungeon_level,ACT_NAMES[kind]+" · "+loot_label(profile.activity_loot(kind,dungeon_level)))
+	var day:=profile.daily_day()
+	var eligible:=profile.daily_team(day)
+	_label(box,"Điện truyền thừa · Phó bản ngày",21,TEAL)
+	_label(box,"Hôm nay: %s · %d tướng hợp lệ trong đội hình" % [profile.DAILY_LABEL[day],eligible.size()],16,GOLD)
+	_label(box,"T2/T5: nữ · T3/T6: vật lý · T4/T7: phép · CN: tất cả. Đổi lịch lúc 0h Việt Nam.",14,MUTED)
+	var names:=PackedStringArray()
+	for unit in eligible: names.append(unit.name)
+	_label(box,", ".join(names) if names.size()>0 else "Hãy xếp tướng phù hợp vào đội hình.",15)
+	var gate:=_map_button(box,"forge",dungeon_level,"Sách bậc · "+loot_label(profile.activity_loot("forge",dungeon_level)))
+	gate.disabled=gate.disabled or eligible.is_empty()
+	for key in ["exp_books","rank_books"]:
+		var amount:=int(profile.data.get(key,0))
+		var grade:=int(profile.data.hero.get("training_grade",0))
+		var title:="Dùng sách EXP · +100 EXP" if key=="exp_books" else "Luyện bậc %d/20 · Cần %d sách" % [grade,grade+1]
+		if key=="rank_books" and grade==20: title="Huấn luyện tối đa"
+		_button(box,title+" (%d)" % amount,_use_book.bind(key)).disabled=amount<=0 or (key=="rank_books" and (grade>=20 or amount<grade+1))
+
+	if message!="": _label(box,message,15,GOLD)
+
+func _use_book(key:String) -> void:
+	message="Đã dùng sách." if profile.use_activity_book(key) else "Chưa dùng được sách."
+	_show_tab("activities")
+
+func _challenge(kind:String,level:int) -> void:
+	if not profile.activity_allowed(kind,level) or profile.party().is_empty(): return
+	if not profile.map_ready(kind,level): return
+	var team:=profile.daily_team(profile.daily_day()) if kind in ["forge","shrine"] else profile.party()
+	if team.is_empty() or activity_kind!="": return
+	activity_kind=kind
+	activity_level=level
+	next_round=-1
+	var difficulty:int=level if kind in ["tower","elite","shrine","normal"] else profile.TIER_UNLOCKS[level-1]+1
+	var boss:=level%(10 if kind=="tower" else 5)==0
+	battle.begin(team,difficulty,false,1 if boss or kind=="elite" else 0,kind)
+	_show_tab("battle")
+
+func _map_button(box:Control,kind:String,level:int,title:String) -> Button:
+	var button:=_button(box,"%s\n%d thể lực · còn %d/%d lượt" % [title,profile.MAPS.cost[kind],profile.map_left(kind,level),profile.MAPS.limits[kind]],_challenge.bind(kind,level))
+	button.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	button.disabled=not profile.map_ready(kind,level)
+	return button
