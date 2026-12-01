@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "starting_tickets": 10,
+  "ticket_gold": 90,
+  "growth_per_step": 0.08,
+  "evolution_costs": [
+    20,
+    40,
+    60,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "ranks": {
+    "F": [
+      1,
+      "b6c3c8"
+    ],
+    "E": [
+      1,
+      "87cfab"
+    ],
+    "D": [
+      1,
+      "72badc"
+    ],
+    "C": [
+      1,
+      "a29be3"
+    ],
+    "B": [
+      3,
+      "d594ed"
+    ],
+    "A": [
+      3,
+      "f7c76f"
+    ],
+    "S": [
+      4,
+      "ff996c"
+    ],
+    "SS": [
+      4,
+      "f58ab5"
+    ],
+    "SSS": [
+      4,
+      "ffe4a3"
+    ]
+  },
+  "featured": [
+    "hai-tran",
+    "lyra",
+    "sable"
+  ],
+  "heroes": [
+    {
+      "id": "torren",
+      "name": "Torren",
+      "job": "Swordsman",
+      "gender": "Nam",
+      "rank": "F",
+      "sheet": "res://art/characters/swordsman-male-sheet.png"
+    },
+    {
+      "id": "nera",
+      "name": "Nera",
+      "job": "Archer",
+      "gender": "Nữ",
+      "rank": "E",
+      "sheet": "res://art/characters/nera-sheet.png"
+    },
+    {
+      "id": "kael",
+      "name": "Kael",
+      "job": "Fighter",
+      "gender": "Nam",
+      "rank": "D",
+      "sheet": "res://art/characters/kael-sheet.png"
+    },
+    {
+      "id": "sable",
+      "name": "Sable",
+      "job": "Rogue",
+      "gender": "Nữ",
+      "rank": "C",
+      "sheet": "res://art/characters/sable-sheet.png"
+    },
+    {
+      "id": "orin",
+      "name": "Orin",
+      "job": "Mage",
+      "gender": "Nam",
+      "rank": "B",
+      "sheet": "res://art/characters/orin-sheet.png"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "job": "Priest",
+      "gender": "Nữ",
+      "rank": "A",
+      "sheet": "res://art/characters/lyra-sheet.png"
+    },
+    {
+      "id": "lam-vu",
+      "name": "Lam Vũ",
+      "job": "Rogue",
+      "gender": "Nam",
+      "rank": "S",
+      "sheet": "res://art/characters/diver-sheet.png"
+    },
+    {
+      "id": "ha-san",
+      "name": "Hạ San",
+      "job": "Archer",
+      "gender": "Nữ",
+      "rank": "SS",
+      "sheet": "res://art/characters/gunner-sheet.png"
+    },
+    {
+      "id": "hai-tran",
+      "name": "Hải Trấn",
+      "job": "Fighter",
+      "gender": "Nam",
+      "rank": "SSS",
+      "sheet": "res://art/characters/warden-sheet.png"
+    }
+  ]
+}

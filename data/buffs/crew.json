@@ -1,0 +1,72 @@
+{
+  "attack": {
+    "shape": "surge",
+    "color": "ff996c",
+    "duration": 5,
+    "value": 0.35,
+    "max_stacks": 1,
+    "priority": 0,
+    "tick": 1,
+    "group": "buffs"
+  },
+  "defense": {
+    "shape": "guard",
+    "color": "9cd9ff",
+    "duration": 5,
+    "value": 0.3,
+    "max_stacks": 1,
+    "priority": 1,
+    "tick": 1,
+    "group": "buffs"
+  },
+  "crit": {
+    "shape": "stars",
+    "color": "ffe292",
+    "duration": 6,
+    "value": 0.28,
+    "max_stacks": 1,
+    "priority": 2,
+    "tick": 1,
+    "group": "buffs"
+  },
+  "haste": {
+    "shape": "echo",
+    "color": "87e3d4",
+    "duration": 4,
+    "value": 0.35,
+    "max_stacks": 1,
+    "priority": 3,
+    "tick": 1,
+    "group": "buffs"
+  },
+  "energy": {
+    "shape": "rune",
+    "color": "b5a7ff",
+    "duration": 6,
+    "value": 5,
+    "max_stacks": 1,
+    "priority": 4,
+    "tick": 1,
+    "group": "buffs"
+  },
+  "regen": {
+    "shape": "cross",
+    "color": "79efba",
+    "duration": 5,
+    "value": 0.08,
+    "max_stacks": 1,
+    "priority": 5,
+    "tick": 1,
+    "group": "buffs"
+  },
+  "shield": {
+    "shape": "dome",
+    "color": "ffe7a8",
+    "duration": 6,
+    "value": 0.22,
+    "max_stacks": 1,
+    "priority": 6,
+    "tick": 1,
+    "group": "buffs"
+  }
+}

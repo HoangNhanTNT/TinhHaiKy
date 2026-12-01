@@ -1,0 +1,75 @@
+{
+  "version": "0.1.0",
+  "channel": "development",
+  "jobs": [
+    {
+      "id": "swordsman",
+      "names": {
+        "vi": "Kiếm sĩ",
+        "en": "Swordsman"
+      },
+      "tier": 1,
+      "skillIds": []
+    },
+    {
+      "id": "fighter",
+      "names": {
+        "vi": "Võ sĩ",
+        "en": "Fighter"
+      },
+      "tier": 1,
+      "skillIds": []
+    },
+    {
+      "id": "mage",
+      "names": {
+        "vi": "Pháp sư",
+        "en": "Mage"
+      },
+      "tier": 1,
+      "skillIds": []
+    },
+    {
+      "id": "priest",
+      "names": {
+        "vi": "Tu sĩ",
+        "en": "Priest"
+      },
+      "tier": 1,
+      "skillIds": []
+    },
+    {
+      "id": "archer",
+      "names": {
+        "vi": "Cung thủ",
+        "en": "Archer"
+      },
+      "tier": 1,
+      "skillIds": []
+    },
+    {
+      "id": "rogue",
+      "names": {
+        "vi": "Đạo tặc",
+        "en": "Rogue"
+      },
+      "tier": 1,
+      "skillIds": []
+    }
+  ],
+  "skills": [],
+  "monsters": [],
+  "items": [],
+  "campaign": [],
+  "reserved": {
+    "heroes": {},
+    "maps": {},
+    "combat": {},
+    "ai": {},
+    "afk": {},
+    "equipment": {},
+    "summon": {},
+    "events": {},
+    "localization": {}
+  }
+}

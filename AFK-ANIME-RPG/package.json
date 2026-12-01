@@ -1,0 +1,50 @@
+{
+  "name": "afk-anime-rpg",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": "^22.12 || ^24.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "db:generate": "dotenv -e .env -- prisma generate --schema database/schema.prisma",
+    "db:prepare": "dotenv -e .env -- node scripts/prepare-prisma.mjs",
+    "db:migrate": "dotenv -e .env -- prisma migrate deploy --schema database/schema.prisma",
+    "db:seed": "dotenv -e .env -- tsx database/seeds/development.ts",
+    "build:shared": "pnpm --filter \"./packages/**\" -r build",
+    "prepare:dev": "pnpm build:shared && pnpm db:prepare",
+    "dev": "pnpm prepare:dev && concurrently -k -n game,api,admin,worker \"pnpm --filter @afk/game-client dev\" \"pnpm --filter @afk/game-server dev\" \"pnpm --filter @afk/admin-panel dev\" \"pnpm --filter @afk/worker dev\"",
+    "dev:client": "pnpm build:shared && pnpm --filter @afk/game-client dev",
+    "dev:server": "pnpm prepare:dev && pnpm --filter @afk/game-server dev",
+    "dev:admin": "pnpm build:shared && pnpm --filter @afk/admin-panel dev",
+    "dev:worker": "pnpm --filter @afk/worker dev",
+    "build": "pnpm db:prepare && pnpm -r build",
+    "typecheck": "pnpm prepare:dev && pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "pnpm prepare:dev && vitest run && pnpm --filter @afk/game-server test:unit",
+    "test:integration": "pnpm prepare:dev && pnpm --filter @afk/game-server test:integration",
+    "test:browser": "dotenv -e .env -- playwright test"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "@node-rs/argon2": "2.0.2",
+    "@afk/game-config": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@playwright/test": "1.57.0",
+    "@types/node": "24.10.1",
+    "concurrently": "9.2.1",
+    "dotenv-cli": "11.0.0",
+    "eslint": "9.39.1",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.7.4",
+    "prisma": "6.19.0",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.49.0",
+    "vitest": "3.2.6"
+  }
+}

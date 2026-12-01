@@ -1,0 +1,309 @@
+#view.activity-view {
+  width: 100%;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0.6rem 0.8rem max(0.9rem, env(safe-area-inset-bottom));
+  color: #e9eedf;
+}
+.activity-shell {
+  --edge: rgba(212, 179, 120, 0.55);
+  --paper: #ffedc6;
+  --mint: #a6e3cb;
+  display: grid;
+  gap: 0.75rem;
+}
+.activity-shell h1,
+.activity-shell h2,
+.activity-shell p {
+  margin: 0;
+}
+.act-head,
+.act-line,
+.act-nav,
+.act-controls,
+.act-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.act-head,
+.act-line,
+.act-foot {
+  justify-content: space-between;
+}
+.act-head small,
+.act-hero small {
+  color: #e2c58f;
+  letter-spacing: 0.13em;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+.act-head h1 {
+  font:
+    600 clamp(1.4rem, 5vw, 2rem)/1.25 var(--font-serif);
+  color: var(--paper);
+}
+.activity-shell button,
+.activity-shell select {
+  min-height: 44px;
+  font: inherit;
+  color: #eef2eb;
+  border: 1px solid var(--edge);
+  background: #18323e;
+  border-radius: 0.55rem;
+  padding: 0.48rem 0.7rem;
+  cursor: pointer;
+}
+.activity-shell button[aria-pressed='true'],
+.activity-shell button.selected {
+  background: #254944;
+  border-color: #acdfbd;
+  color: #eeffe8;
+}
+.activity-shell button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.act-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.act-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(155px, 27svh, 248px);
+  padding: 1rem;
+  border: 1px solid #66766b;
+  border-radius: 0.8rem;
+  background-position: center;
+  background-size: cover;
+}
+.act-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0c1728da, #11213218 76%),
+    linear-gradient(0deg, #0b1828bb, transparent 60%);
+}
+.act-hero h2 {
+  font:
+    650 clamp(1.85rem, 8vw, 3.3rem)/1.15 var(--font-serif);
+  color: var(--paper);
+  margin: 0.29rem 0;
+}
+.act-hero p {
+  color: #d8e4db;
+  text-wrap: pretty;
+}
+.act-card {
+  border: 1px solid rgba(212, 179, 120, 0.45);
+  background: linear-gradient(170deg, rgba(22, 34, 52, 0.94), rgba(10, 20, 31, 0.96));
+  border-radius: 8px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.55rem;
+  box-shadow: 0 10px 26px rgba(3, 10, 16, 0.68);
+}
+.act-card h2 {
+  font: 700 1.04rem/1.25 var(--font-sans);
+  color: #f3e4be;
+}
+.act-floors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.33rem;
+}
+.act-floors button {
+  padding: 0.2rem;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.act-floors small {
+  font-size: 0.62rem;
+  line-height: 1.1;
+  color: #add1ca;
+}
+.act-select {
+  min-width: 0;
+  flex: 1;
+}
+.act-packs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.activity-shell .act-pack {
+  padding: 0.4rem;
+  min-width: 0;
+  min-height: 58px;
+  color: var(--paper);
+  font-weight: 650;
+  background-size: cover;
+  background-position: 82% center;
+  text-shadow: 0 1px 3px #000;
+}
+.act-loot {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.act-loot span {
+  border: 1px solid #485c57;
+  border-radius: 0.35rem;
+  background: #183239;
+  padding: 0.23rem 0.45rem;
+  color: #f5deae;
+  font-size: 0.82rem;
+}
+.act-party {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.act-party img {
+  width: 100%;
+  height: clamp(37px, 9vw, 55px);
+  object-fit: contain;
+  display: block;
+}
+.act-party strong {
+  font-size: 0.72rem;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+.activity-shell .act-play {
+  background: #abdcc0;
+  border-color: #c4edd0;
+  color: #142b2c;
+  font-weight: 750;
+  min-width: 8.5rem;
+}
+.act-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: 0.5rem 0.1rem max(0.5rem, env(safe-area-inset-bottom));
+  background: #101f2cf5;
+}
+.act-foot > span {
+  font-size: 0.8rem;
+  color: #b8cbd0;
+  max-width: 50%;
+}
+.act-main,
+.act-side {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+  min-width: 0;
+}
+.activity-view .bay-arena {
+  height: clamp(225px, 39svh, 460px);
+  border-radius: 0.65rem;
+  background-size: cover;
+}
+.act-live {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.act-live button {
+  padding: 0.28rem 0.4rem;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.8rem;
+}
+.act-live progress {
+  width: 100%;
+  height: 5px;
+  display: block;
+  accent-color: #e7c272;
+}
+.act-notice {
+  color: #ffdb92;
+  line-height: 1.35;
+}
+.act-result h2 {
+  font:
+    600 1.65rem/1.25 var(--font-serif);
+  color: #ffe5a9;
+}
+@media (min-width: 760px) {
+  #view.activity-view {
+    padding: 1rem 1.6rem;
+  }
+  .act-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.78fr);
+    gap: 0.9rem;
+  }
+  .act-nav {
+    max-width: 26rem;
+  }
+  .act-foot {
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+  .act-live {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  .act-layout {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .act-hero {
+    background-position: 82% center;
+  }
+  .act-side .act-card {
+    padding: 0.6rem;
+  }
+  .act-head button {
+    font-size: 0.78rem;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .act-hero {
+    min-height: 125px;
+  }
+  .activity-view .bay-arena {
+    height: 56vh;
+  }
+  .act-foot {
+    position: static;
+  }
+}
+
+.act-ranks {
+  max-height: 75svh;
+  width: min(88vw, 25rem);
+  border: 1px solid #698477;
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+  color: #f3e5bf;
+  background: #112830;
+}
+.act-ranks::backdrop {
+  background: #07131ac9;
+}
+.act-ranks ol {
+  padding: 0 0 0 1.3rem;
+}
+.act-ranks li {
+  padding: 0.2rem 0;
+}
+.act-ranks button {
+  min-height: 44px;
+}

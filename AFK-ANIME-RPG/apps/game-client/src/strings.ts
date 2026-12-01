@@ -1,0 +1,51 @@
+import type { Locale } from '@afk/shared-types'
+
+const vi = {
+  language: 'English',
+  login: 'Đăng nhập',
+  register: 'Tạo tài khoản',
+  email: 'Email',
+  password: 'Mật khẩu',
+  logout: 'Đăng xuất',
+  welcome: 'Lên đường viễn chinh',
+  intro: 'Đăng nhập để vào Tinh Hải Ký.',
+  loading: 'Đang tải tài nguyên…',
+  loaded: 'Đang kiểm tra phiên đăng nhập…',
+  world: 'Vào khu thử nghiệm',
+  current: 'Phiên của bạn',
+  menu: 'Bến viễn chinh',
+  menuText: 'Bản thử nghiệm nền tảng Tinh Hải Ký.',
+  stale: 'Yêu cầu chưa hoàn tất. Vui lòng thử lại.',
+  back: 'Về bến viễn chinh',
+  worldName: 'Sân thử nghiệm 2.5D',
+  worldNote:
+    'Khu vực thử nghiệm góc nhìn đẳng cự. Tạo nhân vật và chiến đấu sẽ mở ở các giai đoạn sau.',
+  artFailed: 'Không tải được một số tài nguyên.',
+  retry: 'Tải lại',
+  signinRequired: 'Phiên đăng nhập đã hết hạn.',
+}
+const en: typeof vi = {
+  language: 'Tiếng Việt',
+  login: 'Sign in',
+  register: 'Create account',
+  email: 'Email',
+  password: 'Password',
+  logout: 'Sign out',
+  welcome: 'Begin your expedition',
+  intro: 'Sign in to enter Tinh Hải Ký.',
+  loading: 'Loading assets…',
+  loaded: 'Checking your session…',
+  world: 'Enter development yard',
+  current: 'Signed in as',
+  menu: 'Expedition harbor',
+  menuText: 'The Tinh Hải Ký foundation preview.',
+  stale: 'The request could not be completed. Try again.',
+  back: 'Return to harbor',
+  worldName: '2.5D development yard',
+  worldNote:
+    'A test area for the isometric view. Character creation and combat arrive in later phases.',
+  artFailed: 'Some assets could not be loaded.',
+  retry: 'Reload',
+  signinRequired: 'Your session has expired.',
+}
+export const strings: Record<Locale, typeof vi> = { vi, en }

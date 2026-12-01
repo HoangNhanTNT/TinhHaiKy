@@ -1,0 +1,72 @@
+{
+  "poison": {
+    "shape": "venom",
+    "color": "b6e177",
+    "duration": 5,
+    "value": 0.09,
+    "max_stacks": 3,
+    "priority": 10,
+    "tick": 1,
+    "group": "debuffs"
+  },
+  "burn": {
+    "shape": "ember",
+    "color": "ffa16c",
+    "duration": 4,
+    "value": 0.12,
+    "max_stacks": 2,
+    "priority": 11,
+    "tick": 1,
+    "group": "debuffs"
+  },
+  "freeze": {
+    "shape": "cage",
+    "color": "abefff",
+    "duration": 1.25,
+    "value": 1,
+    "max_stacks": 1,
+    "priority": 12,
+    "tick": 1,
+    "group": "debuffs"
+  },
+  "stun": {
+    "shape": "stars",
+    "color": "ffe58c",
+    "duration": 0.9,
+    "value": 1,
+    "max_stacks": 1,
+    "priority": 13,
+    "tick": 1,
+    "group": "debuffs"
+  },
+  "silence": {
+    "shape": "sigil",
+    "color": "dca8ff",
+    "duration": 2.5,
+    "value": 1,
+    "max_stacks": 1,
+    "priority": 14,
+    "tick": 1,
+    "group": "debuffs"
+  },
+  "armor_break": {
+    "shape": "shatter",
+    "color": "ffaca3",
+    "duration": 4,
+    "value": 0.22,
+    "max_stacks": 1,
+    "priority": 15,
+    "tick": 1,
+    "group": "debuffs"
+  },
+  "slow": {
+    "shape": "net",
+    "color": "95bdff",
+    "duration": 4,
+    "value": 0.35,
+    "max_stacks": 1,
+    "priority": 16,
+    "tick": 1,
+    "group": "debuffs"
+  }
+}

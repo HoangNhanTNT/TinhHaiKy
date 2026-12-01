@@ -1,0 +1,213 @@
+/* Tinh Hải Ký — Oriental Maritime Fantasy Design System */
+:root {
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora Variable', 'Noto Serif', 'Times New Roman', serif;
+
+  /* Core Maritime Palette */
+  --deep-ocean: #102b36;
+  --abyss-ocean: #07161e;
+  --ocean-jade: #287d83;
+  --seafoam-jade: #78d8c8;
+  --antique-gold: #d4b378;
+  --bright-gold: #ffe4a3;
+  --parchment: #f3e3c0;
+  --parchment-muted: #cbb996;
+  --dark-wood: #593f30;
+  --dark-wood-deep: #2b1d16;
+  --crimson-seal: #9e3729;
+
+  /* Rarity Palette */
+  --rank-f: #b6c3c8;
+  --rank-e: #87cfab;
+  --rank-d: #72badc;
+  --rank-c: #a29be3;
+  --rank-b: #d594ed;
+  --rank-a: #f7c76f;
+  --rank-s: #ff996c;
+  --rank-ss: #f58ab5;
+  --rank-sss: #ffe4a3;
+
+  /* Ornamental Surfaces */
+  --panel-wood: linear-gradient(172deg, #1b2f3acc 0%, #0d1f29f2 100%);
+  --panel-parchment: linear-gradient(165deg, #2b2119f2 0%, #161f26f7 100%);
+  --frame-gold: 1px solid rgba(212, 179, 120, 0.58);
+  --frame-gold-strong: 1px solid rgba(255, 224, 152, 0.82);
+  --shadow-ornate:
+    0 12px 32px rgba(3, 10, 16, 0.72),
+    inset 0 1px 0 rgba(255, 232, 180, 0.16),
+    inset 0 -2px 0 rgba(4, 12, 18, 0.65);
+
+  color-scheme: dark;
+  color: var(--parchment);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background: var(--abyss-ocean);
+}
+
+/* Reusable Game Buttons */
+.g-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 38px;
+  padding: 0.46rem 0.92rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--parchment);
+  background: linear-gradient(180deg, #204552 0%, #122a36 52%, #0c1d27 100%);
+  border: 1px solid #8c764c;
+  border-radius: 5px;
+  box-shadow:
+    0 3px 8px rgba(3, 9, 14, 0.55),
+    inset 0 1px 0 rgba(243, 227, 192, 0.25),
+    inset 0 -2px 0 rgba(6, 15, 22, 0.7);
+  cursor: pointer;
+  transition:
+    transform 0.14s ease,
+    filter 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.g-btn::before,
+.g-btn::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(244, 216, 154, 0.55);
+  pointer-events: none;
+}
+.g-btn::before {
+  top: 2px;
+  left: 2px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.g-btn::after {
+  right: 2px;
+  bottom: 2px;
+  border-left: 0;
+  border-top: 0;
+}
+.g-btn:hover:not(:disabled) {
+  border-color: var(--bright-gold);
+  filter: brightness(1.12);
+  box-shadow:
+    0 5px 14px rgba(10, 30, 42, 0.75),
+    0 0 12px rgba(212, 179, 120, 0.28),
+    inset 0 1px 0 rgba(255, 238, 196, 0.35);
+}
+.g-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.g-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.g-btn.is-gold,
+.hub-btn.primary {
+  color: #291808;
+  background: linear-gradient(180deg, #ffe7aa 0%, #e1b86d 52%, #b88842 100%);
+  border-color: #fff0be;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.45);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.6),
+    0 0 16px rgba(244, 198, 108, 0.24),
+    inset 0 1px 0 rgba(255, 252, 232, 0.75),
+    inset 0 -2px 0 rgba(112, 74, 24, 0.65);
+}
+.g-btn.is-jade {
+  color: #ebfffb;
+  background: linear-gradient(180deg, #2d8f92 0%, #1d6269 55%, #13444b 100%);
+  border-color: #7cded0;
+}
+.g-btn.is-wood {
+  color: var(--parchment);
+  background: linear-gradient(180deg, #694937 0%, #483024 60%, #312018 100%);
+  border-color: #c59f64;
+}
+.g-btn.is-mini {
+  min-height: 28px;
+  padding: 0.22rem 0.56rem;
+  font-size: 0.75rem;
+}
+.g-btn.active {
+  border-color: var(--bright-gold);
+  box-shadow:
+    0 0 14px rgba(244, 212, 138, 0.35),
+    inset 0 0 12px rgba(244, 212, 138, 0.18);
+}
+
+/* Game Icon sizing */
+.g-icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.g-icon svg,
+.g-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.g-icon img {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.g-icon.is-inline {
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+}
+
+/* Ornamental Notification Dot */
+.g-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2b2, #ff6438 65%, #a11b10);
+  border: 1.5px solid #fff0cc;
+  box-shadow: 0 0 8px #ff7b47;
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+/* Progress Bars */
+.g-bar {
+  position: relative;
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #061218;
+  border: 1px solid rgba(212, 179, 120, 0.42);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.g-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #287d83 0%, #63d7c3 55%, #d6fff2 100%);
+  transition: width 0.25s ease;
+}
+.g-bar.is-boss .g-bar-fill {
+  background: linear-gradient(90deg, #91241c 0%, #e05336 58%, #ffc67a 100%);
+}
+.g-bar.is-gold .g-bar-fill {
+  background: linear-gradient(90deg, #9d6f2c 0%, #dfb05d 55%, #fff0b4 100%);
+}

@@ -1,0 +1,1108 @@
+{
+  "swordsman-female_basic": {
+    "name": {
+      "vi": "Hoành Trảm",
+      "en": "Tide Cut"
+    },
+    "description": {
+      "vi": "Hoành Trảm · đòn thường",
+      "en": "Tide Cut · basic"
+    },
+    "character_id": "swordsman-female",
+    "job": "Swordsman",
+    "slot": "basic",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "tide",
+    "damage_type": "physical",
+    "coefficient": 0.89,
+    "cooldown": 1.04,
+    "duration": 0.52,
+    "hits": [
+      0.24
+    ],
+    "energy_cost": 0,
+    "animation": "swordsman-female_basic",
+    "vfx": "swordsman-female_basic",
+    "sfx": "swordsman-female_basic"
+  },
+  "swordsman-female_skill1": {
+    "name": {
+      "vi": "Lướt Sóng",
+      "en": "Breaker Dash"
+    },
+    "description": {
+      "vi": "Lướt Sóng · kỹ năng I",
+      "en": "Breaker Dash · skill1"
+    },
+    "character_id": "swordsman-female",
+    "job": "Swordsman",
+    "slot": "skill1",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "armor_break",
+    "element": "tide",
+    "damage_type": "physical",
+    "coefficient": 1.16,
+    "cooldown": 4.7,
+    "duration": 0.65,
+    "hits": [
+      0.32
+    ],
+    "energy_cost": 0,
+    "animation": "swordsman-female_skill1",
+    "vfx": "swordsman-female_skill1",
+    "sfx": "swordsman-female_skill1"
+  },
+  "swordsman-female_skill2": {
+    "name": {
+      "vi": "Tam Trảm",
+      "en": "Triple Cut"
+    },
+    "description": {
+      "vi": "Tam Trảm · kỹ năng II",
+      "en": "Triple Cut · skill2"
+    },
+    "character_id": "swordsman-female",
+    "job": "Swordsman",
+    "slot": "skill2",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "tide",
+    "damage_type": "physical",
+    "coefficient": 0.57,
+    "cooldown": 6.1,
+    "duration": 0.84,
+    "hits": [
+      0.22,
+      0.41,
+      0.66
+    ],
+    "energy_cost": 0,
+    "animation": "swordsman-female_skill2",
+    "vfx": "swordsman-female_skill2",
+    "sfx": "swordsman-female_skill2"
+  },
+  "swordsman-female_skill3": {
+    "name": {
+      "vi": "Kiếm Triều",
+      "en": "Tidal Wheel"
+    },
+    "description": {
+      "vi": "Kiếm Triều · kỹ năng III",
+      "en": "Tidal Wheel · skill3"
+    },
+    "character_id": "swordsman-female",
+    "job": "Swordsman",
+    "slot": "skill3",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "splash",
+    "status": "slow",
+    "element": "tide",
+    "damage_type": "physical",
+    "coefficient": 1.3,
+    "cooldown": 7.8,
+    "duration": 0.8,
+    "hits": [
+      0.48
+    ],
+    "energy_cost": 0,
+    "animation": "swordsman-female_skill3",
+    "vfx": "swordsman-female_skill3",
+    "sfx": "swordsman-female_skill3"
+  },
+  "swordsman-female_skill4": {
+    "name": {
+      "vi": "Thế Thủ",
+      "en": "Harbor Guard"
+    },
+    "description": {
+      "vi": "Thế Thủ · nội tại",
+      "en": "Harbor Guard · skill4"
+    },
+    "character_id": "swordsman-female",
+    "job": "Swordsman",
+    "slot": "skill4",
+    "type": "passive",
+    "trigger": "under_attack",
+    "action": "status",
+    "target": "self",
+    "status": "defense",
+    "element": "tide",
+    "damage_type": "physical",
+    "coefficient": 0,
+    "cooldown": 8.4,
+    "duration": 0.49,
+    "hits": [
+      0.2
+    ],
+    "energy_cost": 0,
+    "animation": "swordsman-female_skill4",
+    "vfx": "swordsman-female_skill4",
+    "sfx": "swordsman-female_skill4"
+  },
+  "swordsman-female_ultimate": {
+    "name": {
+      "vi": "Hải Luân Trảm",
+      "en": "Ocean Halo"
+    },
+    "description": {
+      "vi": "Hải Luân Trảm · tuyệt kỹ",
+      "en": "Ocean Halo · ultimate"
+    },
+    "character_id": "swordsman-female",
+    "job": "Swordsman",
+    "slot": "ultimate",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "enemies",
+    "status": "armor_break",
+    "element": "tide",
+    "damage_type": "physical",
+    "coefficient": 0.78,
+    "cooldown": 3,
+    "duration": 1.52,
+    "hits": [
+      0.51,
+      0.91,
+      1.26
+    ],
+    "energy_cost": 100,
+    "animation": "swordsman-female_ultimate",
+    "vfx": "swordsman-female_ultimate",
+    "sfx": "swordsman-female_ultimate"
+  },
+  "kael_basic": {
+    "name": {
+      "vi": "Thiết Quyền",
+      "en": "Iron Fist"
+    },
+    "description": {
+      "vi": "Thiết Quyền · đòn thường",
+      "en": "Iron Fist · basic"
+    },
+    "character_id": "kael",
+    "job": "Fighter",
+    "slot": "basic",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "earth",
+    "damage_type": "physical",
+    "coefficient": 1,
+    "cooldown": 1.04,
+    "duration": 0.56,
+    "hits": [
+      0.29
+    ],
+    "energy_cost": 0,
+    "animation": "kael_basic",
+    "vfx": "kael_basic",
+    "sfx": "kael_basic"
+  },
+  "kael_skill1": {
+    "name": {
+      "vi": "Liệt Địa",
+      "en": "Fault Line"
+    },
+    "description": {
+      "vi": "Liệt Địa · kỹ năng I",
+      "en": "Fault Line · skill1"
+    },
+    "character_id": "kael",
+    "job": "Fighter",
+    "slot": "skill1",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "line",
+    "status": "stun",
+    "element": "earth",
+    "damage_type": "physical",
+    "coefficient": 1.15,
+    "cooldown": 4.7,
+    "duration": 0.76,
+    "hits": [
+      0.44
+    ],
+    "energy_cost": 0,
+    "animation": "kael_skill1",
+    "vfx": "kael_skill1",
+    "sfx": "kael_skill1"
+  },
+  "kael_skill2": {
+    "name": {
+      "vi": "Phá Giáp",
+      "en": "Breaker Fist"
+    },
+    "description": {
+      "vi": "Phá Giáp · kỹ năng II",
+      "en": "Breaker Fist · skill2"
+    },
+    "character_id": "kael",
+    "job": "Fighter",
+    "slot": "skill2",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "armor_break",
+    "element": "earth",
+    "damage_type": "physical",
+    "coefficient": 1.4,
+    "cooldown": 6.1,
+    "duration": 0.7,
+    "hits": [
+      0.39
+    ],
+    "energy_cost": 0,
+    "animation": "kael_skill2",
+    "vfx": "kael_skill2",
+    "sfx": "kael_skill2"
+  },
+  "kael_skill3": {
+    "name": {
+      "vi": "Chấn Sơn",
+      "en": "Quake Hammer"
+    },
+    "description": {
+      "vi": "Chấn Sơn · kỹ năng III",
+      "en": "Quake Hammer · skill3"
+    },
+    "character_id": "kael",
+    "job": "Fighter",
+    "slot": "skill3",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "splash",
+    "status": "slow",
+    "element": "earth",
+    "damage_type": "physical",
+    "coefficient": 1.36,
+    "cooldown": 7.8,
+    "duration": 0.86,
+    "hits": [
+      0.52
+    ],
+    "energy_cost": 0,
+    "animation": "kael_skill3",
+    "vfx": "kael_skill3",
+    "sfx": "kael_skill3"
+  },
+  "kael_skill4": {
+    "name": {
+      "vi": "Chiến Ý",
+      "en": "Fighting Spirit"
+    },
+    "description": {
+      "vi": "Chiến Ý · nội tại",
+      "en": "Fighting Spirit · skill4"
+    },
+    "character_id": "kael",
+    "job": "Fighter",
+    "slot": "skill4",
+    "type": "passive",
+    "trigger": "low_hp",
+    "action": "status",
+    "target": "self",
+    "status": "attack",
+    "element": "earth",
+    "damage_type": "physical",
+    "coefficient": 0,
+    "cooldown": 8.4,
+    "duration": 0.44,
+    "hits": [
+      0.16
+    ],
+    "energy_cost": 0,
+    "animation": "kael_skill4",
+    "vfx": "kael_skill4",
+    "sfx": "kael_skill4"
+  },
+  "kael_ultimate": {
+    "name": {
+      "vi": "Thiên Thạch Quyền",
+      "en": "Meteor Fist"
+    },
+    "description": {
+      "vi": "Thiên Thạch Quyền · tuyệt kỹ",
+      "en": "Meteor Fist · ultimate"
+    },
+    "character_id": "kael",
+    "job": "Fighter",
+    "slot": "ultimate",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "enemies",
+    "status": "stun",
+    "element": "earth",
+    "damage_type": "physical",
+    "coefficient": 1.2,
+    "cooldown": 3,
+    "duration": 1.54,
+    "hits": [
+      0.8,
+      1.18
+    ],
+    "energy_cost": 100,
+    "animation": "kael_ultimate",
+    "vfx": "kael_ultimate",
+    "sfx": "kael_ultimate"
+  },
+  "orin_basic": {
+    "name": {
+      "vi": "Tinh Đạn",
+      "en": "Star Bolt"
+    },
+    "description": {
+      "vi": "Tinh Đạn · đòn thường",
+      "en": "Star Bolt · basic"
+    },
+    "character_id": "orin",
+    "job": "Mage",
+    "slot": "basic",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "astral",
+    "damage_type": "magic",
+    "coefficient": 0.98,
+    "cooldown": 1.04,
+    "duration": 0.65,
+    "hits": [
+      0.4
+    ],
+    "energy_cost": 0,
+    "animation": "orin_basic",
+    "vfx": "orin_basic",
+    "sfx": "orin_basic"
+  },
+  "orin_skill1": {
+    "name": {
+      "vi": "Hỏa Tinh",
+      "en": "Flame Nova"
+    },
+    "description": {
+      "vi": "Hỏa Tinh · kỹ năng I",
+      "en": "Flame Nova · skill1"
+    },
+    "character_id": "orin",
+    "job": "Mage",
+    "slot": "skill1",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "splash",
+    "status": "burn",
+    "element": "astral",
+    "damage_type": "magic",
+    "coefficient": 1.24,
+    "cooldown": 4.7,
+    "duration": 0.82,
+    "hits": [
+      0.54
+    ],
+    "energy_cost": 0,
+    "animation": "orin_skill1",
+    "vfx": "orin_skill1",
+    "sfx": "orin_skill1"
+  },
+  "orin_skill2": {
+    "name": {
+      "vi": "Băng Lao",
+      "en": "Frost Prison"
+    },
+    "description": {
+      "vi": "Băng Lao · kỹ năng II",
+      "en": "Frost Prison · skill2"
+    },
+    "character_id": "orin",
+    "job": "Mage",
+    "slot": "skill2",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "freeze",
+    "element": "astral",
+    "damage_type": "magic",
+    "coefficient": 1.12,
+    "cooldown": 6.1,
+    "duration": 0.92,
+    "hits": [
+      0.56
+    ],
+    "energy_cost": 0,
+    "animation": "orin_skill2",
+    "vfx": "orin_skill2",
+    "sfx": "orin_skill2"
+  },
+  "orin_skill3": {
+    "name": {
+      "vi": "Lôi Tỏa",
+      "en": "Thunder Chain"
+    },
+    "description": {
+      "vi": "Lôi Tỏa · kỹ năng III",
+      "en": "Thunder Chain · skill3"
+    },
+    "character_id": "orin",
+    "job": "Mage",
+    "slot": "skill3",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "chain",
+    "status": "silence",
+    "element": "astral",
+    "damage_type": "magic",
+    "coefficient": 0.81,
+    "cooldown": 7.8,
+    "duration": 0.8,
+    "hits": [
+      0.41,
+      0.59
+    ],
+    "energy_cost": 0,
+    "animation": "orin_skill3",
+    "vfx": "orin_skill3",
+    "sfx": "orin_skill3"
+  },
+  "orin_skill4": {
+    "name": {
+      "vi": "Dư Âm",
+      "en": "Arcane Echo"
+    },
+    "description": {
+      "vi": "Dư Âm · nội tại",
+      "en": "Arcane Echo · skill4"
+    },
+    "character_id": "orin",
+    "job": "Mage",
+    "slot": "skill4",
+    "type": "passive",
+    "trigger": "third_cast",
+    "action": "status",
+    "target": "self",
+    "status": "energy",
+    "element": "astral",
+    "damage_type": "magic",
+    "coefficient": 0,
+    "cooldown": 8.4,
+    "duration": 0.51,
+    "hits": [
+      0.2
+    ],
+    "energy_cost": 0,
+    "animation": "orin_skill4",
+    "vfx": "orin_skill4",
+    "sfx": "orin_skill4"
+  },
+  "orin_ultimate": {
+    "name": {
+      "vi": "Tinh Vũ",
+      "en": "Astral Collapse"
+    },
+    "description": {
+      "vi": "Tinh Vũ · tuyệt kỹ",
+      "en": "Astral Collapse · ultimate"
+    },
+    "character_id": "orin",
+    "job": "Mage",
+    "slot": "ultimate",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "enemies",
+    "status": "burn",
+    "element": "astral",
+    "damage_type": "magic",
+    "coefficient": 1.1,
+    "cooldown": 3,
+    "duration": 1.65,
+    "hits": [
+      0.81,
+      1.22
+    ],
+    "energy_cost": 100,
+    "animation": "orin_ultimate",
+    "vfx": "orin_ultimate",
+    "sfx": "orin_ultimate"
+  },
+  "lyra_basic": {
+    "name": {
+      "vi": "Quang Châm",
+      "en": "Light Needle"
+    },
+    "description": {
+      "vi": "Quang Châm · đòn thường",
+      "en": "Light Needle · basic"
+    },
+    "character_id": "lyra",
+    "job": "Priest",
+    "slot": "basic",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "light",
+    "damage_type": "magic",
+    "coefficient": 0.85,
+    "cooldown": 1.04,
+    "duration": 0.6,
+    "hits": [
+      0.38
+    ],
+    "energy_cost": 0,
+    "animation": "lyra_basic",
+    "vfx": "lyra_basic",
+    "sfx": "lyra_basic"
+  },
+  "lyra_skill1": {
+    "name": {
+      "vi": "Hồi Quang",
+      "en": "Healing Tide"
+    },
+    "description": {
+      "vi": "Hồi Quang · kỹ năng I",
+      "en": "Healing Tide · skill1"
+    },
+    "character_id": "lyra",
+    "job": "Priest",
+    "slot": "skill1",
+    "type": "active",
+    "trigger": "",
+    "action": "heal",
+    "target": "weak_ally",
+    "status": "regen",
+    "element": "light",
+    "damage_type": "magic",
+    "coefficient": 1.78,
+    "cooldown": 4.7,
+    "duration": 0.74,
+    "hits": [
+      0.44
+    ],
+    "energy_cost": 0,
+    "animation": "lyra_skill1",
+    "vfx": "lyra_skill1",
+    "sfx": "lyra_skill1"
+  },
+  "lyra_skill2": {
+    "name": {
+      "vi": "Kết Giới",
+      "en": "Pearl Aegis"
+    },
+    "description": {
+      "vi": "Kết Giới · kỹ năng II",
+      "en": "Pearl Aegis · skill2"
+    },
+    "character_id": "lyra",
+    "job": "Priest",
+    "slot": "skill2",
+    "type": "active",
+    "trigger": "",
+    "action": "status",
+    "target": "weak_ally",
+    "status": "shield",
+    "element": "light",
+    "damage_type": "magic",
+    "coefficient": 0,
+    "cooldown": 6.1,
+    "duration": 0.75,
+    "hits": [
+      0.37
+    ],
+    "energy_cost": 0,
+    "animation": "lyra_skill2",
+    "vfx": "lyra_skill2",
+    "sfx": "lyra_skill2"
+  },
+  "lyra_skill3": {
+    "name": {
+      "vi": "Thánh Ca",
+      "en": "Dawn Hymn"
+    },
+    "description": {
+      "vi": "Thánh Ca · kỹ năng III",
+      "en": "Dawn Hymn · skill3"
+    },
+    "character_id": "lyra",
+    "job": "Priest",
+    "slot": "skill3",
+    "type": "active",
+    "trigger": "",
+    "action": "heal",
+    "target": "allies",
+    "status": "defense",
+    "element": "light",
+    "damage_type": "magic",
+    "coefficient": 0.87,
+    "cooldown": 7.8,
+    "duration": 0.89,
+    "hits": [
+      0.56
+    ],
+    "energy_cost": 0,
+    "animation": "lyra_skill3",
+    "vfx": "lyra_skill3",
+    "sfx": "lyra_skill3"
+  },
+  "lyra_skill4": {
+    "name": {
+      "vi": "Từ Tâm",
+      "en": "Compassion"
+    },
+    "description": {
+      "vi": "Từ Tâm · nội tại",
+      "en": "Compassion · skill4"
+    },
+    "character_id": "lyra",
+    "job": "Priest",
+    "slot": "skill4",
+    "type": "passive",
+    "trigger": "ally_wounded",
+    "action": "status",
+    "target": "weak_ally",
+    "status": "regen",
+    "element": "light",
+    "damage_type": "magic",
+    "coefficient": 0,
+    "cooldown": 8.4,
+    "duration": 0.55,
+    "hits": [
+      0.22
+    ],
+    "energy_cost": 0,
+    "animation": "lyra_skill4",
+    "vfx": "lyra_skill4",
+    "sfx": "lyra_skill4"
+  },
+  "lyra_ultimate": {
+    "name": {
+      "vi": "Hải Đăng Hộ Mệnh",
+      "en": "Beacon Sanctuary"
+    },
+    "description": {
+      "vi": "Hải Đăng Hộ Mệnh · tuyệt kỹ",
+      "en": "Beacon Sanctuary · ultimate"
+    },
+    "character_id": "lyra",
+    "job": "Priest",
+    "slot": "ultimate",
+    "type": "active",
+    "trigger": "",
+    "action": "heal",
+    "target": "allies",
+    "status": "shield",
+    "element": "light",
+    "damage_type": "magic",
+    "coefficient": 1.15,
+    "cooldown": 3,
+    "duration": 1.52,
+    "hits": [
+      0.59,
+      1.1
+    ],
+    "energy_cost": 100,
+    "animation": "lyra_ultimate",
+    "vfx": "lyra_ultimate",
+    "sfx": "lyra_ultimate"
+  },
+  "nera_basic": {
+    "name": {
+      "vi": "Xuyên Phong",
+      "en": "Wind Arrow"
+    },
+    "description": {
+      "vi": "Xuyên Phong · đòn thường",
+      "en": "Wind Arrow · basic"
+    },
+    "character_id": "nera",
+    "job": "Archer",
+    "slot": "basic",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "wind",
+    "damage_type": "physical",
+    "coefficient": 0.99,
+    "cooldown": 1.04,
+    "duration": 0.58,
+    "hits": [
+      0.31
+    ],
+    "energy_cost": 0,
+    "animation": "nera_basic",
+    "vfx": "nera_basic",
+    "sfx": "nera_basic"
+  },
+  "nera_skill1": {
+    "name": {
+      "vi": "Liên Tiễn",
+      "en": "Twin Fletching"
+    },
+    "description": {
+      "vi": "Liên Tiễn · kỹ năng I",
+      "en": "Twin Fletching · skill1"
+    },
+    "character_id": "nera",
+    "job": "Archer",
+    "slot": "skill1",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "chain",
+    "status": "",
+    "element": "wind",
+    "damage_type": "physical",
+    "coefficient": 0.86,
+    "cooldown": 4.7,
+    "duration": 0.71,
+    "hits": [
+      0.32,
+      0.48
+    ],
+    "energy_cost": 0,
+    "animation": "nera_skill1",
+    "vfx": "nera_skill1",
+    "sfx": "nera_skill1"
+  },
+  "nera_skill2": {
+    "name": {
+      "vi": "Phá Phong",
+      "en": "Gale Pierce"
+    },
+    "description": {
+      "vi": "Phá Phong · kỹ năng II",
+      "en": "Gale Pierce · skill2"
+    },
+    "character_id": "nera",
+    "job": "Archer",
+    "slot": "skill2",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "line",
+    "status": "armor_break",
+    "element": "wind",
+    "damage_type": "physical",
+    "coefficient": 1.44,
+    "cooldown": 6.1,
+    "duration": 0.78,
+    "hits": [
+      0.48
+    ],
+    "energy_cost": 0,
+    "animation": "nera_skill2",
+    "vfx": "nera_skill2",
+    "sfx": "nera_skill2"
+  },
+  "nera_skill3": {
+    "name": {
+      "vi": "Lưới Tiễn",
+      "en": "Briar Volley"
+    },
+    "description": {
+      "vi": "Lưới Tiễn · kỹ năng III",
+      "en": "Briar Volley · skill3"
+    },
+    "character_id": "nera",
+    "job": "Archer",
+    "slot": "skill3",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "splash",
+    "status": "slow",
+    "element": "wind",
+    "damage_type": "physical",
+    "coefficient": 1.16,
+    "cooldown": 7.8,
+    "duration": 0.8,
+    "hits": [
+      0.48
+    ],
+    "energy_cost": 0,
+    "animation": "nera_skill3",
+    "vfx": "nera_skill3",
+    "sfx": "nera_skill3"
+  },
+  "nera_skill4": {
+    "name": {
+      "vi": "Ưng Nhãn",
+      "en": "Keen Eye"
+    },
+    "description": {
+      "vi": "Ưng Nhãn · nội tại",
+      "en": "Keen Eye · skill4"
+    },
+    "character_id": "nera",
+    "job": "Archer",
+    "slot": "skill4",
+    "type": "passive",
+    "trigger": "third_basic",
+    "action": "status",
+    "target": "self",
+    "status": "crit",
+    "element": "wind",
+    "damage_type": "physical",
+    "coefficient": 0,
+    "cooldown": 8.4,
+    "duration": 0.54,
+    "hits": [
+      0.2
+    ],
+    "energy_cost": 0,
+    "animation": "nera_skill4",
+    "vfx": "nera_skill4",
+    "sfx": "nera_skill4"
+  },
+  "nera_ultimate": {
+    "name": {
+      "vi": "Vạn Vũ Tiễn",
+      "en": "Skyfall Volley"
+    },
+    "description": {
+      "vi": "Vạn Vũ Tiễn · tuyệt kỹ",
+      "en": "Skyfall Volley · ultimate"
+    },
+    "character_id": "nera",
+    "job": "Archer",
+    "slot": "ultimate",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "enemies",
+    "status": "slow",
+    "element": "wind",
+    "damage_type": "physical",
+    "coefficient": 0.78,
+    "cooldown": 3,
+    "duration": 1.42,
+    "hits": [
+      0.55,
+      0.82,
+      1.1
+    ],
+    "energy_cost": 100,
+    "animation": "nera_ultimate",
+    "vfx": "nera_ultimate",
+    "sfx": "nera_ultimate"
+  },
+  "sable_basic": {
+    "name": {
+      "vi": "Song Thích",
+      "en": "Twin Fang"
+    },
+    "description": {
+      "vi": "Song Thích · đòn thường",
+      "en": "Twin Fang · basic"
+    },
+    "character_id": "sable",
+    "job": "Rogue",
+    "slot": "basic",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "",
+    "element": "shadow",
+    "damage_type": "physical",
+    "coefficient": 0.52,
+    "cooldown": 1.04,
+    "duration": 0.43,
+    "hits": [
+      0.15,
+      0.28
+    ],
+    "energy_cost": 0,
+    "animation": "sable_basic",
+    "vfx": "sable_basic",
+    "sfx": "sable_basic"
+  },
+  "sable_skill1": {
+    "name": {
+      "vi": "Ảnh Bộ",
+      "en": "Phantom Step"
+    },
+    "description": {
+      "vi": "Ảnh Bộ · kỹ năng I",
+      "en": "Phantom Step · skill1"
+    },
+    "character_id": "sable",
+    "job": "Rogue",
+    "slot": "skill1",
+    "type": "active",
+    "trigger": "",
+    "action": "blink",
+    "target": "backline",
+    "status": "armor_break",
+    "element": "shadow",
+    "damage_type": "physical",
+    "coefficient": 1.35,
+    "cooldown": 4.7,
+    "duration": 0.72,
+    "hits": [
+      0.47
+    ],
+    "energy_cost": 0,
+    "animation": "sable_skill1",
+    "vfx": "sable_skill1",
+    "sfx": "sable_skill1",
+    "relocation": {
+      "depart": 0.28,
+      "arrive": 0.36,
+      "retreat": 0.6799999999999999
+    }
+  },
+  "sable_skill2": {
+    "name": {
+      "vi": "Nanh Độc",
+      "en": "Venom Fang"
+    },
+    "description": {
+      "vi": "Nanh Độc · kỹ năng II",
+      "en": "Venom Fang · skill2"
+    },
+    "character_id": "sable",
+    "job": "Rogue",
+    "slot": "skill2",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "nearest",
+    "status": "poison",
+    "element": "shadow",
+    "damage_type": "physical",
+    "coefficient": 1.14,
+    "cooldown": 6.1,
+    "duration": 0.58,
+    "hits": [
+      0.29
+    ],
+    "energy_cost": 0,
+    "animation": "sable_skill2",
+    "vfx": "sable_skill2",
+    "sfx": "sable_skill2"
+  },
+  "sable_skill3": {
+    "name": {
+      "vi": "Ảnh Liên",
+      "en": "Afterimage Dance"
+    },
+    "description": {
+      "vi": "Ảnh Liên · kỹ năng III",
+      "en": "Afterimage Dance · skill3"
+    },
+    "character_id": "sable",
+    "job": "Rogue",
+    "slot": "skill3",
+    "type": "active",
+    "trigger": "",
+    "action": "damage",
+    "target": "chain",
+    "status": "",
+    "element": "shadow",
+    "damage_type": "physical",
+    "coefficient": 0.65,
+    "cooldown": 7.8,
+    "duration": 0.8,
+    "hits": [
+      0.23,
+      0.43,
+      0.62
+    ],
+    "energy_cost": 0,
+    "animation": "sable_skill3",
+    "vfx": "sable_skill3",
+    "sfx": "sable_skill3"
+  },
+  "sable_skill4": {
+    "name": {
+      "vi": "Tàn Ảnh",
+      "en": "Slipstream"
+    },
+    "description": {
+      "vi": "Tàn Ảnh · nội tại",
+      "en": "Slipstream · skill4"
+    },
+    "character_id": "sable",
+    "job": "Rogue",
+    "slot": "skill4",
+    "type": "passive",
+    "trigger": "second_basic",
+    "action": "status",
+    "target": "self",
+    "status": "haste",
+    "element": "shadow",
+    "damage_type": "physical",
+    "coefficient": 0,
+    "cooldown": 8.4,
+    "duration": 0.43,
+    "hits": [
+      0.14
+    ],
+    "energy_cost": 0,
+    "animation": "sable_skill4",
+    "vfx": "sable_skill4",
+    "sfx": "sable_skill4"
+  },
+  "sable_ultimate": {
+    "name": {
+      "vi": "Dạ Sát",
+      "en": "Nightfall Execution"
+    },
+    "description": {
+      "vi": "Dạ Sát · tuyệt kỹ",
+      "en": "Nightfall Execution · ultimate"
+    },
+    "character_id": "sable",
+    "job": "Rogue",
+    "slot": "ultimate",
+    "type": "active",
+    "trigger": "",
+    "action": "blink",
+    "target": "backline",
+    "status": "silence",
+    "element": "shadow",
+    "damage_type": "physical",
+    "coefficient": 0.96,
+    "cooldown": 3,
+    "duration": 1.2,
+    "hits": [
+      0.7,
+      0.86,
+      1
+    ],
+    "energy_cost": 100,
+    "animation": "sable_ultimate",
+    "vfx": "sable_ultimate",
+    "sfx": "sable_ultimate",
+    "relocation": {
+      "depart": 0.28,
+      "arrive": 0.45,
+      "retreat": 1.16
+    }
+  }
+}

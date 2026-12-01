@@ -1,0 +1,1088 @@
+{
+  "swordsman-female_basic": {
+    "timeline": [
+      {
+        "at": 0.06,
+        "kind": "arc",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "8bffe4",
+    "sheet": "res://art/vfx/vfx-slash-teal.png",
+    "impact_duration": 0.28,
+    "scale": 0.86,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 315,
+    "wave": "saw",
+    "tail": 0.18
+  },
+  "swordsman-female_skill1": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "dash",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.27,
+        "kind": "arc",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "8bffe4",
+    "sheet": "res://art/vfx/vfx-slash-teal.png",
+    "impact_duration": 0.28,
+    "scale": 0.9,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 374.84999999999997,
+    "wave": "saw",
+    "tail": 0.18
+  },
+  "swordsman-female_skill2": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "arc",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.31,
+        "kind": "reverse",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.61,
+        "kind": "cleave",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "8bffe4",
+    "sheet": "res://art/vfx/vfx-slash-teal.png",
+    "impact_duration": 0.28,
+    "scale": 0.94,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 264.59999999999997,
+    "wave": "saw",
+    "tail": 0.18
+  },
+  "swordsman-female_skill3": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "spiral",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.43,
+        "kind": "sweep",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "8bffe4",
+    "sheet": "res://art/vfx/vfx-slash-teal.png",
+    "impact_duration": 0.28,
+    "scale": 0.98,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 418.95000000000005,
+    "wave": "saw",
+    "tail": 0.18
+  },
+  "swordsman-female_skill4": {
+    "timeline": [
+      {
+        "at": 0.05,
+        "kind": "guard",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "8bffe4",
+    "sheet": "res://art/vfx/vfx-slash-teal.png",
+    "impact_duration": 0.28,
+    "scale": 1.02,
+    "particles": 6,
+    "shake": 0,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 226.79999999999998,
+    "wave": "saw",
+    "tail": 0.18
+  },
+  "swordsman-female_ultimate": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "charge",
+        "anchor": "source",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.4,
+        "kind": "spiral",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.81,
+        "kind": "sweep",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 1.21,
+        "kind": "crown",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      }
+    ],
+    "color": "8bffe4",
+    "sheet": "res://art/vfx/vfx-slash-teal.png",
+    "impact_duration": 0.28,
+    "scale": 1.32,
+    "particles": 14,
+    "shake": 4.2,
+    "flash": 0.1,
+    "zoom": 1.05,
+    "frequency": 472.5,
+    "wave": "saw",
+    "tail": 0.47
+  },
+  "kael_basic": {
+    "timeline": [
+      {
+        "at": 0.07,
+        "kind": "fist",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "ffad69",
+    "sheet": "res://art/vfx/vfx-impact-gold.png",
+    "impact_duration": 0.28,
+    "scale": 0.86,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 98,
+    "wave": "noise",
+    "tail": 0.18
+  },
+  "kael_skill1": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "fissure",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.39,
+        "kind": "dust",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "ffad69",
+    "sheet": "res://art/vfx/vfx-impact-gold.png",
+    "impact_duration": 0.28,
+    "scale": 0.9,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 116.61999999999999,
+    "wave": "noise",
+    "tail": 0.18
+  },
+  "kael_skill2": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "charge",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.17,
+        "kind": "fist",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.34,
+        "kind": "shatter",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "ffad69",
+    "sheet": "res://art/vfx/vfx-impact-gold.png",
+    "impact_duration": 0.28,
+    "scale": 0.94,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 82.32,
+    "wave": "noise",
+    "tail": 0.18
+  },
+  "kael_skill3": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "drop",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.47,
+        "kind": "quake",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "ground"
+      }
+    ],
+    "color": "ffad69",
+    "sheet": "res://art/vfx/vfx-impact-gold.png",
+    "impact_duration": 0.28,
+    "scale": 0.98,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 130.34,
+    "wave": "noise",
+    "tail": 0.18
+  },
+  "kael_skill4": {
+    "timeline": [
+      {
+        "at": 0.04,
+        "kind": "surge",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "ffad69",
+    "sheet": "res://art/vfx/vfx-impact-gold.png",
+    "impact_duration": 0.28,
+    "scale": 1.02,
+    "particles": 6,
+    "shake": 0,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 70.56,
+    "wave": "noise",
+    "tail": 0.18
+  },
+  "kael_ultimate": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "rubble",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.38,
+        "kind": "drop",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.75,
+        "kind": "crater",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "ground"
+      },
+      {
+        "at": 1.13,
+        "kind": "quake",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "ground"
+      }
+    ],
+    "color": "ffad69",
+    "sheet": "res://art/vfx/vfx-impact-gold.png",
+    "impact_duration": 0.28,
+    "scale": 1.32,
+    "particles": 14,
+    "shake": 4.2,
+    "flash": 0.1,
+    "zoom": 1.05,
+    "frequency": 147,
+    "wave": "noise",
+    "tail": 0.47
+  },
+  "orin_basic": {
+    "timeline": [
+      {
+        "at": 0.1,
+        "kind": "orb",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "bda3ff",
+    "sheet": "res://art/vfx/vfx-starfall.png",
+    "impact_duration": 0.28,
+    "scale": 0.86,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 523,
+    "wave": "sine",
+    "tail": 0.18
+  },
+  "orin_skill1": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "rune",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.25,
+        "kind": "ember",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.49,
+        "kind": "nova",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "ff9363",
+    "sheet": "res://art/vfx/vfx-starfall.png",
+    "impact_duration": 0.28,
+    "scale": 0.9,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 622.37,
+    "wave": "sine",
+    "tail": 0.18
+  },
+  "orin_skill2": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "sigil",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "ground"
+      },
+      {
+        "at": 0.26,
+        "kind": "icicle",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.51,
+        "kind": "cage",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "a5edff",
+    "sheet": "res://art/vfx/vfx-starfall.png",
+    "impact_duration": 0.28,
+    "scale": 0.94,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 439.32,
+    "wave": "sine",
+    "tail": 0.18
+  },
+  "orin_skill3": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "charge",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.54,
+        "kind": "lightning",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "bda3ff",
+    "sheet": "res://art/vfx/vfx-starfall.png",
+    "impact_duration": 0.28,
+    "scale": 0.98,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 695.59,
+    "wave": "sine",
+    "tail": 0.18
+  },
+  "orin_skill4": {
+    "timeline": [
+      {
+        "at": 0.05,
+        "kind": "rune",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "bda3ff",
+    "sheet": "res://art/vfx/vfx-starfall.png",
+    "impact_duration": 0.28,
+    "scale": 1.02,
+    "particles": 6,
+    "shake": 0,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 376.56,
+    "wave": "sine",
+    "tail": 0.18
+  },
+  "orin_ultimate": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "orbit",
+        "anchor": "source",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.39,
+        "kind": "meteor",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.78,
+        "kind": "nova",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 1.17,
+        "kind": "stars",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      }
+    ],
+    "color": "ff9363",
+    "sheet": "res://art/vfx/vfx-starfall.png",
+    "impact_duration": 0.28,
+    "scale": 1.32,
+    "particles": 14,
+    "shake": 4.2,
+    "flash": 0.1,
+    "zoom": 1.05,
+    "frequency": 784.5,
+    "wave": "sine",
+    "tail": 0.47
+  },
+  "lyra_basic": {
+    "timeline": [
+      {
+        "at": 0.09,
+        "kind": "ray",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "93ffce",
+    "sheet": "res://art/vfx/vfx-heal-aqua.png",
+    "impact_duration": 0.28,
+    "scale": 0.86,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 659,
+    "wave": "chime",
+    "tail": 0.18
+  },
+  "lyra_skill1": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "bloom",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.39,
+        "kind": "cross",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "93ffce",
+    "sheet": "res://art/vfx/vfx-heal-aqua.png",
+    "impact_duration": 0.28,
+    "scale": 0.9,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 784.2099999999999,
+    "wave": "chime",
+    "tail": 0.18
+  },
+  "lyra_skill2": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "halo",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.32,
+        "kind": "dome",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "93ffce",
+    "sheet": "res://art/vfx/vfx-heal-aqua.png",
+    "impact_duration": 0.28,
+    "scale": 0.94,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 553.56,
+    "wave": "chime",
+    "tail": 0.18
+  },
+  "lyra_skill3": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "notes",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.51,
+        "kind": "halo",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "93ffce",
+    "sheet": "res://art/vfx/vfx-heal-aqua.png",
+    "impact_duration": 0.28,
+    "scale": 0.98,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 876.47,
+    "wave": "chime",
+    "tail": 0.18
+  },
+  "lyra_skill4": {
+    "timeline": [
+      {
+        "at": 0.05,
+        "kind": "blessing",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "93ffce",
+    "sheet": "res://art/vfx/vfx-heal-aqua.png",
+    "impact_duration": 0.28,
+    "scale": 1.02,
+    "particles": 6,
+    "shake": 0,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 474.47999999999996,
+    "wave": "chime",
+    "tail": 0.18
+  },
+  "lyra_ultimate": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "pillar",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.35,
+        "kind": "domain",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "ground"
+      },
+      {
+        "at": 0.7,
+        "kind": "bloom",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 1.05,
+        "kind": "wings",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      }
+    ],
+    "color": "93ffce",
+    "sheet": "res://art/vfx/vfx-heal-aqua.png",
+    "impact_duration": 0.28,
+    "scale": 1.32,
+    "particles": 14,
+    "shake": 4.2,
+    "flash": 0.1,
+    "zoom": 1.05,
+    "frequency": 988.5,
+    "wave": "chime",
+    "tail": 0.47
+  },
+  "nera_basic": {
+    "timeline": [
+      {
+        "at": 0.07,
+        "kind": "arrow",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "f3db83",
+    "sheet": "res://art/vfx/vfx-arrow-gale.png",
+    "impact_duration": 0.28,
+    "scale": 0.86,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 430,
+    "wave": "pluck",
+    "tail": 0.18
+  },
+  "nera_skill1": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "fork",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.43,
+        "kind": "arrow",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "f3db83",
+    "sheet": "res://art/vfx/vfx-arrow-gale.png",
+    "impact_duration": 0.28,
+    "scale": 0.9,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 511.7,
+    "wave": "pluck",
+    "tail": 0.18
+  },
+  "nera_skill2": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "gust",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.43,
+        "kind": "lance",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "f3db83",
+    "sheet": "res://art/vfx/vfx-arrow-gale.png",
+    "impact_duration": 0.28,
+    "scale": 0.94,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 361.2,
+    "wave": "pluck",
+    "tail": 0.18
+  },
+  "nera_skill3": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "net",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "ground"
+      },
+      {
+        "at": 0.43,
+        "kind": "thorns",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "f3db83",
+    "sheet": "res://art/vfx/vfx-arrow-gale.png",
+    "impact_duration": 0.28,
+    "scale": 0.98,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 571.9,
+    "wave": "pluck",
+    "tail": 0.18
+  },
+  "nera_skill4": {
+    "timeline": [
+      {
+        "at": 0.05,
+        "kind": "reticle",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "ground"
+      }
+    ],
+    "color": "f3db83",
+    "sheet": "res://art/vfx/vfx-arrow-gale.png",
+    "impact_duration": 0.28,
+    "scale": 1.02,
+    "particles": 6,
+    "shake": 0,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 309.59999999999997,
+    "wave": "pluck",
+    "tail": 0.18
+  },
+  "nera_ultimate": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "reticle",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "ground"
+      },
+      {
+        "at": 0.35,
+        "kind": "volley",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.7,
+        "kind": "rain",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 1.05,
+        "kind": "gale",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      }
+    ],
+    "color": "f3db83",
+    "sheet": "res://art/vfx/vfx-arrow-gale.png",
+    "impact_duration": 0.28,
+    "scale": 1.32,
+    "particles": 14,
+    "shake": 4.2,
+    "flash": 0.1,
+    "zoom": 1.05,
+    "frequency": 645,
+    "wave": "pluck",
+    "tail": 0.47
+  },
+  "sable_basic": {
+    "timeline": [
+      {
+        "at": 0.04,
+        "kind": "crosscut",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "c4a0ff",
+    "sheet": "res://art/vfx/vfx-shadow-cross.png",
+    "impact_duration": 0.28,
+    "scale": 0.86,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 195,
+    "wave": "hiss",
+    "tail": 0.18
+  },
+  "sable_skill1": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "smoke",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.21,
+        "kind": "blink",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.42,
+        "kind": "crosscut",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "c4a0ff",
+    "sheet": "res://art/vfx/vfx-shadow-cross.png",
+    "impact_duration": 0.28,
+    "scale": 0.9,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 232.04999999999998,
+    "wave": "hiss",
+    "tail": 0.18
+  },
+  "sable_skill2": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "fang",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.24,
+        "kind": "venom",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "adf37b",
+    "sheet": "res://art/vfx/vfx-shadow-cross.png",
+    "impact_duration": 0.28,
+    "scale": 0.94,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 163.79999999999998,
+    "wave": "hiss",
+    "tail": 0.18
+  },
+  "sable_skill3": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "echo",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.28,
+        "kind": "reverse",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      },
+      {
+        "at": 0.57,
+        "kind": "crosscut",
+        "anchor": "path",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "c4a0ff",
+    "sheet": "res://art/vfx/vfx-shadow-cross.png",
+    "impact_duration": 0.28,
+    "scale": 0.98,
+    "particles": 6,
+    "shake": 1.3,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 259.35,
+    "wave": "hiss",
+    "tail": 0.18
+  },
+  "sable_skill4": {
+    "timeline": [
+      {
+        "at": 0.03,
+        "kind": "echo",
+        "anchor": "source",
+        "life": 0.42,
+        "layer": "front"
+      }
+    ],
+    "color": "c4a0ff",
+    "sheet": "res://art/vfx/vfx-shadow-cross.png",
+    "impact_duration": 0.28,
+    "scale": 1.02,
+    "particles": 6,
+    "shake": 0,
+    "flash": 0,
+    "zoom": 1,
+    "frequency": 140.4,
+    "wave": "hiss",
+    "tail": 0.18
+  },
+  "sable_ultimate": {
+    "timeline": [
+      {
+        "at": 0,
+        "kind": "smoke",
+        "anchor": "source",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.32,
+        "kind": "blink",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.63,
+        "kind": "crosscut",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      },
+      {
+        "at": 0.95,
+        "kind": "eclipse",
+        "anchor": "path",
+        "life": 0.57,
+        "layer": "front"
+      }
+    ],
+    "color": "c4a0ff",
+    "sheet": "res://art/vfx/vfx-shadow-cross.png",
+    "impact_duration": 0.28,
+    "scale": 1.32,
+    "particles": 14,
+    "shake": 4.2,
+    "flash": 0.1,
+    "zoom": 1.05,
+    "frequency": 292.5,
+    "wave": "hiss",
+    "tail": 0.47
+  }
+}

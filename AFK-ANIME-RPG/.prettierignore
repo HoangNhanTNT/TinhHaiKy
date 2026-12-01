@@ -1,0 +1,6 @@
+node_modules
+dist
+.runtime
+pnpm-lock.yaml
+playwright-report
+test-results

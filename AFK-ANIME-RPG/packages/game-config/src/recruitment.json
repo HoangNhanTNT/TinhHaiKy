@@ -1,0 +1,82 @@
+{
+  "version": "0.1.0",
+  "channel": "development",
+  "enabled": false,
+  "ranks": ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"],
+  "promotion": [
+    {
+      "rank": "F",
+      "level": 1,
+      "quest": false,
+      "job4Challenge": false
+    },
+    {
+      "rank": "E",
+      "level": 10,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "D",
+      "level": 30,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "C",
+      "level": 50,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "B",
+      "level": 70,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "A",
+      "level": 90,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "S",
+      "level": 120,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "SS",
+      "level": 150,
+      "quest": true,
+      "job4Challenge": false
+    },
+    {
+      "rank": "SSS",
+      "level": null,
+      "quest": true,
+      "job4Challenge": true
+    }
+  ],
+  "jobCaps": {
+    "1": "D",
+    "2": "B",
+    "3": "S",
+    "4": "SSS"
+  },
+  "banners": [
+    {
+      "id": "standard",
+      "cost": 120,
+      "guarantee": 30,
+      "weights": [3800, 2600, 1700, 950, 550, 250, 100, 40, 10]
+    },
+    {
+      "id": "event",
+      "cost": 160,
+      "guarantee": 50,
+      "weights": [2600, 2300, 1900, 1400, 900, 550, 250, 80, 20]
+    }
+  ]
+}

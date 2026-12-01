@@ -1,0 +1,194 @@
+{
+  "swordsman-female": {
+    "basic": [
+      "edge",
+      "near",
+      0
+    ],
+    "skill1": [
+      "lane",
+      "near",
+      0
+    ],
+    "skill2": [
+      "edge",
+      "near",
+      0
+    ],
+    "skill3": [
+      "zone",
+      "area",
+      0
+    ],
+    "skill4": [
+      "ward",
+      "guard",
+      0
+    ],
+    "ultimate": [
+      "spiral",
+      "field",
+      0
+    ]
+  },
+  "kael": {
+    "basic": [
+      "point",
+      "near",
+      1
+    ],
+    "skill1": [
+      "lane",
+      "area",
+      1
+    ],
+    "skill2": [
+      "fracture",
+      "near",
+      1
+    ],
+    "skill3": [
+      "quake",
+      "area",
+      1
+    ],
+    "skill4": [
+      "surge",
+      "guard",
+      1
+    ],
+    "ultimate": [
+      "crater",
+      "field",
+      1
+    ]
+  },
+  "orin": {
+    "basic": [
+      "bolt",
+      "far",
+      2
+    ],
+    "skill1": [
+      "star",
+      "area",
+      2
+    ],
+    "skill2": [
+      "prison",
+      "near",
+      2
+    ],
+    "skill3": [
+      "fork",
+      "area",
+      2
+    ],
+    "skill4": [
+      "orbit",
+      "guard",
+      2
+    ],
+    "ultimate": [
+      "meteor",
+      "field",
+      2
+    ]
+  },
+  "lyra": {
+    "basic": [
+      "bolt",
+      "far",
+      3
+    ],
+    "skill1": [
+      "flower",
+      "heal",
+      3
+    ],
+    "skill2": [
+      "ward",
+      "guard",
+      3
+    ],
+    "skill3": [
+      "chorus",
+      "heal",
+      3
+    ],
+    "skill4": [
+      "flower",
+      "heal",
+      3
+    ],
+    "ultimate": [
+      "sanctuary",
+      "heal",
+      3
+    ]
+  },
+  "nera": {
+    "basic": [
+      "lane",
+      "far",
+      4
+    ],
+    "skill1": [
+      "fan",
+      "far",
+      4
+    ],
+    "skill2": [
+      "lane",
+      "far",
+      4
+    ],
+    "skill3": [
+      "net",
+      "area",
+      4
+    ],
+    "skill4": [
+      "aim",
+      "guard",
+      4
+    ],
+    "ultimate": [
+      "shower",
+      "field",
+      4
+    ]
+  },
+  "sable": {
+    "basic": [
+      "edge",
+      "near",
+      5
+    ],
+    "skill1": [
+      "backstab",
+      "near",
+      5
+    ],
+    "skill2": [
+      "venom",
+      "near",
+      5
+    ],
+    "skill3": [
+      "echo",
+      "near",
+      5
+    ],
+    "skill4": [
+      "echo",
+      "guard",
+      5
+    ],
+    "ultimate": [
+      "eclipse",
+      "near",
+      5
+    ]
+  }
+}

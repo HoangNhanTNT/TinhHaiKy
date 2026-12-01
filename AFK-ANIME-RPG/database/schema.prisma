@@ -1,0 +1,308 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SessionKind {
+  PLAYER
+  ADMIN
+}
+
+model User {
+  id           String         @id @default(uuid()) @db.Uuid
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  email        String         @unique @db.VarChar(254)
+  passwordHash String
+  accounts     Account[]
+  tokens       RefreshToken[]
+}
+
+model Account {
+  id               String              @id @default(uuid()) @db.Uuid
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  userId           String              @unique @db.Uuid
+  user             User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profiles         PlayerProfile[]
+  bayClears        Int                 @default(0)
+  gold             Int                 @default(0)
+  experience       Int                 @default(0)
+  diamonds         Int                 @default(0)
+  bayAttempts      BayAttempt[]
+  afkClaims        AfkClaim[]
+  towerCleared     Int                 @default(0)
+  expBooks         Int                 @default(0)
+  rankBooks        Int                 @default(0)
+  activities       ActivityAttempt[]
+  displayName      String              @default("")
+  heroGender       String              @default("female")
+  jobId            String              @default("swordsman")
+  jobTier          Int                 @default(1)
+  heroRank         String              @default("F")
+  stamina          Int                 @default(120)
+  staminaUpdatedAt DateTime            @default(now())
+  tickets          Int                 @default(10)
+  pity             Int                 @default(0)
+  starShards       Int                 @default(0)
+  arenaRating      Int                 @default(1000)
+  arenaWins        Int                 @default(0)
+  arenaLosses      Int                 @default(0)
+  formation        Int[]               @default([0, 1, 2, 3, 4, 5])
+  heroes           AccountHero[]
+  rolls            AccountRoll[]
+  questClaims      AccountQuestClaim[]
+  worldBossHits    WorldBossHit[]
+  challengerMatches ArenaMatch[]       @relation("ArenaChallenger")
+  defenderMatches  ArenaMatch[]        @relation("ArenaDefender")
+  chatMessages     HarborChatMessage[]
+}
+
+model PlayerProfile {
+  id        String     @id @default(uuid()) @db.Uuid
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  accountId String     @db.Uuid
+  serverId  String     @db.Uuid
+  account   Account    @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  server    GameServer @relation(fields: [serverId], references: [id], onDelete: Restrict)
+
+  @@unique([accountId, serverId])
+  @@index([serverId])
+}
+
+model GameServer {
+  id        String          @id @default(uuid()) @db.Uuid
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  slug      String          @unique
+  name      String
+  enabled   Boolean         @default(true)
+  profiles  PlayerProfile[]
+}
+
+model RefreshToken {
+  id        String      @id @default(uuid()) @db.Uuid
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  kind      SessionKind
+  digest    String      @unique @db.Char(64)
+  userId    String?     @db.Uuid
+  adminId   String?     @db.Uuid
+  user      User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  admin     AdminUser?  @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  @@index([userId])
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model AdminUser {
+  id           String         @id @default(uuid()) @db.Uuid
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  email        String         @unique @db.VarChar(254)
+  displayName  String
+  passwordHash String
+  enabled      Boolean        @default(true)
+  roles        AdminRole[]
+  tokens       RefreshToken[]
+  auditLogs    AuditLog[]
+}
+
+model AdminRole {
+  id          String            @id @default(uuid()) @db.Uuid
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  key         String            @unique
+  name        String
+  users       AdminUser[]
+  permissions AdminPermission[]
+}
+
+model AdminPermission {
+  id        String      @id @default(uuid()) @db.Uuid
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  key       String      @unique
+  roles     AdminRole[]
+}
+
+model AuditLog {
+  id        String     @id @default(uuid()) @db.Uuid
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  adminId   String?    @db.Uuid
+  admin     AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action    String
+
+  @@index([adminId, createdAt])
+}
+
+model GameConfigVersion {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  version   String   @unique
+  snapshot  Json
+}
+
+model BayAttempt {
+  id         String    @id @default(uuid()) @db.Uuid
+  accountId  String    @db.Uuid
+  account    Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  stage      Int
+  formation  Int[]
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  victory    Boolean?
+  gold       Int       @default(0)
+  experience Int       @default(0)
+  diamonds   Int       @default(0)
+
+  @@index([accountId, startedAt])
+}
+
+model AfkClaim {
+  accountId           String   @db.Uuid
+  account             Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  periodStart         DateTime
+  claimedAt           DateTime
+  gold                Int
+  experience          Int
+  goldRemainder       Int
+  experienceRemainder Int
+
+  @@id([accountId, periodStart])
+}
+
+model NativeGuildJourney {
+  id String @id @db.Char(32)
+  pity Int @default(0)
+  rolls NativeGuildRoll[]
+}
+
+model NativeGuildRoll {
+  profileId String? @db.Char(32)
+  profile NativeGuildJourney? @relation(fields: [profileId], references: [id])
+  @@index([profileId])
+  id String @id @db.Char(32)
+  job Int
+  count Int
+  pity Int
+  heroes String[]
+  nextPity Int
+  createdAt DateTime @default(now())
+}
+
+model ActivityAttempt {
+  id String @id @db.Uuid
+  accountId String @db.Uuid
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  kind String
+  level Int
+  mastery Int
+  formation Int[]
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  victory Boolean?
+  gold Int @default(0)
+  expBooks Int @default(0)
+  rankBooks Int @default(0)
+  @@index([accountId, startedAt])
+}
+
+model AccountHero {
+  id        String   @id @default(uuid()) @db.Uuid
+  accountId String   @db.Uuid
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  heroId    String
+  evolution Int      @default(1)
+  fragments Int      @default(0)
+  pulls     Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([accountId, heroId])
+  @@index([accountId])
+}
+
+model AccountRoll {
+  id         String   @id @db.Char(32)
+  accountId  String   @db.Uuid
+  account    Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  banner     String
+  jobTier    Int
+  count      Int
+  pityBefore Int
+  pityAfter  Int
+  heroes     Json
+  createdAt  DateTime @default(now())
+
+  @@index([accountId, createdAt])
+}
+
+model AccountQuestClaim {
+  accountId String   @db.Uuid
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  questKey  String
+  dayKey    String
+  claimedAt DateTime @default(now())
+
+  @@id([accountId, questKey, dayKey])
+}
+
+model WorldBoss {
+  id        Int      @id @default(1)
+  season    Int      @default(1)
+  name      String   @default("Hải Vương Vực Thẳm")
+  hp        Int      @default(500000)
+  maxHp     Int      @default(500000)
+  updatedAt DateTime @updatedAt
+}
+
+model WorldBossHit {
+  accountId String   @db.Uuid
+  account   Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  season    Int
+  damage    Int      @default(0)
+  hits      Int      @default(0)
+  lastHitAt DateTime @default(now())
+
+  @@id([accountId, season])
+  @@index([season, damage])
+}
+
+model ArenaMatch {
+  id              String   @id @default(uuid()) @db.Uuid
+  challengerId    String   @db.Uuid
+  challenger      Account  @relation("ArenaChallenger", fields: [challengerId], references: [id], onDelete: Cascade)
+  defenderId      String   @db.Uuid
+  defender        Account  @relation("ArenaDefender", fields: [defenderId], references: [id], onDelete: Cascade)
+  winnerId        String   @db.Uuid
+  challengerPower Int
+  defenderPower   Int
+  ratingDelta     Int
+  createdAt       DateTime @default(now())
+
+  @@index([challengerId, createdAt])
+  @@index([defenderId, createdAt])
+}
+
+model HarborChatMessage {
+  id         String   @id @default(uuid()) @db.Uuid
+  accountId  String   @db.Uuid
+  account    Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  senderName String
+  senderRank String
+  text       String   @db.VarChar(240)
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+}

@@ -1,0 +1,9 @@
+CREATE TABLE "NativeGuildRoll" (
+  "id" CHAR(32) PRIMARY KEY,
+  "job" INTEGER NOT NULL,
+  "count" INTEGER NOT NULL,
+  "pity" INTEGER NOT NULL,
+  "heroes" TEXT[] NOT NULL,
+  "nextPity" INTEGER NOT NULL,
+  "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,19 @@
+{
+  "level_limit": "player_level",
+  "need_exp_base": 45,
+  "need_exp_step": 12,
+  "gold_base": 24,
+  "gold_per_level": 16,
+  "battle_exp_share": 0.25,
+  "level_growth": 0.105,
+  "job_growth": 0.24,
+  "accessory_growth": 0.22,
+  "power_hp_weight": 1.0,
+  "power_attack_per_second_weight": 8.0,
+  "presets": 3,
+  "lines": [
+    {"name":"Tiền tuyến","x":192,"y":[119,212]},
+    {"name":"Trung tuyến","x":140,"y":[119,212]},
+    {"name":"Hậu tuyến","x":84,"y":[119,212]}
+  ]
+}
