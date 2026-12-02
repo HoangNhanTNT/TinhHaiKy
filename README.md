@@ -1,5 +1,8 @@
 # Hắc Ấn Mê Cung
 
+[Hắc Ấn Mê Cung · Hướng dẫn toàn bộ game và Thành Trì Mạo Hiểm Giả](HAC_AN_ME_CUNG.md)
+
+
 Bản Godot là RPG hầm ngục thời trung cổ. Tập hợp đội tại Đại Sảnh Tro, xuống Hầm Tro Tàn và phá phong ấn của Vua Rỗng. Sổ khắc ấn trong Hồ sơ ghi lại lịch sử thành Khâm Thạch và nguồn gốc sức mạnh của người chơi.
 
 Workspace hiện chứa **hai phiên bản song song** của trò chơi:

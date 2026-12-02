@@ -115,8 +115,7 @@ func save_profile() -> Error:
 		DirAccess.rename_absolute(save_path + ".bak",save_path)
 	return result
 
-func claim_offline() -> Dictionary:
-	var elapsed := clampi(now() - int(data["last_seen"]), 0, AFK_CAP)
+func _offline_loot(elapsed:int) -> Dictionary:
 	if elapsed < 60:
 		return {}
 	var minutes := elapsed / 60.0
@@ -129,10 +128,30 @@ func claim_offline() -> Dictionary:
 		"gold": floori(minutes * (3.0 + cleared * 0.65)),
 		"materials": floori(minutes * (1.0 + cleared * 0.12)), "gear": gear,
 	}
-	var previous := data.duplicate(true)
+	return reward
+
+# Capture only time spent away. Online autosaves may move last_seen freely after this.
+func store_offline() -> void:
+	var chest:Dictionary=data.get("afk_chest",{})
+	var room:=AFK_CAP-int(chest.get("seconds",0))
+	var elapsed:=clampi(now()-int(data.last_seen),0,room)
+	if elapsed<60: return
+	var loot:=_offline_loot(elapsed)
+	var before:=data.duplicate(true)
+	for key in ["seconds","gold","xp","materials"]:
+		chest[key]=int(chest.get(key,0))+int(loot[key])
+	chest.get_or_add("gear",[]).append_array(loot.gear)
+	data.afk_chest=chest
+	if save_profile()!=OK: data=before
+
+func claim_offline() -> Dictionary:
+	var reward:Dictionary=data.get("afk_chest",{})
+	if reward.is_empty(): return {}
+	var previous:=data.duplicate(true)
+	data.erase("afk_chest")
 	grant(reward,formations.active())
-	if save_profile() != OK:
-		data = previous
+	if save_profile()!=OK:
+		data=previous
 		return {}
 	crew.changed.emit()
 	return reward

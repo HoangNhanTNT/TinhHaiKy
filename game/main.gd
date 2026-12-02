@@ -57,12 +57,10 @@ func _ready() -> void:
 	get_window().title=ProjectSettings.get_setting("application/config/name")
 	theme = _theme()
 	if profile.load_profile():
-		var reward := profile.claim_offline()
+		profile.store_offline()
 		_build_game()
 		if "--hero-jobs" in OS.get_cmdline_user_args(): _open_guild("player","jobs")
 		elif "--hero-skills" in OS.get_cmdline_user_args(): _open_guild("player","skills")
-		if not reward.is_empty():
-			_offline_report(reward)
 	else:
 		_build_creator()
 
@@ -275,7 +273,7 @@ func _build_game() -> void:
 	nav=HBoxContainer.new()
 	page.add_child(nav)
 	var destinations:=[_show_tab.bind("harbor"),_open_activities,_open_guild.bind("","list"),_open_guild.bind("","formation"),_open_guild]
-	var names:=["Đại sảnh","Bản đồ","Đồng đội","Đội hình","Công hội"]
+	var names:=["Thành trì","Bản đồ","Đồng đội","Đội hình","Công hội"]
 	for i in names.size():
 		var btn:=_button(nav,names[i],destinations[i])
 		var motifs:=[HeroArt.skill_icon("Swordsman",false),preload("res://art/skills/orin-ult.png"),Catalog.portrait("lyra"),Catalog.portrait("kael"),preload("res://art/skills/lyra-skill.png")]
@@ -322,7 +320,18 @@ func _sync_profession() -> void:
 			break
 
 func _port_destination(key:String) -> void:
+	if key.begins_with("actor/"):
+		_open_guild(key.trim_prefix("actor/"),"overview")
+		return
 	match key:
+		"gate": _show_tab("battle")
+		"forge": _open_guild("player","gear")
+		"arena": _open_arena()
+		"quests": section_tab="voyages"; _open_activities()
+		"bag","shop","settings","chest":
+			var panel:=preload("res://game/citadel/services.gd").new()
+			add_child(panel)
+			panel.open(self,key)
 		"profile": _open_guild("player","overview")
 		"routes": section_tab="routes"; _open_activities()
 		"tower": section_tab="tower"; _open_activities()
@@ -374,7 +383,7 @@ func _build_battle() -> void:
 	var command:=HBoxContainer.new()
 	battle.add_child(command)
 	command.position=Vector2(6,4)
-	_button(command,"‹ Đại sảnh",_show_tab.bind("harbor"))
+	_button(command,"‹ Thành trì",_show_tab.bind("harbor"))
 	battle_title=_label(command,"",16,GOLD)
 	Rim.heading(battle_title)
 	battle_title.autowrap_mode=TextServer.AUTOWRAP_OFF
@@ -479,7 +488,7 @@ func _show_tab(tab: String) -> void:
 			for entry in preload("res://data/party/dungeon_lore.json").data:
 				_label(book,entry.title,19,TEAL)
 				_label(book,entry.body,16)
-			_button(book,"Về Đại Sảnh Tro",_show_tab.bind("harbor"))
+			_button(book,"Về thành trì",_show_tab.bind("harbor"))
 		"jobs": _build_jobs()
 		"activities": _build_activities()
 	_refresh()
