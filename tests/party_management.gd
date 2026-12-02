@@ -208,7 +208,7 @@ func check_ui() -> void:
 		var candidate:Button=card.get_child(-1)
 		if candidate.tooltip_text=="Mở hồ sơ Nera": hit=candidate
 	if not is_instance_valid(hit): expect(false,"tap target exists"); main.free(); return
-	shell.scroll.ensure_control_visible(hit)
+	panel.list_scroll.ensure_control_visible(hit)
 	await settle()
 	var cursor:=hit.get_global_rect().get_center()
 	var motion:=InputEventMouseMotion.new()

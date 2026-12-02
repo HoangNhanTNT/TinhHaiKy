@@ -311,10 +311,11 @@ func _open_guild(detail_id := "", landing := "home") -> void:
 	guild_screen.detail_id = detail_id
 	guild_screen.landing = landing
 	guild_screen.closed.connect(func() -> void:
+		var destination:String=guild_screen.exit_tab if guild_screen.exit_tab!="" else current_tab
 		guild_screen.queue_free()
 		guild_screen = null
 		page.show()
-		_show_tab(current_tab), CONNECT_ONE_SHOT)
+		_show_tab(destination), CONNECT_ONE_SHOT)
 	page.hide()
 	harbor.hide()
 	add_child(guild_screen)

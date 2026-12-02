@@ -14,6 +14,8 @@ var landing := "home"
 var crew_origin := "lobby"
 var crew_memory := {}
 var crew_panel
+var from_locked_list := false
+var exit_tab := ""
 var direct_detail := false
 var return_to_crew := false
 var view_name := "home"
@@ -37,6 +39,9 @@ var body: VBoxContainer
 var footer: HFlowContainer
 var scroll: ScrollContainer
 var margin: MarginContainer
+var crew_backdrop: Panel
+var crew_wallet:=HBoxContainer.new()
+var resource_values: Array[Label]=[]
 var wallet: Label
 var heading: Label
 var back: Button
@@ -72,6 +77,11 @@ func _ready() -> void:
 	hall_light.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hall_light)
 	hall_light.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	crew_backdrop=Panel.new()
+	crew_backdrop.add_theme_stylebox_override("panel",preload("res://game/party/sanctum_art.gd").plate(2,6,Color("#ab9fad")))
+	crew_backdrop.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	add_child(crew_backdrop)
+	crew_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin = MarginContainer.new()
 	add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -84,6 +94,20 @@ func _ready() -> void:
 	wallet = W.label(head, "", 15, W.MINT)
 	wallet.autowrap_mode = TextServer.AUTOWRAP_OFF
 	wallet.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(crew_wallet)
+	crew_wallet.add_theme_constant_override("separation",3)
+	for entry in [["Vàng",1],["Nguyên liệu",0],["Thể lực",5]]:
+		var chip:=PanelContainer.new()
+		chip.add_theme_stylebox_override("panel",preload("res://game/party/sanctum_art.gd").panel(Color("#d0becf"),4))
+		chip.tooltip_text=entry[0]
+		crew_wallet.add_child(chip)
+		var row:=HBoxContainer.new()
+		chip.add_child(row)
+		var pic:=preload("res://game/party/sanctum_art.gd").picture(row,preload("res://game/party/sanctum_art.gd").icon(entry[1]))
+		pic.custom_minimum_size=Vector2(19,19)
+		var count:=W.label(row,"",14,W.GOLD)
+		count.autowrap_mode=TextServer.AUTOWRAP_OFF
+		resource_values.append(count)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -126,7 +150,16 @@ func _resize_content() -> void:
 	if is_instance_valid(card_grid):
 		card_grid.columns = clampi(floori((size.x - inset * 2 - 16) / 150.0), 1, 5)
 
+func refresh_crew_wallet() -> void:
+	for i in resource_values.size():
+		var key:String=["gold","materials","stamina"][i]
+		resource_values[i].text=str(profile.data.get(key,0))
+
 func _wallet() -> void:
+	crew_wallet.visible=view_name=="crew"
+	if is_instance_valid(crew_backdrop): crew_backdrop.visible=crew_wallet.visible
+	wallet.visible=not crew_wallet.visible
+	refresh_crew_wallet()
 	var item:=item_id()
 	wallet.text = "%d Lệnh" % profile.guild.balance(item)
 	wallet.tooltip_text = Catalog.rules.recruitment.items[item].name
@@ -171,7 +204,10 @@ func _show(which: String) -> void:
 
 func _back() -> void:
 	if waiting: return
-	if view_name in ["showcase","job_tree"]: _show("roster")
+	if view_name=="showcase" and from_locked_list:
+		from_locked_list=false
+		_show("crew")
+	elif view_name in ["showcase","job_tree"]: _show("roster")
 	elif view_name=="crew":
 		crew_panel.back()
 	elif view_name=="home" and return_to_crew:

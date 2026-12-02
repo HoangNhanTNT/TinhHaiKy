@@ -142,22 +142,44 @@ func equip(id: String, item_id: String, from_id := "") -> Dictionary:
 	h.accessory_id=item_id
 	return commit(before)
 
+func display_hero(id: String) -> Dictionary:
+	var owned := hero(id)
+	if not owned.is_empty(): return owned
+	var entry: Dictionary = Catalog.all().get(id,{})
+	if entry.is_empty(): return {}
+	return {"name":entry.name,"job":entry.job,"gender":entry.gender,"guild_id":id,
+		"level":1,"quality":entry.rank,"tier":int(entry.job_tier),"branch":int(entry.job_branch),"evolution":Catalog.initial(entry.rank)}
+
 func sorted_ids(filters: Dictionary, order := "power", ascending := false) -> Array:
 	var selected := []
 	var query := str(filters.get("search","")).strip_edges().to_lower()
 	var profile = owner_ref.get_ref()
-	for id in ids():
-		var h := hero(id)
+	var owned := ids()
+	var pool := owned.duplicate()
+	var ownership := int(filters.get("ownership",1))
+	if ownership in [2,3]:
+		if ownership==2: pool.clear()
+		for entry in Catalog.all():
+			if entry not in owned: pool.append(entry)
+	for id in pool:
+		var h := display_hero(id)
+		var definition:Dictionary=Catalog.all().get(id,{})
+		if filters.has("profession") and Catalog.JOBS.title(h)!=filters.profession: continue
+		if filters.has("role") and definition.get("combat_role",Catalog.JOBS.JOBS[h.job].role)!=filters.role: continue
 		var stage := ceili(int(h.get("evolution",0))/5.0)
-		var on_team: bool = id in profile.formations.active()
-		var rank: String = h.get("quality","")
+		var active: Array=profile.formations.active()
+		var on_team: bool = id in active
+		if filters.has("line"):
+			var line:int=floori(active.find(id)/2.0) if on_team else int(profile.formations.preference(h)[0])
+			if line!=filters.line: continue
+		var rank: String = h.get("quality",h.get("adventure_rank","F"))
 		if not query.is_empty() and not str(h.name).to_lower().contains(query): continue
 		if filters.get("rank","")!="" and rank!=filters.rank: continue
 		if filters.get("job","")!="" and h.job!=filters.job: continue
 		if filters.get("stage",0)!=0 and stage!=filters.stage: continue
 		if filters.get("team",0)==1 and not on_team: continue
 		if filters.get("team",0)==2 and on_team: continue
-		if filters.get("up",false) and not evolvable(id) and not training(id,1).ok: continue
+		if filters.get("up",false) and (id not in owned or (not evolvable(id) and not training(id,1).ok and not profile.has_recipe(int(h.get("color_grade",0))))): continue
 		var key: Variant
 		match order:
 			"rank": key=Catalog.rules.ranks.keys().find(rank)

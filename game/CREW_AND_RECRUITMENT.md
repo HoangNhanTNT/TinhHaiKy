@@ -1,5 +1,30 @@
 # Đồng đội, đội hình và chiêu mộ theo nghề
 
+## Giao diện nhân vật Hắc Ấn Mê Cung
+
+Từ Đại Sảnh Tro, chọn **Đồng đội** để xem danh sách. Chạm vào một thẻ để mở hồ sơ, hoặc chọn **Đội hình** để chỉnh sáu vị trí. Ba ảnh dưới được chụp trực tiếp từ Godot 4.7.2 trên hồ sơ kiểm thử.
+
+[Danh sách đồng đội](character-ui-preview/dong-doi.webp) · [Hồ sơ và khảm ngọc](character-ui-preview/ho-so.webp) · [Sân đội hình](character-ui-preview/doi-hinh.webp)
+
+| Phần | Cách sử dụng và nguồn dữ liệu |
+| --- | --- |
+| Danh sách | Tìm tên, chọn hàng ở mép phải, lọc lớp gốc, nghề hiện tại, vai trò, phẩm chất và sở hữu. Có thể sắp theo lực chiến, cấp, phẩm chất, ngày nhận. Thẻ chưa sở hữu mở hồ sơ trong thư tịch. |
+| Hồ sơ | Hình toàn thân, cấp, EXP, sao và lực chiến dùng dữ liệu của nhân vật đang chọn. Hai mũi tên chuyển nhân vật. Tám tab cập nhật bảng bên phải. Trên màn hình dọc hẹp, bảng chuyển xuống dưới hình. |
+| Kỹ năng và nghề | Đọc chiêu, hệ số, mục tiêu, thời gian hồi và năng lượng từ bộ chiêu đang dùng. Thao tác rèn cấp dùng giá huấn luyện thật; sức mạnh chiêu tiếp tục theo ATK và bậc nghề. Chuyển nghề chủ tướng dùng hai nhánh và các điều kiện đang vận hành trong Godot. |
+| Trang bị và trưởng thành | So sánh HP, ATK và lực chiến khi mặc hoặc tháo phụ kiện. Chuyển món đang dùng cần xác nhận. Đột phá dùng công thức nguyên liệu bậc màu. Tab thức tỉnh nối với tiến hóa đồng đội bằng mảnh qua Sao, Trăng và Mặt Trời. |
+| Ngọc | Dùng 12 nguyên liệu để chế một viên cấp 1. Ghép 3 viên cùng loại, cùng cấp để lên một cấp, tối đa cấp 5. Mỗi phụ kiện có một ô cho mỗi loại; ngọc theo món khi chuyển người mặc. Hồng ngọc cho EXP, hổ phách cho vàng. Mỗi cấp cộng 1 đơn vị tương ứng khi người mang dự trận thắng chiến dịch hoặc di tích. |
+| Bảo vật | Mỗi nhân vật có thể đúc Ấn Đăng Cổ rồi nâng đến cấp 5. Chi phí từng bước là 24, 48, 72, 96, 120 nguyên liệu. Mỗi cấp cộng 1 nguyên liệu trong những trận thắng nói trên. |
+| Đội hình | Chạm hoặc kéo thẻ để thay vị trí. Xem lực chiến đội dự kiến khi chỉnh, lưu một trong ba đội hoặc dùng đội đã lưu cho trận kế tiếp. Chủ tướng luôn chiếm một vị trí. |
+
+**Phạm vi.** Bản này dùng một ô phụ kiện theo dữ liệu Godot. Cường hóa riêng từng món và nâng cấp riêng từng chiêu vẫn cần quy tắc cân bằng. Trang phục riêng cho cả 42 nghề và biểu tượng riêng cho từng nhánh nghề cũng còn thiếu. Hiện ảnh toàn thân và chân dung lấy theo nhân vật, huy hiệu nghề theo sáu lớp gốc. Bản Phaser là dự án riêng.
+
+**Tệp mới.** Thư mục `art/sanctum/` có tranh sảnh tinh tú, hai bảng biểu tượng, viền trong suốt, nền khắc và bộ khung bốn màu, cùng tệp nhập Godot. Hình được tạo riêng bằng công cụ sinh ảnh, sau đó tách và nén cho game. `game/party/sanctum_art.gd` quản lý tài nguyên, `hero_card.gd` vẽ thẻ, `reliquary.gd` xử lý chế tác và khảm ngọc, `data/party/reliquary.json` chứa quy tắc. `tests/sanctum.gd` kiểm tra luồng mới.
+
+**Tệp cập nhật.** `game/party/crew.gd`, `crew_ui.gd`, `character_detail.gd`, `formation_tile.gd`, `formation_view.gd`, `game/guild/guild_ui.gd`, `game/main.gd`, `game/progress.gd` và `tests/party_management.gd`.
+
+**Kiểm chứng.** Đã chạy các bài kiểm tra Godot về hồ sơ cũ, chiến đấu, quản lý đội, 126 bộ nhân vật, bố cục ngang và giao diện mới. Bài kiểm tra giao diện mới có 155 điều kiện, bao gồm thiếu vật phẩm, lưu thất bại, tải lại, đổi tab, thẻ chưa sở hữu, thưởng theo thành viên tham chiến, cùng các cỡ 1920×1080, 844×390, 667×375 và 390×844. Thời gian dựng nội dung tab trung bình khoảng 46 ms trong lượt kiểm tra đồ họa DEBUG trên PC. Cần đo trên điện thoại thật để xác nhận hiệu năng thiết bị.
+
+
 ## Luồng chơi Godot
 
 Từ Công Hội, chọn banner và kiểm tra tỷ lệ trước khi dùng Lệnh. Màn kết quả dẫn thẳng tới Đồng đội. Một đồng đội mới mang nhãn NEW cho đến khi người chơi mở hồ sơ. Nhân vật trùng trở thành mảnh. Đội hình đã lưu chỉ thay đổi khi người chơi chủ động lưu hoặc kích hoạt một bản xếp mới.

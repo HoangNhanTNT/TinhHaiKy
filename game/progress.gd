@@ -16,6 +16,7 @@ const Crew = preload("res://game/party/crew.gd")
 const Formations = preload("res://game/party/formations.gd")
 var crew: Crew
 var formations: Formations
+var reliquary := preload("res://game/party/reliquary.gd").new(self)
 var guild: GuildRecruitment
 
 func _init(path: String = SAVE) -> void:
@@ -144,6 +145,7 @@ func clear_stage(participants: Array = []) -> Dictionary:
 	var before:=data.duplicate(true)
 	if not spend_map("normal",stage): return {}
 	award_drop("normal",stage,reward)
+	reliquary.add_spoils(reward,participants)
 	grant(reward,participants)
 	data["best_stage"] = maxi(data["best_stage"], stage)
 	data["stage"] += 1
@@ -154,6 +156,7 @@ func farm_stage(stage: int, participants: Array = []) -> Dictionary:
 	var before:=data.duplicate(true)
 	if not spend_map("normal",stage): return {}
 	award_drop("normal",stage,reward)
+	reliquary.add_spoils(reward,participants)
 	grant(reward,participants)
 	return reward if crew.commit(before).ok else {}
 
@@ -176,13 +179,13 @@ func promote(branch: int) -> bool:
 	var tier: int = hero["tier"]
 	if tier >= 4 or hero["level"] < Jobs.PROMOTION_LEVELS[tier - 1]:
 		return false
+	var before := data.duplicate(true)
 	if tier == 1:
 		if branch < 0 or branch > 1:
 			return false
 		hero["branch"] = branch
 	hero["tier"] += 1
-	save_profile()
-	return true
+	return crew.commit(before).ok
 
 func party() -> Array:
 	return formations.snapshot()
@@ -220,6 +223,7 @@ func activity_reward(kind:String,level:int,participants:Array=[]) -> Dictionary:
 		var bonus := 2 if kind == "voyage_elite" else 1
 		var spoils := {"gold":(14 + level * 2) * bonus, "xp":(18 + level * 4) * bonus, "materials":2 * bonus, "gear":[]}
 		award_drop(kind, level, spoils)
+		reliquary.add_spoils(spoils,participants)
 		grant(spoils, participants)
 		if kind == "voyage":
 			data.voyage_cleared = maxi(int(data.get("voyage_cleared", 0)), level)

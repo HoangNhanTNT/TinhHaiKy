@@ -1,0 +1,8 @@
+{
+  "gem_cost": 12, "merge_count": 3, "max_gem_level": 5,
+  "gems": {
+    "ruby": {"name":"Hồng ngọc Ký Ức","stat":"xp","label":"EXP","icon":0},
+    "amber": {"name":"Hổ phách Tầm Kim","stat":"gold","label":"vàng","icon":1}
+  },
+  "relic": {"name":"Ấn Đăng Cổ","rank":"A","costs":[24,48,72,96,120],"stat":"materials","label":"nguyên liệu","icon":2}
+}

@@ -9,6 +9,9 @@ var preset := ""
 var draft: Array = []
 var selected := ""
 var bench: GridContainer
+var line_filter:=-1
+var stage_rows:=[]
+var power_label:Label
 
 func setup(screen) -> void:
 	desk=screen
@@ -34,46 +37,76 @@ func refresh() -> void:
 		W.action(presets,caption,request_preset.bind(key),key==preset)
 	if dirty() or preset!=profile.data.active_formation:
 		W.label(self,"Lực chiến dự kiến   %d · ×%.2f" % [profile.formations.power(draft),profile.formations.power_factor(draft)],20,W.GOLD)
-	W.label(self,"Chọn hoặc kéo một nhân vật đến ô muốn xếp. Đội hình đã lưu có hiệu lực từ trận kế tiếp.",14,W.SOFT)
 	var field := PanelContainer.new()
-	field.add_theme_stylebox_override("panel",W.Rim.make(Color("#1a2834"),W.GOLD.darkened(.2),6,true))
+	field.add_theme_stylebox_override("panel",W.Rim.make(Color("#1a2834"),W.GOLD.darkened(.2),4,true))
 	add_child(field)
 	var map := TextureRect.new()
 	map.texture=preload("res://art/dungeon/ash-crypt.webp")
 	map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	map.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	map.modulate=Color(.87,.90,.92)
 	map.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	field.add_child(map)
-	var ranks:=HBoxContainer.new()
+	var ranks:=GridContainer.new()
+	ranks.columns=6 if desk.shell.size.x>=575 else 3
 	field.add_child(ranks)
-	for index in range(C.progression.lines.size()-1,-1,-1):
-		var line:Dictionary=C.progression.lines[index]
-		var lane:=W.column(ranks,2)
-		var heading:=W.label(lane,line.name,15,W.GOLD,true)
-		heading.add_theme_constant_override("outline_size",4)
-		for row in line.y.size():
-			var slot: int = index*2+row
-			tile(lane,draft[slot],slot)
+	stage_rows=[ranks]
+	for slot in draft.size():
+		tile(ranks,draft[slot],slot)
+	var strip_plate:=PanelContainer.new()
+	strip_plate.add_theme_stylebox_override("panel",preload("res://game/party/sanctum_art.gd").plate(1,4))
+	add_child(strip_plate)
+	var strip:=HFlowContainer.new()
+	strip_plate.add_child(strip)
+	for i in 4:
+		var filter:=W.action(strip,["Tất cả","Hàng trước","Hàng giữa","Hàng sau"][i],show_line.bind(i-1))
+		preload("res://game/party/sanctum_art.gd").dress_button(filter,true)
+		filter.toggle_mode=true
+		filter.set_pressed_no_signal(line_filter==i-1)
+	power_label=W.label(strip,"%d LC" % profile.formations.power(draft),16,W.GOLD)
+	power_label.autowrap_mode=TextServer.AUTOWRAP_OFF
+	power_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+	if desk.shell.closed.has_connections():
+		var fight:=W.action(strip,"Vào trận",deploy,true)
+		fight.add_theme_stylebox_override("normal",preload("res://game/party/sanctum_art.gd").plate(3))
+		fight.add_theme_color_override("font_color",Color("#442815"))
+	bench = GridContainer.new()
+	adjust(desk.shell.size.x)
+	add_child(bench)
+	for id in profile.crew.sorted_ids({}, "power", false):
+		var actual:int=floori(draft.find(id)/2.0) if id in draft else profile.formations.preference(profile.crew.hero(id))[0]
+		if line_filter<0 or actual==line_filter: tile(bench,id,-1)
+	if bench.get_child_count()==0: W.label(self,"Chưa có nhân vật ở hàng này.",14,W.SOFT)
 	var actions := HFlowContainer.new()
 	add_child(actions)
 	if selected!="" and selected!="player" and selected in draft:
 		W.action(actions,"Rút khỏi đội",remove_selected)
 	W.action(actions,"Tự xếp",auto_arrange)
 	W.action(actions,"Xóa đồng đội",func(): desk.confirm("Giữ nhân vật chính và bỏ các đồng đội khỏi bản xếp này?",clear_team))
-	W.label(self,"Đồng đội dự bị",18,W.GOLD)
-	bench = GridContainer.new()
-	adjust(desk.shell.size.x)
-	add_child(bench)
-	for id in profile.crew.sorted_ids({}, "power", false):
-		if id not in draft: tile(bench,id,-1)
-	if bench.get_child_count()==0: W.label(self,"Tất cả nhân vật đang có mặt trong đội này.",14,W.SOFT)
 	var save_row:Control=desk.shell.footer
 	desk.clear_children(save_row)
-	W.action(save_row,"Lưu đội hình",save.bind(false),dirty()).disabled=not dirty()
+	if dirty(): W.action(save_row,"Lưu đội hình",save.bind(false),true)
 	if preset!=profile.data.active_formation: W.action(save_row,"Lưu và dùng đội này",save.bind(true),true)
 
+func deploy() -> void:
+	if dirty() or preset!=profile.data.active_formation:
+		desk.confirm("Lưu và dùng đội hình này cho trận kế tiếp?",save_and_deploy)
+	else:
+		desk.shell.exit_tab="battle"
+		desk.shell._leave()
+
+func save_and_deploy() -> void:
+	var result:Dictionary=profile.formations.save(preset,draft,true)
+	if not result.ok: desk.note(result.message); return
+	desk.shell.exit_tab="battle"
+	desk.shell._leave()
+
+func show_line(line: int) -> void:
+	line_filter=line
+	refresh()
+
 func adjust(width: float) -> void:
+	if not stage_rows.is_empty() and is_instance_valid(stage_rows[0]):
+		stage_rows[0].columns=6 if width>=575 else 3
 	if is_instance_valid(bench): bench.columns=clampi(floori((width-40)/146.0),1,5)
 
 func request_preset(key: String) -> void:
@@ -87,7 +120,7 @@ func tile(parent: Control,id: String,slot: int) -> void:
 	b.board=self
 	b.hero_id=id
 	b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	b.custom_minimum_size=Vector2(60,74) if slot>=0 else Vector2(110,58)
+	b.custom_minimum_size=Vector2(44,104) if slot>=0 else Vector2(86,58)
 	if slot>=0:
 		b.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
 		b.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -95,17 +128,24 @@ func tile(parent: Control,id: String,slot: int) -> void:
 	var edge := W.SOFT.darkened(.5)
 	if id!="":
 		var h: Dictionary=profile.crew.hero(id)
-		b.text=h.name
+		b.text=h.name if slot>=0 or id not in draft else "✓ "+str(h.name)
 		b.tooltip_text="%s · Cấp %d · %d lực chiến" % [h.name,h.level,C.power(h)]
-		b.icon=desk.portrait(id)
+		if slot>=0: b.tooltip_text+=" · "+str(C.progression.lines[floori(slot/2.0)].name)
+		b.icon=load(C.all()[id].full_art_asset) if slot>=0 and C.all().has(id) else desk.portrait(id)
 		b.expand_icon=true
-		b.add_theme_constant_override("icon_max_width",40)
+		b.add_theme_constant_override("icon_max_width",68 if slot>=0 else 40)
 		edge=C.tint(h.quality) if h.has("quality") else W.GOLD
-	else: b.text="◇" if slot>=0 else "Ô trống"
+	else: b.text="+" if slot>=0 else "Ô trống"
 	b.accessibility_name=b.tooltip_text if id!="" else "Ô trống"
-	b.add_theme_stylebox_override("normal",W.Rim.make(Color("#38615be8") if selected==id and id!="" else Color("#1b29399e"),W.GOLD if selected==id and id!="" else edge,5))
+	b.add_theme_stylebox_override("normal",W.Rim.make(Color("#38615be8") if selected==id and id!="" else Color("#21172012"),W.GOLD if selected==id and id!="" else edge,5))
 	b.pressed.connect(cell_pressed.bind(id,slot))
 	b.dropped.connect(move)
+	if slot>=0:
+		b.selected_slot = selected==id and id!=""
+		b.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
+		b.add_theme_stylebox_override("hover",StyleBoxEmpty.new())
+		b.add_theme_stylebox_override("pressed",StyleBoxEmpty.new())
+		b.add_theme_constant_override("outline_size",3)
 	parent.add_child(b)
 
 func cell_pressed(id: String,slot: int) -> void:

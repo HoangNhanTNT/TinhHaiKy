@@ -4,6 +4,8 @@ const W = preload("res://game/guild/widgets.gd")
 const C = preload("res://game/guild/catalog.gd")
 const Jobs = preload("res://game/jobs.gd")
 const Art = preload("res://game/hero_art.gd")
+const SanctumArt = preload("res://game/party/sanctum_art.gd")
+const Card = preload("res://game/party/hero_card.gd")
 const Detail = preload("res://game/party/character_detail.gd")
 const Board = preload("res://game/party/formation_view.gd")
 const Sorts := {"power":"Lực chiến","rank":"Phẩm chất","level":"Level","evolution":"Tiến hóa","name":"Tên","received":"Ngày nhận"}
@@ -26,6 +28,11 @@ var syncing := false
 var dialog: ConfirmationDialog
 var filter_open := false
 var edit_guard := 0
+var card_page := 0
+var pagination: HBoxContainer
+var list_scroll: ScrollContainer
+var card_width:=124
+var card_height:=172
 
 func setup(host, page: String, id: String, detail_tab: String) -> void:
 	shell=host
@@ -99,6 +106,7 @@ func render() -> void:
 	board=null
 	details=null
 	cards=null
+	shell.refresh_crew_wallet()
 	var nav:=HFlowContainer.new()
 	add_child(nav)
 	W.action(nav,"Đồng đội",navigate.bind("list"),view=="list")
@@ -107,6 +115,9 @@ func render() -> void:
 	summary=W.label(self,"",16,W.MINT)
 	update_summary()
 	content=W.column(self,10)
+	if view in ["list","formation"]:
+		nav.hide()
+		summary.hide()
 	if view=="formation":
 		shell.heading.text="Đội hình"
 		board=Board.new()
@@ -114,10 +125,8 @@ func render() -> void:
 		board.setup(self)
 	elif view=="detail":
 		shell.heading.text="Hồ sơ"
-		var prev_next:=HFlowContainer.new()
-		content.add_child(prev_next)
-		W.action(prev_next,"‹  Trước",cycle.bind(-1))
-		W.action(prev_next,"Sau  ›",cycle.bind(1))
+		nav.hide()
+		summary.hide()
 		draw_detail()
 	else:
 		shell.heading.text="Đồng đội"
@@ -130,6 +139,9 @@ func update_summary() -> void:
 	summary.text="%d nhân vật  ·  %d đồng đội   |   Đội %s   ·   %d lực chiến · ×%.2f" % [count+1,count,profile.data.active_formation,profile.formations.power(profile.formations.active()),profile.formations.power_factor(profile.formations.active())]
 
 func draw_detail() -> void:
+	if is_instance_valid(details) and details.id==selected:
+		details.update_view(tab)
+		return
 	if is_instance_valid(details):
 		content.remove_child(details)
 		details.queue_free()
@@ -138,25 +150,58 @@ func draw_detail() -> void:
 	details.setup(self,selected,tab)
 
 func draw_list() -> void:
+	var field:=HBoxContainer.new()
+	field.size_flags_horizontal=SIZE_EXPAND_FILL
+	content.add_child(field)
+	var left:=W.column(field,4)
+	var toolbar:=HBoxContainer.new()
+	left.add_child(toolbar)
 	var search:=LineEdit.new()
-	search.placeholder_text="Tìm theo tên nhân vật…"
+	search.placeholder_text="Tìm đồng đội…"
 	search.text=filters.get("search","")
-	search.custom_minimum_size.y=44
+	search.size_flags_horizontal=SIZE_EXPAND_FILL
+	search.custom_minimum_size=Vector2(50,36)
 	search.clear_button_enabled=true
-	content.add_child(search)
-	search.text_changed.connect(func(value): filters.search=value; refresh_cards())
-	var tools:=HFlowContainer.new()
-	content.add_child(tools)
-	var filter_count:=filters.size()-int(filters.has("search"))
-	var caption:="Bộ lọc (%d)" % filter_count if filter_count else "Bộ lọc"
-	W.action(tools,caption,func(): filter_open=not filter_open; render(),filter_open)
-	options(tools,Sorts.values(),Sorts.keys().find(sort_by),func(i): sort_by=Sorts.keys()[i]; refresh_cards())
-	W.action(tools,"Tăng dần" if ascending else "Giảm dần",func(): ascending=not ascending; render())
+	toolbar.add_child(search)
+	search.text_changed.connect(func(value): filters.search=value; card_page=0; refresh_cards())
+	options(toolbar,Sorts.values(),Sorts.keys().find(sort_by),func(i): sort_by=Sorts.keys()[i]; refresh_cards())
+	var direction:=W.action(toolbar,"↑" if ascending else "↓",func(): ascending=not ascending; render())
+	direction.tooltip_text="Đổi chiều sắp xếp"
+	var side_scroll:=ScrollContainer.new()
+	side_scroll.custom_minimum_size.x=100 if shell.size.x>=575 else 90
+	side_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	field.add_child(side_scroll)
+	var side:=W.column(side_scroll,3)
+	for i in 5:
+		var names:=["Tất cả","Hàng trước","Hàng giữa","Hàng sau","Chưa sở hữu"]
+		var selected_filter:bool=(i==4 and filters.get("ownership",1)==2) or (i==0 and not filters.has("line") and filters.get("ownership",1)!=2) or (i in [1,2,3] and filters.get("line",-1)==i-1)
+		var btn:=W.action(side,names[i],quick_filter.bind(i))
+		SanctumArt.dress_button(btn,true)
+		btn.toggle_mode=true
+		btn.set_pressed_no_signal(selected_filter)
+		btn.add_theme_font_size_override("font_size",13)
+	SanctumArt.dress_button(W.action(side,"Lọc thêm",func(): filter_open=not filter_open; render()))
+	SanctumArt.dress_button(W.action(side,"Đội hình",navigate.bind("formation")))
+	SanctumArt.dress_button(W.action(side,"Chiêu mộ",go_guild))
+	list_scroll=ScrollContainer.new()
+	list_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
+	left.add_child(list_scroll)
+	var stack:=W.column(list_scroll,4)
 	if filter_open:
 		var controls:=HFlowContainer.new()
-		content.add_child(controls)
+		stack.add_child(controls)
 		filter_choice(controls,"rank","Phẩm chất",C.rules.ranks.keys())
-		filter_choice(controls,"job","Nghề",Jobs.JOBS.keys())
+		filter_choice(controls,"job","Lớp gốc",Jobs.JOBS.keys())
+		var professions := Jobs.JOBS.keys()
+		var roles := []
+		for base in Jobs.JOBS.values():
+			for path in base.paths: professions.append_array(path)
+			if base.role not in roles: roles.append(base.role)
+		for member in C.all().values():
+			if member.combat_role not in roles: roles.append(member.combat_role)
+		filter_choice(controls,"profession","Nghề hiện tại",professions)
+		filter_choice(controls,"role","Vai trò",roles)
+		filter_choice(controls,"ownership","Sở hữu",["Đã sở hữu","Chưa sở hữu","Toàn bộ"],true)
 		filter_choice(controls,"stage","Tiến hóa",["Sao","Trăng","Mặt Trời"],true)
 		filter_choice(controls,"team","Đội hình",["Trong đội","Dự bị"],true)
 		W.action(controls,"Có thể nâng cấp",func():
@@ -167,8 +212,20 @@ func draw_list() -> void:
 	cards=GridContainer.new()
 	cards.add_theme_constant_override("h_separation",9)
 	cards.add_theme_constant_override("v_separation",9)
-	content.add_child(cards)
+	stack.add_child(cards)
+	pagination=HBoxContainer.new()
+	pagination.alignment=BoxContainer.ALIGNMENT_CENTER
+	stack.add_child(pagination)
 	refresh_cards()
+
+func quick_filter(index: int) -> void:
+	filters.erase("line")
+	filters.erase("ownership")
+	if index==0: filters.clear()
+	elif index==4: filters.ownership=2
+	else: filters.line=index-1
+	card_page=0
+	render()
 
 func options(parent: Control,labels: Array,idx: int,changed: Callable) -> void:
 	var menu:=OptionButton.new()
@@ -183,6 +240,7 @@ func filter_choice(parent: Control,key: String,title: String,values: Array,numer
 	options(parent,[title]+values,idx,func(i):
 		if i==0: filters.erase(key)
 		else: filters[key]=i if numeric else values[i-1]
+		card_page=0
 		render())
 
 func portrait(id: String) -> Texture2D:
@@ -192,64 +250,51 @@ func portrait(id: String) -> Texture2D:
 
 func adjust(width: float) -> void:
 	if is_instance_valid(board): board.adjust(width)
-	if is_instance_valid(cards): cards.columns=clampi(floori((width-36)/149.0),1,5)
+	if is_instance_valid(cards):
+		var room:=maxf(96,width-(150 if width>=575 else 131))
+		cards.columns=clampi(floori(room/117),1,5)
+		card_width=clampi(floori((room-9*(cards.columns-1))/cards.columns),90,172)
+		card_height=roundi(card_width*1.38)
+		list_scroll.custom_minimum_size.y=maxf(190,shell.scroll.size.y-56)
+		for card in cards.get_children():
+			if card is Card: card.custom_minimum_size=Vector2(card_width,card_height)
 
 func refresh_cards() -> void:
 	if not is_instance_valid(cards): return
 	clear_children(cards)
 	adjust(shell.size.x)
 	var matches:Array=profile.crew.sorted_ids(filters,sort_by,ascending)
+	clear_children(pagination)
+	var pages:=maxi(1,ceili(matches.size()/12.0))
+	card_page=clampi(card_page,0,pages-1)
+	if pages>1:
+		W.action(pagination,"‹",change_page.bind(-1)).disabled=card_page==0
+		W.label(pagination,"%d / %d" % [card_page+1,pages],16)
+		W.action(pagination,"›",change_page.bind(1)).disabled=card_page==pages-1
 	if matches.is_empty():
 		W.label(cards,"Không tìm thấy nhân vật phù hợp.",16,W.SOFT)
 		return
-	for id in matches: draw_card(id)
+	for id in matches.slice(card_page*12,(card_page+1)*12): draw_card(id)
 	if profile.data.recruits.is_empty(): W.label(cards,"Chưa có đồng đội. Vào Công Hội để chiêu mộ.",15,W.SOFT)
 
+func change_page(step: int) -> void:
+	card_page+=step
+	refresh_cards()
+	shell.scroll.scroll_vertical=0
+
 func draw_card(id: String) -> void:
-	var h:Dictionary=profile.crew.hero(id)
-	var panel:=PanelContainer.new()
-	var accent:=C.tint(h.quality) if h.has("quality") else W.GOLD
-	panel.add_theme_stylebox_override("panel",W.Rim.make(W.PANEL.lerp(accent,.10),accent,5,true))
-	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	cards.add_child(panel)
-	var scenery:=TextureRect.new()
-	scenery.texture=preload("res://art/dungeon/ash-hall.webp")
-	scenery.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	scenery.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	scenery.modulate=Color(.42,.39,.40)
-	scenery.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	panel.add_child(scenery)
-	var row:=W.column(panel,1)
-	var badges:=PackedStringArray()
-	if h.get("is_new",false): badges.append("NEW")
-	if id in profile.formations.active(): badges.append("◆ Trong đội")
-	if profile.crew.evolvable(id): badges.append("↑ Sao")
-	if profile.crew.training(id,1).ok: badges.append("↑ Cấp")
-	W.label(row,str(h.get("quality","Đội trưởng")),14,accent,true)
-	var picture:=TextureRect.new()
-	picture.texture=load(C.all()[id].full_art_asset) if C.all().has(id) else portrait(id)
-	picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.custom_minimum_size.y=116
-	row.add_child(picture)
-	W.Rim.heading(W.label(row,h.name,19,W.INK,true))
-	W.label(row,"%s · Cấp %d" % [h.job,h.level],14,W.SOFT,true)
-	if h.has("evolution"): W.label(row,"%s %s" % [C.badge(h.evolution),C.evolution(h.evolution)],14,C.badge_color(h.evolution),true)
-	W.label(row,"%d LC · ×%.2f" % [C.power(h),C.power_factor(h)],16,accent,true)
-	if not badges.is_empty(): W.label(row," · ".join(badges),13,W.MINT,true)
-	var hit:=Button.new()
-	hit.flat=true
-	hit.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
-	hit.tooltip_text="Mở hồ sơ "+h.name
-	hit.accessibility_name=hit.tooltip_text
-	hit.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
-	hit.add_theme_stylebox_override("hover",W.frame(Color(1,1,1,.06),accent,0))
-	hit.add_theme_stylebox_override("pressed",W.frame(Color(1,1,1,.12),W.GOLD,0))
-	panel.add_child(hit)
-	hit.pressed.connect(open_detail.bind(id))
+	var card:=Card.new()
+	cards.add_child(card)
+	card.setup(self,id,card_width,card_height)
 
 func open_detail(id: String) -> void:
-	if profile.crew.hero(id).is_empty(): return
+	if profile.crew.hero(id).is_empty():
+		if C.all().has(id):
+			shell.crew_memory=state()
+			shell.from_locked_list=true
+			shell.codex.selected=id
+			shell._show("showcase")
+		return
 	selected=id
 	var marked:Dictionary=profile.crew.mark_seen(id)
 	note("" if marked.ok else marked.message)
@@ -260,20 +305,22 @@ func open_detail(id: String) -> void:
 	shell.scroll.scroll_vertical=0
 
 func cycle(step: int) -> void:
-	var ids:Array=profile.crew.sorted_ids(filters,sort_by,ascending)
+	var owned_filters:=filters.duplicate()
+	owned_filters.ownership=1
+	var ids:Array=profile.crew.sorted_ids(owned_filters,sort_by,ascending)
 	if selected not in ids or ids.size()<2: ids=profile.crew.sorted_ids({},sort_by,ascending)
 	if ids.is_empty(): return
 	var target:String=ids[posmod(ids.find(selected)+step,ids.size())]
-	var previous_tab:=tab
-	open_detail(target)
-	switch_detail("overview" if previous_tab=="evolution" and not profile.crew.hero(target).has("evolution") else previous_tab)
+	selected=target
+	profile.crew.mark_seen(target)
+	training_count=1
+	draw_detail()
 
 func switch_detail(which: String) -> void:
 	tab=which
 	note("")
 	draw_detail()
-	details.modulate.a=.6
-	create_tween().tween_property(details,"modulate:a",1,.14)
+
 
 func choose_training(count: int) -> void:
 	training_count=count
@@ -323,6 +370,7 @@ func sync() -> void:
 	syncing=false
 	if not is_inside_tree() or is_queued_for_deletion(): return
 	update_summary()
+	shell.refresh_crew_wallet()
 	if view=="list": refresh_cards()
 	elif view=="detail": draw_detail()
 	elif is_instance_valid(board): board.refresh()
