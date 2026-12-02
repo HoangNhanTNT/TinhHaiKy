@@ -33,7 +33,7 @@ func refresh() -> void:
 		var caption := "Đội %s%s" % [key," • Đang dùng" if key==profile.data.active_formation else ""]
 		W.action(presets,caption,request_preset.bind(key),key==preset)
 	if dirty() or preset!=profile.data.active_formation:
-		W.label(self,"Lực chiến dự kiến   %s" % profile.formations.power(draft),20,W.GOLD)
+		W.label(self,"Lực chiến dự kiến   %d · ×%.2f" % [profile.formations.power(draft),profile.formations.power_factor(draft)],20,W.GOLD)
 	W.label(self,"Chọn hoặc kéo một nhân vật đến ô muốn xếp. Đội hình đã lưu có hiệu lực từ trận kế tiếp.",14,W.SOFT)
 	var field := PanelContainer.new()
 	field.add_theme_stylebox_override("panel",W.Rim.make(Color("#1a2834"),W.GOLD.darkened(.2),6,true))

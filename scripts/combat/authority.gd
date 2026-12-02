@@ -10,6 +10,7 @@ var units: Array = []
 var pending: Array = []
 var blocked: Array[Rect2] = []
 var clock := 0.0
+var pacing := preload("res://game/battle_pacing.gd").new()
 var tick := 0
 var serial := 0
 var auto := true
@@ -22,6 +23,7 @@ func _init(catalog) -> void:
 	book = catalog
 
 func start(preview := false, selected := "", seed_value := 117) -> void:
+	pacing.reset()
 	units.clear()
 	pending.clear()
 	clock = 0
@@ -47,6 +49,7 @@ func start(preview := false, selected := "", seed_value := 117) -> void:
 				point.x = 1000 - point.x
 				point.y += 8
 			var hp := float(stats.hp) * 6
+			pacing.health[side] += hp
 			units.append({"id":units.size(),"hero":id,"side":side,"pos":point,"home":point,"facing":1 if side == 0 else -1,"hp":hp,"max_hp":hp,"power":stats.atk,"speed":stats.speed,"reach":job.reach,"rage":100.0 if preview else 64.0,"busy":0.0,"ready":0.0,"cool":{},"statuses":{},"basic_count":0,"casts":0,"wounds":0,"cycle":0,"moving":false,"cast_serial":-1,"hidden":false})
 			var u: Dictionary = units.back()
 			for n in range(1,4):
@@ -130,6 +133,7 @@ func status(u: Dictionary, key: String, source: int) -> void:
 func damage(source: int, victim: Dictionary, value: float, skill: String) -> void:
 	if not living(victim.id): return
 	var hit := maxf(1,value*(1.0-amount(victim,"defense")+amount(victim,"armor_break")))
+	if not sandbox: hit *= float(pacing.CONFIG.data.arena_force_scale)
 	if victim.statuses.has("shield"):
 		var shield: Dictionary = victim.statuses.shield
 		var absorbed := minf(shield.barrier, hit)
@@ -138,6 +142,7 @@ func damage(source: int, victim: Dictionary, value: float, skill: String) -> voi
 		if shield.barrier <= 0:
 			victim.statuses.erase("shield")
 			emit_event("expired",source,victim.id,"",{"status":"shield"})
+	if not sandbox: hit = pacing.health_damage(victim.side,victim.hp,hit)
 	victim.hp = maxf(0, victim.hp-hit)
 	victim.wounds += 1
 	victim.rage = minf(100, victim.rage+3)
@@ -238,6 +243,7 @@ func resolve(e: Dictionary) -> void:
 
 func advance() -> void:
 	if ended: return
+	pacing.elapsed += STEP
 	tick += 1
 	clock = tick*STEP
 	for u in units:

@@ -127,7 +127,7 @@ func render() -> void:
 
 func update_summary() -> void:
 	var count:int=profile.data.recruits.size()
-	summary.text="%d nhân vật  ·  %d đồng đội   |   Đội %s   ·   %d lực chiến" % [count+1,count,profile.data.active_formation,profile.formations.power(profile.formations.active())]
+	summary.text="%d nhân vật  ·  %d đồng đội   |   Đội %s   ·   %d lực chiến · ×%.2f" % [count+1,count,profile.data.active_formation,profile.formations.power(profile.formations.active()),profile.formations.power_factor(profile.formations.active())]
 
 func draw_detail() -> void:
 	if is_instance_valid(details):
@@ -235,7 +235,7 @@ func draw_card(id: String) -> void:
 	W.Rim.heading(W.label(row,h.name,19,W.INK,true))
 	W.label(row,"%s · Cấp %d" % [h.job,h.level],14,W.SOFT,true)
 	if h.has("evolution"): W.label(row,"%s %s" % [C.badge(h.evolution),C.evolution(h.evolution)],14,C.badge_color(h.evolution),true)
-	W.label(row,"%d lực chiến" % C.power(h),16,accent,true)
+	W.label(row,"%d LC · ×%.2f" % [C.power(h),C.power_factor(h)],16,accent,true)
 	if not badges.is_empty(): W.label(row," · ".join(badges),13,W.MINT,true)
 	var hit:=Button.new()
 	hit.flat=true

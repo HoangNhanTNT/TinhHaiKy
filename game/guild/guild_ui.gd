@@ -242,11 +242,20 @@ func _home() -> void:
 	if not policy.is_empty():
 		W.label(details,"Nghề bậc %d   ·   Giới hạn %s" % [profile.data.hero.tier,policy.caps[str(profile.data.hero.tier)]],15,W.MINT)
 	if not odds.is_empty():
-		var lines:=PackedStringArray()
 		var counters:Dictionary=profile.guild.state().pity_pools.get(odds.group,{})
-		for threshold in odds.floors:
-			lines.append("%s  %d/%d" % [threshold.rank,counters.get(threshold.rank,0),threshold.draws])
-		W.label(details,"Bảo hiểm   ·   "+"     ".join(lines) if not lines.is_empty() else "Bảo hiểm mở khi danh sách có phẩm chất B trở lên.",15,W.SOFT)
+		var next := next_guarantee(odds,counters)
+		if not next.is_empty():
+			var count := int(counters.get(next.rank,0))
+			var left := maxi(1,int(next.draws)-count)
+			W.label(details,"Chậm nhất %d lượt nữa gặp hạng %s trở lên" % [left,next.rank],16,W.MINT)
+			var track := ProgressBar.new()
+			track.max_value = next.draws
+			track.value = count
+			track.show_percentage = false
+			track.custom_minimum_size.y = 9
+			details.add_child(track)
+			W.label(details,"Quay đơn và ×10 cộng chung tiến độ của nhóm lệnh này.",13,W.SOFT)
+		else: W.label(details,"Danh sách này chưa có mốc bảo đảm.",14,W.SOFT)
 	elif not policy.is_empty(): W.label(details,"Bậc nghề hiện tại chưa có nhân vật hợp lệ trong banner này.",16,W.GOLD)
 	else: W.action(details,"Tải thông tin chiêu mộ",_fetch_rates)
 	var links := HFlowContainer.new()
@@ -257,9 +266,15 @@ func _home() -> void:
 	W.action(links, "Lịch sử", func(): history_page = 0; _show("history"))
 	var price := int(ticket.gold)
 	W.action(links, "Đổi 1 Lệnh · %d vàng" % price, _exchange)
+	var missing := 10 - profile.guild.balance(item_id())
+	if missing > 1 and profile.guild.state().pending.is_empty():
+		var top_up := W.action(links,"Đổi đủ ×10 · %d lệnh / %d vàng" % [missing,missing*price],_exchange.bind(true))
+		top_up.disabled = profile.data.gold < missing*price
 	if profile.guild.state().pending.is_empty():
-		BannerArt.summon_button(footer, "Chiêu mộ ×1", _summon.bind(1),false).disabled=odds.is_empty()
-		BannerArt.summon_button(footer, "Chiêu mộ ×10", _summon.bind(10),true).disabled=odds.is_empty()
+		for count in [1,10]:
+			var button:=BannerArt.summon_button(footer,"Quay ×%d · %d lệnh" % [count,count],_summon.bind(count),count==10)
+			button.disabled=odds.is_empty() or profile.guild.balance(item_id()) < count
+			button.tooltip_text="%d %s / lượt quay ×%d" % [count,ticket.name,count]
 	else:
 		W.action(footer, "Tiếp tục lượt ×%d" % profile.guild.state().pending.count, _summon.bind(int(profile.guild.state().pending.count)), true)
 
@@ -270,11 +285,13 @@ func frame_banner(banner: Control,bg: TextureRect) -> void:
 	bg.size=source*scale_factor
 	bg.position=Vector2((banner.size.x-bg.size.x)*.5,clampf(banner.size.y*.38-bg.size.y*.30,banner.size.y-bg.size.y,0))
 
-func _exchange() -> void:
+func _exchange(fill_ten := false) -> void:
 	if waiting: return
-	var result := profile.guild.exchange(item_id())
+	var count := 10-profile.guild.balance(item_id()) if fill_ten else 1
+	if count < 1: return
+	var result := profile.guild.exchange(item_id(),count)
 	if result.ok: _show("home")
-	_note("Đã nhận 1 %s." % Catalog.rules.recruitment.items[item_id()].name if result.ok else result.message)
+	_note("Đã nhận %d %s." % [count,Catalog.rules.recruitment.items[item_id()].name] if result.ok else result.message)
 
 func _fetch_rates() -> void:
 	if loading_rates: return
@@ -313,6 +330,18 @@ func _rates() -> void:
 	for pair in [["rank","Phẩm chất"],["jobs","Nghề"],["heroes","Nhân vật"]]:
 		W.action(tabs,pair[1],func(): rates_tab=pair[0]; _show("rates"),rates_tab==pair[0])
 	var values:Dictionary=odds.rankRates if rates_tab=="rank" else odds[rates_tab]
+	if rates_tab=="rank":
+		var counters: Dictionary = profile.guild.state().pity_pools.get(odds.group,{})
+		var floor_data := next_guarantee(odds,counters)
+		var rates: Dictionary = odds.rankRates
+		if not floor_data.is_empty() and int(counters.get(floor_data.rank,0))+1 >= int(floor_data.draws):
+			rates = floor_data.get("rankRates",{})
+		if not rates.is_empty():
+			var parts:=PackedStringArray()
+			for rank_id in rates: parts.append("%s %.2f%%" % [rank_id,100.0*float(rates[rank_id])])
+			W.label(body,"Lượt kế tiếp · "+"   ".join(parts),16,W.MINT)
+		for threshold in odds.floors:
+			W.label(body,"Bảo đảm %s+ · %d/%d" % [threshold.rank,counters.get(threshold.rank,0),threshold.draws],14,W.SOFT)
 	var keys:Array=Catalog.rules.recruitment.jobs.keys() if rates_tab=="jobs" else values.keys()
 	for key in keys:
 		var title:String=key
@@ -340,6 +369,18 @@ func _rates() -> void:
 
 func item_id() -> String:
 	return Catalog.rules.recruitment.banners[banner_id].item
+
+# Floors arrive in descending rank order from the server. On tied deadlines
+# the higher one takes precedence, just as it does when the server draws.
+func next_guarantee(odds: Dictionary, counters: Dictionary) -> Dictionary:
+	var next := {}
+	var fewest := 2147483647
+	for floor_data in odds.floors:
+		var left := maxi(1,int(floor_data.draws)-int(counters.get(floor_data.rank,0)))
+		if left < fewest:
+			next = floor_data
+			fewest = left
+	return next
 
 func current_odds() -> Dictionary:
 	var banner:Dictionary=policy.get("banners",{}).get(banner_id,{})
@@ -456,6 +497,12 @@ func _summon(count: int) -> void:
 
 func _results() -> void:
 	heading.text = "Kết quả"
+	var fresh := 0
+	var fragments := 0
+	for result in results:
+		if result["new"]: fresh += 1
+		fragments += int(result.fragments)
+	W.label(body,"%d lượt · %d đồng đội mới · %d mảnh từ bản trùng" % [results.size(),fresh,fragments],16,W.GOLD,true)
 	var parent: Control
 	if results.size()==1:
 		var center := CenterContainer.new()

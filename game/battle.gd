@@ -34,7 +34,11 @@ var auto_skill := true
 var active := false
 var preview_crit := false
 var stage := 1
+var pacing := preload("res://game/battle_pacing.gd").new()
 var clock := 0.0
+const STEP := 0.05
+var step_bank := 0.0
+var played_seconds := 0.0
 
 func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1, activity := "") -> void:
 	allies.clear()
@@ -44,6 +48,9 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 	cutin.clear()
 	stage = stage_number
 	clock = 0.0
+	pacing.reset()
+	step_bank = 0.0
+	played_seconds = 0.0
 	var route := Routes.encounter(activity, stage)
 	arena_texture = QUAY if route.is_empty() else load(route.region.arena)
 	var leader: Dictionary = {}
@@ -86,6 +93,8 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			leader = hero
 		if actor["tier"] >= 3:
 			actor["energy"] = 25.0 if actor["tier"] == 3 else 50.0
+		actor.side = 0
+		pacing.health[0] += actor.max_hp
 		allies.append(actor)
 	var count := mini(5, 2 + ceili(stage / 4.0))
 	if not route.is_empty(): count = route.stage.enemies.size()
@@ -127,6 +136,8 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			"skill_icon": HeroArt.skill_icon("boss") if boss else null,
 		})
 		enemy.merge(rating, true)
+		enemy.side = 1
+		pacing.health[1] += enemy.max_hp
 		enemies.append(enemy)
 	status = enemies[0].name if enemies[0].enemy_kind=="boss" else "Giao chiến"
 	active = true
@@ -158,7 +169,7 @@ func _actor(unit_name: String, job: String, gender: String, pos: Vector2, hp: fl
 	}
 
 func _process(delta: float) -> void:
-	var dt := minf(delta, 0.05) * speed
+	var dt := minf(delta, 0.05) * pacing.step_speed(speed)
 	for index in range(effects.size() - 1, -1, -1):
 		effects[index]["life"] -= dt
 		if effects[index]["life"] <= 0.0:
@@ -178,11 +189,16 @@ func _process(delta: float) -> void:
 		if absf(float(actor["lunge_x"])) < 0.2:
 			actor["lunge_x"] = 0.0
 	if active:
-		clock += dt
+		played_seconds += delta
+		step_bank += dt
+	while active and step_bank >= STEP:
+		step_bank -= STEP
+		clock += STEP
+		pacing.elapsed = clock
 		for unit in allies+enemies:
-			if unit.hp>0: Techniques.tick(self,unit,dt)
-		_step(allies, enemies, dt, true)
-		_step(enemies, allies, dt, false)
+			if unit.hp>0: Techniques.tick(self,unit,STEP)
+		_step(allies, enemies, STEP, true)
+		_step(enemies, allies, STEP, false)
 		if _nearest(Vector2.ZERO, enemies).is_empty():
 			_finish(true)
 		elif _nearest(Vector2.ZERO, allies).is_empty() or clock >= 75.0:
@@ -224,7 +240,7 @@ func _step(group: Array[Dictionary], opponents: Array[Dictionary], dt: float, pl
 			actor["anim_pose"] = 2
 			actor["anim_until"] = clock + 0.32
 			actor["lunge_x"] = 10.0 if player_side else -10.0
-			var amount := Catalog.normal_damage(actor.atk,actor.tier)
+			var amount := Catalog.normal_damage(actor.atk,actor.tier) * float(Techniques.BALANCE.data.battle_force_scale)
 			if actor.kit.is_empty(): _damage(actor, target, amount, false)
 			else:
 				var basic:Dictionary=Techniques.BOOK.data[actor.kit[0]]
@@ -289,7 +305,7 @@ func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Diction
 	var tier: int = actor["tier"]
 	var branch: int = actor["branch"]
 	var job: String = actor["job"]
-	var force := Catalog.skill_force(actor.atk,tier,job,branch)
+	var force := Catalog.skill_force(actor.atk,tier,job,branch) * float(Techniques.BALANCE.data.battle_force_scale)
 	if job == "Priest":
 		var weakest := actor
 		for ally in group:
@@ -362,10 +378,7 @@ func _damage(actor: Dictionary, target: Dictionary, amount: float, special := fa
 	if preview_crit and randf()<.25: amount*=1.5
 	if actor.states.has("weaken"): amount *= 1.0-float(Techniques.BALANCE.data.attack_change)
 	if target.states.has("expose"): amount *= 1.0+float(Techniques.BALANCE.data.defense_change)
-	var absorbed := minf(float(target["shield"]), amount)
-	target["shield"] -= absorbed
-	target["hp"] = maxf(0.0, float(target["hp"]) - amount + absorbed)
-	if target.hp<=0: target.fall_time=clock
+	var dealt := take_hit(target, amount)
 	if clock >= float(target["anim_until"]):
 		target["anim_pose"] = 5
 		target["anim_until"] = clock + 0.28
@@ -373,7 +386,15 @@ func _damage(actor: Dictionary, target: Dictionary, amount: float, special := fa
 	var is_ally := not String(target["job"]).is_empty()
 	target["lunge_x"] = -7.0 if is_ally else 7.0
 	_spawn_vfx(actor, target, false, special)
-	_flash(actor["pos"], target["pos"], actor["color"], str(roundi(amount - absorbed)) + ("!" if special else ""), 0.52 if special else 0.30)
+	_flash(actor["pos"], target["pos"], actor["color"], str(roundi(dealt)) + ("!" if special else ""), 0.52 if special else 0.30)
+
+func take_hit(target: Dictionary, amount: float) -> float:
+	var absorbed := minf(float(target.shield), amount)
+	target.shield -= absorbed
+	var dealt := pacing.health_damage(target.side, target.hp, amount - absorbed)
+	target.hp -= dealt
+	if target.hp <= 0: target.fall_time = clock
+	return dealt
 
 func _heal(actor: Dictionary, target: Dictionary, amount: float) -> void:
 	var restored := minf(amount, float(target["max_hp"]) - float(target["hp"]))
@@ -466,7 +487,7 @@ func _draw() -> void:
 	if not cutin.is_empty():
 		_draw_cutin(font)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
-	var stamp:="%s · %02ds" % [status,floori(clock)]
+	var stamp:="%s · %02ds" % [status,floori(played_seconds)]
 	var width:=minf(size.x,font.get_string_size(stamp,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x+16)
 	draw_rect(Rect2(0,size.y-22,width,22),Color("#132632dc"))
 	draw_string(font,Vector2(8,size.y-6),stamp,HORIZONTAL_ALIGNMENT_LEFT,width-12,13,Color("#f5dab4"))

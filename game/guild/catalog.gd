@@ -60,8 +60,17 @@ static func sources(hero: Dictionary, equipped := false, preview := 0) -> Dictio
 	}
 
 static func power(hero: Dictionary) -> int:
-	var values := stats(hero)
-	return roundi(values.hp * progression.power_hp_weight + values.atk / values.pace * progression.power_attack_per_second_weight)
+	return power_score(stats(hero), int(hero.tier))
+
+static func power_score(values: Dictionary, tier: int) -> int:
+	var damage_per_second := normal_damage(values.atk,tier) / float(values.pace)
+	return roundi(values.hp * progression.power_hp_weight + damage_per_second * progression.power_attack_per_second_weight)
+
+static func base_power(hero: Dictionary) -> int:
+	return power_score(JOBS.JOBS[hero.job], 1)
+
+static func power_factor(hero: Dictionary) -> float:
+	return float(power(hero)) / base_power(hero)
 
 static func normal_damage(attack: float, tier: int) -> float:
 	return attack * (1.0 + 0.06 * (tier - 1))

@@ -75,6 +75,8 @@ func _process(delta: float) -> void:
 		if next_round < 0.0:
 			_begin_round()
 	if current_tab=="battle" and page.visible:
+		var rate := battle.pacing.step_speed(battle.speed)
+		speed_button.text = "×%s → %d" % [str(rate).replace(".",","), battle.speed] if rate < battle.speed else "×%d" % battle.speed
 		for i in crew_badges.size():
 			var pair:Array=crew_badges[i]
 			pair[0].visible=i<battle.allies.size()
@@ -352,6 +354,7 @@ func _build_battle() -> void:
 	var controls:=HBoxContainer.new()
 	battle.add_child(controls)
 	speed_button=_button(controls,"",_change_speed)
+	speed_button.tooltip_text="Trong pha giao phong, tốc độ tối đa ×%s. Sau đó dùng tốc độ đã chọn." % str(battle.pacing.CONFIG.data.opening_max_speed).replace(".",",")
 	skill_button=_button(controls,"",_toggle_skill)
 	cast_button=Seal.new()
 	cast_button.glyph=HeroArt.skill_icon(profile.data.hero.job,true)
@@ -545,6 +548,7 @@ func _refresh() -> void:
 	var hero: Dictionary = data["hero"]
 	var active_tier: int = hero["tier"]
 	profile.refresh_energy()
+	if is_instance_valid(harbor) and harbor.visible: harbor.refresh_power()
 	resources.text = "Vàng %d · NL %d · Thể lực %d/%d" % [data.gold,data.materials,data.stamina,profile.MAPS.stamina_cap]
 	resources.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	battle_title.text = "Ải %02d  ·  Vịnh Triều Đen" % battle.stage

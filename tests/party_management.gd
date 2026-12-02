@@ -149,6 +149,7 @@ func check_formations() -> void:
 	expect(manager.save("2",draft,false).ok and manager.active()==first,"inactive save")
 	expect(manager.save("2",draft,true).ok and profile.data.formations["1"]==first,"activate without overwriting other preset")
 	var sum_power:=0
+	var sum_base:=0
 	var party:Array=profile.party()
 	var battle:=Combat.new()
 	battle.begin(party,3,false)
@@ -157,7 +158,10 @@ func check_formations() -> void:
 		var actor:Dictionary=battle.allies[i]
 		var real:Dictionary=profile.crew.hero(member.character_id)
 		sum_power+=C.power(real)
+		sum_base+=C.base_power(real)
+		expect(is_equal_approx(C.power_factor(real),float(C.power(real))/C.base_power(real)),"individual rating multiplier")
 		expect(actor.pos==manager.slots_meta()[draft.find(member.character_id)].position and is_equal_approx(actor.max_hp,C.stats(real).hp) and actor.skill==(Progress.Jobs.skill(real) if member.character_id=="player" else preload("res://data/skills/expedition.json").data[C.all()[member.character_id].skills[2]].name),"live battle slot and stats "+member.character_id)
+	expect(is_equal_approx(manager.power_factor(draft),float(sum_power)/sum_base),"team rating weighted by base power")
 	party[0].level=999
 	expect(profile.data.hero.level!=999 and manager.power(draft)==sum_power,"detached snapshot and team power")
 	battle.free()

@@ -7520,6 +7520,11 @@
     },
     "pity": [
       {
+        "rank": "D",
+        "draws": 10,
+        "max_job_tier": 1
+      },
+      {
         "rank": "B",
         "draws": 10
       },

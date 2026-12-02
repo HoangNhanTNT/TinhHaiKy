@@ -46,7 +46,7 @@ export interface Book {
     legacy_jobs?: Record<string, unknown>
     items: Record<string, { name: string; gold: number }>
     banners: Record<string, Banner>
-    pity: { rank: string; draws: number }[]
+    pity: { rank: string; draws: number; max_job_tier?: JobTier }[]
   }
 }
 export const ranks: string[] = recruitment.ranks
@@ -130,7 +130,12 @@ export function validate(b: Book) {
     ids.add(h.id)
   }
   for (const p of r.pity)
-    if (!ranks.includes(p.rank) || !Number.isInteger(p.draws) || p.draws <= 0)
+    if (
+      !ranks.includes(p.rank) ||
+      !Number.isInteger(p.draws) ||
+      p.draws <= 0 ||
+      (p.max_job_tier !== undefined && ![1, 2, 3, 4].includes(p.max_job_tier))
+    )
       throw Error('Invalid pity threshold')
 }
 validate(book)
@@ -280,7 +285,7 @@ export function pool(
   if (!rankRows.length) return null
   const highest = rankRows[rankRows.length - 1].value.index
   const floors = r.pity
-    .filter((p) => ranks.indexOf(p.rank) <= highest)
+    .filter((p) => ranks.indexOf(p.rank) <= highest && tier <= (p.max_job_tier ?? 4))
     .map((p) => {
       const index = ranks.indexOf(p.rank)
       const rows = rankRows.filter((row) => row.value.index >= index)
@@ -342,7 +347,11 @@ export function odds(p: Pool) {
     jobs,
     heroes,
     byRank,
-    floors: p.floors.map(({ rank, draws }) => ({ rank, draws })),
+    floors: p.floors.map(({ rank, draws, rows, total }) => ({
+      rank,
+      draws,
+      rankRates: Object.fromEntries(rows.map((row) => [row.value.id, row.weight / total])),
+    })),
     group: p.group,
   }
 }

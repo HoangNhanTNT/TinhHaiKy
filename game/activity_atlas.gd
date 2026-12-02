@@ -168,6 +168,10 @@ func select(i: int) -> void:
 	var loot: String = profile.map_item(p.kind,p.level)
 	if loot == "": loot = host.loot_label(profile.activity_loot(p.kind,p.level))
 	W.label(notes,"Thưởng · "+loot,15,W.MINT)
+	var slots: Array = profile.formations.active()
+	if p.kind in ["forge","shrine"]:
+		slots = profile.daily_team(profile.daily_day()).map(func(h): return h.character_id)
+	W.label(notes,"Đội %d LC · ×%.2f" % [profile.formations.power(slots),profile.formations.power_factor(slots)],14,W.GOLD)
 	if section == "voyages":
 		var hero: Dictionary = profile.data.hero
 		W.label(notes, "Chủ tướng  " + Routes.badge(Routes.enemy_rating(hero,0)),14)

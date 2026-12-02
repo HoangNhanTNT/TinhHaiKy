@@ -67,3 +67,16 @@ test('pity prioritizes the highest due floor without lowering a natural rank; ca
   expect(rolls[149].hero.rank).toBe('SS')
   expect(rolls[299].hero.rank).toBe('SSS')
 })
+
+test('starter D guarantee carries from singles into a batch and publishes its conditional odds', () => {
+  const starter = pool(1, 'standard')!
+  const counters: Record<string, number> = {}
+  for (let i = 0; i < 9; i++) expect(draw(starter, counters, () => 0).hero.rank).toBe('F')
+  expect(odds(starter).floors).toEqual([{rank: 'D', draws: 10, rankRates: {D: 1}}])
+  const batch = Array.from({length: 10}, () => draw(starter, counters, () => 0))
+  expect(batch[0]).toMatchObject({hero: {rank: 'D'}, pity_triggered: 'D'})
+  expect(counters.D).toBe(9)
+  draw(starter, counters, () => 0.999)
+  expect(counters.D).toBe(0)
+  expect(odds(pool(2, 'standard')!).floors.some((floor) => floor.rank === 'D')).toBe(false)
+})

@@ -118,6 +118,12 @@ func power(slots: Array) -> int:
 		if id!="": total+=Catalog.power(owner_ref.get_ref().crew.hero(id))
 	return total
 
+func power_factor(slots: Array) -> float:
+	var base := 0
+	for id in slots:
+		if id != "": base += Catalog.base_power(owner_ref.get_ref().crew.hero(id))
+	return float(power(slots)) / base if base > 0 else 0.0
+
 func snapshot() -> Array:
 	var slots := active()
 	if not valid(slots): return []

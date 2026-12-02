@@ -17,6 +17,7 @@ var ui_icons:Texture2D
 var safe_box:Rect2
 var focus_id:=""
 var hud_title:String
+var team_rating := ""
 var title_face:=SystemFont.new()
 
 func setup(p) -> void:
@@ -49,6 +50,11 @@ func refresh_party() -> void:
 		var texture:Texture2D=Art.starter_texture(h.job,h.gender) if definition.is_empty() else load(definition.full_art_asset)
 		crew.append({"texture":texture,"name":h.name})
 	hud_title=profile.data.hero.name
+	refresh_power()
+
+func refresh_power() -> void:
+	var slots: Array = profile.formations.active()
+	team_rating = "Đội %d LC · ×%.2f" % [profile.formations.power(slots),profile.formations.power_factor(slots)]
 	queue_redraw()
 
 func layout_hud() -> void:
@@ -140,6 +146,9 @@ func _draw() -> void:
 	var wallet:=Rect2(right-minf(safe_box.size.x*.46,228),safe_box.position.y+2,minf(safe_box.size.x*.46,228),32)
 	plate(wallet,Color("#142634db"),Color("#a78c61"))
 	txt("%d vàng   ·   %d/%d TL"%[profile.data.gold,profile.data.stamina,profile.MAPS.stamina_cap],wallet.position+Vector2(4,21),wallet.size.x-8,14,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
+	var rating_box := Rect2(wallet.position+Vector2(0,34), Vector2(wallet.size.x,24))
+	plate(rating_box,Color("#142634db"),Color("#a78c61"))
+	txt(team_rating,rating_box.position+Vector2(3,17),rating_box.size.x-6,13,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
 	txt("Bến Hải Đăng",safe_box.position+Vector2(6,83),210,21,IVORY)
 	for pair in [["routes",1,"Hải đồ"],["tower",0,"Tháp Bóng Tối"],["guild",2,"Công hội"]]:
 		var rect:Rect2=handles[pair[0]].get_rect()

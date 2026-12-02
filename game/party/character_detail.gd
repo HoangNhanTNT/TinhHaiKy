@@ -39,9 +39,9 @@ func setup(screen, selected: String, tab: String) -> void:
 	W.label(summary,"%s   ·   Cấp %d" % [Jobs.title(h),h.level],16)
 	if h.has("quality"): W.label(summary,"%s   ·   %s %s" % [h.quality,C.badge(h.evolution),C.evolution(h.evolution)],15,C.badge_color(h.evolution))
 	else: W.label(summary,"Nhân vật chính" if id=="player" else "Đồng đội",15,W.GOLD)
-	var power := W.label(summary,"%d lực chiến" % C.power(h),16,W.MINT)
+	var power := W.label(summary,"%d lực chiến · ×%.2f" % [C.power(h),C.power_factor(h)],16,W.MINT)
 	power.mouse_filter=Control.MOUSE_FILTER_PASS
-	power.tooltip_text="Tính từ sinh lực, tấn công và nhịp đánh hiện tại."
+	power.tooltip_text="Hệ số so với nhân vật cấp 1 cùng nghề gốc. Lực chiến tính từ sinh lực và sát thương đánh thường mỗi giây."
 	if desk.flash!="":
 		var tint:Color=C.badge_color(int(h.get("evolution",1)))
 		identity.modulate=Color(1.5,1.45,1.25)

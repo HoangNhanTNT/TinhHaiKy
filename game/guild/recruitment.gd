@@ -69,16 +69,17 @@ func change_balance(item: String, delta: int) -> void:
 	if item=="standard": state().tickets+=delta
 	else: state().extra_tickets[item]=balance(item)+delta
 
-func exchange(item := "standard") -> Dictionary:
+func exchange(item := "standard", count := 1) -> Dictionary:
 	var owner = profile.get_ref()
+	if count < 1 or count > 10: return fail("Chỉ đổi từ 1 đến 10 lệnh mỗi lần.")
 	if not Catalog.rules.recruitment.items.has(item): return fail("Loại Lệnh không hợp lệ.")
-	var price := int(Catalog.rules.recruitment.items[item].gold)
+	var price := int(Catalog.rules.recruitment.items[item].gold) * count
 	if locked or not state().pending.is_empty(): return fail("Hãy hoàn tất lượt chiêu mộ đang chờ.")
 	if owner.data.gold < price: return fail("Chưa đủ vàng để đổi Lệnh.")
 	locked = true
 	var before: Dictionary = owner.data.duplicate(true)
 	owner.data.gold -= price
-	change_balance(item,1)
+	change_balance(item,count)
 	var saved := commit(before)
 	locked = false
 	return {"ok":true} if saved else fail("Chưa lưu được giao dịch.")

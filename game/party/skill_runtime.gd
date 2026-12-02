@@ -41,7 +41,7 @@ static func run(arena, skill: Dictionary, actor: Dictionary, friends: Array, foe
 	for effect in skill.effects:
 		for t in select_targets(effect.target,actor,friends,foes):
 			if not meets(effect.get("condition",""),t): continue
-			var force: float = actor.atk * effect.power
+			var force: float = actor.atk * effect.power * cfg.battle_force_scale
 			match effect.module:
 				"strike","siphon","spend":
 					if effect.module == "spend" and t.states.has("mark"):
@@ -79,10 +79,8 @@ static func tick(arena, actor: Dictionary, dt: float) -> void:
 			if state.tick <= .0001 and actor.hp>0:
 				state.tick += BALANCE.data.tick_interval
 				var damage:float=state.force*state.stacks*BALANCE.data.status_power
-				var absorb:=minf(actor.shield,damage)
-				actor.shield-=absorb
-				actor.hp=maxf(0,actor.hp-damage+absorb)
-				arena._flash(actor.pos,actor.pos,Color("#e9a779"),str(roundi(damage-absorb)),.36)
+				var dealt:float=arena.take_hit(actor,damage)
+				arena._flash(actor.pos,actor.pos,Color("#e9a779"),str(roundi(dealt)),.36)
 		if state.left <= 0:
 			if key=="ward": actor.shield=0
 			actor.states.erase(key)

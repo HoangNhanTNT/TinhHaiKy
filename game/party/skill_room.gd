@@ -124,6 +124,8 @@ func _process(dt:float) -> void:
 	arena.active=enabled("ai") and (not enabled("limit") or simulated < 75)
 	if not arena.active:
 		arena.clock+=dt
+		arena.pacing.elapsed=arena.clock
+		arena.played_seconds+=dt
 		for unit in arena.allies+arena.enemies: Tech.tick(arena,unit,dt)
 	elif not enabled("limit") and arena.clock>=74.9: arena.clock=0
 	arena._process(dt)

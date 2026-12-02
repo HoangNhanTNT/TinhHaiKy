@@ -1,4 +1,9 @@
 {
+  "minimum_battle_seconds": 20,
+  "opening_max_speed": 1.5,
+  "opening_burst_fraction": 0.15,
+  "battle_force_scale": 0.20,
+  "arena_force_scale": 0.85,
   "rank": {
     "F": 1,
     "E": 1.01,

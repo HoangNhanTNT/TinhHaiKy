@@ -132,7 +132,8 @@ func apply_command(kind: String, value: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	if sim==null or role=="client" or sim.ended or (role=="server" and controller==0): return
-	accumulator += delta*speed/duration
+	var rate: float = speed/duration if sim.sandbox else sim.pacing.step_speed(speed/duration)
+	accumulator += delta*rate
 	while accumulator >= Authority.STEP and not sim.ended:
 		accumulator -= Authority.STEP
 		sim.advance()

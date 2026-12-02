@@ -28,7 +28,7 @@ func run() -> void:
 			for tick in 1550:
 				if not arena.active: break
 				arena._process(.05)
-			assert(not arena.active)
+			assert(not arena.active and arena.played_seconds >= 20.0)
 			if stage.level == 1 and stage.kind == "voyage":
 				assert(arena.enemies.all(func(e): return e.hp <= 0))
 			var reward := profile.activity_reward(stage.kind, stage.level)
@@ -56,6 +56,17 @@ func run() -> void:
 					var value: int = enemy[["rank_index","color_grade","training_grade","tier"][i]]
 					assert(value >= base[i] and value <= mini(base[i]+3,[8,22,20,4][i]))
 				if enemy.enemy_kind == "boss": assert(enemy.rank_index == mini(base[0]+3,8))
+	var strong := profile.party()
+	for unit in strong: unit.level = 180
+	var battle_ticks := []
+	for speed in [1,2,3]:
+		seed(75)
+		arena.speed = speed
+		arena.begin(strong,1,false,1,"voyage_elite")
+		while arena.active: arena._process(.05)
+		assert(arena.played_seconds >= 20 and arena.enemies.all(func(e): return e.hp <= 0))
+		battle_ticks.append(arena.clock)
+	assert(battle_ticks[0] == battle_ticks[1] and battle_ticks[1] == battle_ticks[2])
 	arena.free()
 	for suffix in ["",".bak",".tmp"]:
 		if FileAccess.file_exists(path + suffix): DirAccess.remove_absolute(path + suffix)

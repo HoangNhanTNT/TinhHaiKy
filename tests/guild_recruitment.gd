@@ -53,6 +53,10 @@ func run() -> void:
 	expect(not guild.exchange().ok,"insufficient gold")
 	profile.data.gold = int(Catalog.rules.ticket_gold)
 	expect(guild.exchange().ok and profile.data.gold==0 and guild.state().tickets==1,"ticket exchange")
+	profile.data.gold=9*int(Catalog.rules.ticket_gold)
+	expect(not guild.exchange("standard",11).ok and guild.balance("standard")==1,"reject invalid top up")
+	expect(guild.exchange("standard",9).ok and guild.balance("standard")==10 and profile.data.gold==0,"buy missing tickets together")
+	guild.state().tickets=1
 	var pending: Dictionary = guild.reserve(1).order
 	expect(not guild.reserve(1).ok and not guild.exchange().ok, "double press blocked")
 	var reload = Profile.new(profile.save_path)
@@ -134,6 +138,8 @@ func play_interface() -> void:
 	await capture("hall")
 	ui._show("rates")
 	expect(ui.current_odds().rankRates.size()==3 and ui.body.get_child_count()>=6, "rank rates displayed")
+	var floor_data := ui.next_guarantee(ui.current_odds(),{"D":9}) as Dictionary
+	expect(floor_data.get("rank")=="D" and floor_data.get("rankRates",{}).get("D")==1.0,"server-supplied guaranteed next roll")
 	ui._show("roster")
 	expect(ui.card_grid.get_child_count()==12, "roster cards")
 	ui._show("home")
@@ -163,6 +169,7 @@ func play_interface() -> void:
 		expect(last.end.x<=ui.size.x+1 and ui.footer.get_global_rect().end.y<=ui.size.y+1,"grid bounds "+str(dims))
 		expect(ui.size.x>=800 or ui.card_grid.columns<=2,"mobile columns "+str(dims))
 		if dims.x==390: await capture("mobile")
+	expect(ui.results.any(func(pick): return pick.rank=="D"),"first 10 starter rolls include a D")
 	expect(main.profile.guild.state().tickets==before-10 and main.profile.guild.state().history.size()==1, "one debit for rapid clicks")
 	ui._summon(10)
 	expect(not ui.waiting and ui.message.visible, "insufficient tickets notice")
