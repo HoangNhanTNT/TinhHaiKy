@@ -1,5 +1,7 @@
 extends PanelContainer
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 const Art = preload("res://game/party/sanctum_art.gd")
 const W = preload("res://game/guild/widgets.gd")
 const Catalog = preload("res://game/guild/catalog.gd")
@@ -68,7 +70,12 @@ func setup(desk, id: String, width: int, height: int) -> void:
 	state.text="✓" if id in desk.profile.formations.active() else ""
 	if owned and (desk.profile.crew.evolvable(id) or desk.profile.crew.training(id,1).ok or desk.profile.has_recipe(int(h.get("color_grade",0)))): state.text+=" ↑"
 	var foot:=bar(canvas,false,54,accent)
-	var profession:=caption(foot,Jobs.title(h)+" · J%d" % h.tier,11,W.SOFT,true)
+	var profession_row:=HBoxContainer.new()
+	profession_row.alignment=BoxContainer.ALIGNMENT_CENTER
+	foot.add_child(profession_row)
+	Art.picture(profession_row,Profession.crest(h)).custom_minimum_size=Vector2(15,15)
+	var profession:=caption(profession_row,Jobs.title(h)+" · J%d" % h.tier,11,W.SOFT,true)
+	profession.size_flags_horizontal=SIZE_EXPAND_FILL
 	profession.tooltip_text="%s · %s · Job %d" % [h.job,Jobs.title(h),h.tier]
 	var lc:=caption(foot,"%d LC" % Catalog.power(h) if owned else "Chưa sở hữu",13,W.INK,true)
 	lc.tooltip_text="%d lực chiến cơ sở" % Catalog.power(h)

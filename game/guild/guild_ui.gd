@@ -124,7 +124,7 @@ func _ready() -> void:
 	_resize_content()
 	if landing!="home" or detail_id!="":
 		direct_detail=detail_id!=""
-		var section := landing if landing in ["gear","skills"] else "evolution"
+		var section := landing if landing in ["gear","skills","jobs","overview"] else "evolution"
 		open_management(landing,detail_id,section,"lobby")
 	else:
 		_show("home")

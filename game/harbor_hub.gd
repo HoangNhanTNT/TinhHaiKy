@@ -1,5 +1,7 @@
 extends Control
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 signal destination(key:String)
 const Art=preload("res://game/hero_art.gd")
 const Catalog=preload("res://game/guild/catalog.gd")
@@ -16,6 +18,7 @@ var elapsed:=0.0
 var ui_icons:Texture2D
 var safe_box:Rect2
 var focus_id:=""
+var leader_face: Texture2D
 var hud_title:String
 var team_rating := ""
 var title_face:=SystemFont.new()
@@ -46,9 +49,9 @@ func setup(p) -> void:
 func refresh_party() -> void:
 	crew.clear()
 	for h in profile.party():
-		var definition:Dictionary=Catalog.all().get(h.get("guild_id",""),{})
-		var texture:Texture2D=Art.starter_texture(h.job,h.gender) if definition.is_empty() else load(definition.full_art_asset)
+		var texture:=Profession.full(h)
 		crew.append({"texture":texture,"name":h.name})
+	leader_face=Profession.portrait(profile.data.hero)
 	hud_title=profile.data.hero.name
 	refresh_power()
 
@@ -136,7 +139,7 @@ func _draw() -> void:
 	var pr:Rect2=handles.profile.get_rect()
 	plate(pr,Color("#271d2de9"),GOLD)
 	var leader:Dictionary=profile.data.hero
-	draw_texture_rect(Art.starter_texture(leader.job,leader.gender),Rect2(pr.position,Vector2(51,51)),false)
+	draw_texture_rect(leader_face,Rect2(pr.position,Vector2(51,51)),false)
 	var x0:=pr.position+Vector2(51,20)
 	txt(hud_title,x0,pr.size.x-56,16)
 	txt("Cấp %d · Hạng %s"%[leader.level,leader.get("adventure_rank","F")],x0+Vector2(0,18),pr.size.x-56,12,AQUA)

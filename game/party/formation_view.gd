@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 const W = preload("res://game/guild/widgets.gd")
 const Tile = preload("res://game/party/formation_tile.gd")
 const C = preload("res://game/guild/catalog.gd")
@@ -131,7 +133,7 @@ func tile(parent: Control,id: String,slot: int) -> void:
 		b.text=h.name if slot>=0 or id not in draft else "✓ "+str(h.name)
 		b.tooltip_text="%s · Cấp %d · %d lực chiến" % [h.name,h.level,C.power(h)]
 		if slot>=0: b.tooltip_text+=" · "+str(C.progression.lines[floori(slot/2.0)].name)
-		b.icon=load(C.all()[id].full_art_asset) if slot>=0 and C.all().has(id) else desk.portrait(id)
+		b.icon=Profession.full(h) if slot>=0 else desk.portrait(id)
 		b.expand_icon=true
 		b.add_theme_constant_override("icon_max_width",68 if slot>=0 else 40)
 		edge=C.tint(h.quality) if h.has("quality") else W.GOLD

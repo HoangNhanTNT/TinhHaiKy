@@ -1,5 +1,7 @@
 extends Control
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 signal resolved(victory: bool)
 
 const Motion=preload("res://game/party/skill_motion.gd")
@@ -88,7 +90,7 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			"branch": hero["branch"],
 			"skill": Jobs.skill(hero),
 			"sheet": load(Catalog.all()[hero.guild_id].sheet) if Catalog.all().has(hero.get("guild_id","")) else HeroArt.sheet_texture(hero["job"], hero["gender"]),
-			"portrait": Catalog.portrait(hero.guild_id) if Catalog.all().has(hero.get("guild_id","")) else HeroArt.starter_texture(hero["job"], hero["gender"]),
+			"portrait": Profession.portrait(hero),
 			"skill_icon": HeroArt.skill_icon(hero["job"], true),
 		})
 		var definition:Dictionary=Catalog.all().get(hero.get("guild_id",""),{})
@@ -101,8 +103,8 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			actor.skill_icon = Catalog.skill_icon(actor.kit[2])
 			actor.ult_ready_at = float(Techniques.BOOK.data[actor.kit[2]].initial_cooldown)
 			actor.next_skill = float(Techniques.BOOK.data[actor.kit[1]].initial_cooldown)
-		elif hero.job!="Swordsman" and HeroArt.uses_starter_master(hero.job,hero.gender):
-			actor.sheet=HeroArt.starter_texture(hero.job,hero.gender)
+		elif int(hero.tier)>1 or (hero.job!="Swordsman" and HeroArt.uses_starter_master(hero.job,hero.gender)):
+			actor.sheet=Profession.full(hero)
 			actor.still=true
 		if hero.get("character_id","player" if index==0 else "")=="player":
 			actor["is_player"] = true

@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 const C=preload("res://game/guild/catalog.gd")
 const W=preload("res://game/guild/widgets.gd")
 const Tech=preload("res://game/party/skill_runtime.gd")
@@ -94,7 +96,9 @@ func tree(ui) -> void:
 	ui.heading.text="Cây nghề"
 	var professions:Dictionary=C.rules.recruitment.jobs
 	for cid in C.rules.recruitment.class_weights:
-		W.action(ui.body,professions[cid].name+"   ·   "+str(cid).capitalize(),pick_job.bind(ui,cid),true)
+		var root_button:=W.action(ui.body,professions[cid].name+"   ·   "+str(cid).capitalize(),pick_job.bind(ui,cid),true)
+		root_button.icon=Profession.crest({"job":professions[cid].name})
+		root_button.add_theme_constant_override("icon_max_width",30)
 		for branch in [0,1]:
 			var line:=HFlowContainer.new()
 			ui.body.add_child(line)
@@ -102,7 +106,9 @@ func tree(ui) -> void:
 				for id in professions:
 					var job:Dictionary=professions[id]
 					if job.class_id==cid and int(job.branch)==branch and int(job.tier)==tier:
-						W.action(line,"%d · %s" % [tier,job.name],pick_job.bind(ui,id))
+						var node:=W.action(line,"%d · %s" % [tier,job.name],pick_job.bind(ui,id))
+						node.icon=Profession.crest({"job":professions[cid].name,"tier":tier,"branch":branch})
+						node.add_theme_constant_override("icon_max_width",26)
 
 func pick_job(ui,id:String) -> void:
 	filters={"job_id":id}

@@ -47,10 +47,13 @@ func run():
 			for key in ["routes","tower","crew","formation","gear","guild","profile","lore"]:
 				main.harbor.handles[key].pressed.emit()
 				await settle()
-				if key in ["routes","tower","profile","lore"]:
-					verify(main.current_tab==(key if key in ["profile","lore"] else "activities"),key+" opens journal")
+				if key in ["routes","tower","lore"]:
+					verify(main.current_tab==(key if key=="lore" else "activities"),key+" opens journal")
 				else:
 					verify(is_instance_valid(main.guild_screen) and not main.harbor.visible,key+" opens crew or guild")
+					if key=="profile":
+						var desk=main.guild_screen.crew_panel
+						verify(desk.selected=="player" and desk.tab=="overview","portrait opens player attributes")
 					main.guild_screen._leave()
 					await settle()
 					verify(main.harbor.visible,key+" returns to harbor")

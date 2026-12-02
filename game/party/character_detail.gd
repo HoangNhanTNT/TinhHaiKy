@@ -1,5 +1,7 @@
 extends BoxContainer
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 const W = preload("res://game/guild/widgets.gd")
 const C = preload("res://game/guild/catalog.gd")
 const Jobs = preload("res://game/jobs.gd")
@@ -14,6 +16,7 @@ const TABS := {"skills":"Kỹ năng","gear":"Trang bị","gems":"Khảm ngọc",
 var stage := Control.new()
 var figure: TextureRect
 var identity := VBoxContainer.new()
+var class_seal: TextureRect
 var stats_line: Label
 var book_button: Button
 var xp_line: Label
@@ -29,6 +32,7 @@ var chosen_gem := "ruby"
 var gem_level := 1
 var last_power := -1
 var inspected_item := ""
+var material_slot := 0
 var idle: Tween
 
 func setup(screen, selected: String, which: String) -> void:
@@ -47,8 +51,7 @@ func setup(screen, selected: String, which: String) -> void:
 	stage.clip_contents=true
 	var bg := SanctumArt.picture(stage,SanctumArt.DAIS,true)
 	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	var definition: Dictionary = C.all().get(id,{})
-	figure=SanctumArt.picture(stage,load(definition.full_art_asset) if not definition.is_empty() else Art.starter_texture(h.job,h.gender))
+	figure=SanctumArt.picture(stage,Profession.full(h))
 	figure.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	figure.offset_top=36
 	figure.offset_bottom=-90
@@ -65,6 +68,8 @@ func setup(screen, selected: String, which: String) -> void:
 	nameplate.add_child(line)
 	for dir in [-1,1]:
 		if dir==1:
+			class_seal=SanctumArt.picture(line,Profession.crest(h))
+			class_seal.custom_minimum_size=Vector2(30,30)
 			var title := W.label(line,h.name,22,W.GOLD,true)
 			title.size_flags_horizontal=SIZE_EXPAND_FILL
 		var arrow:=W.action(line,"‹" if dir==-1 else "›",desk.cycle.bind(dir))
@@ -165,6 +170,9 @@ func train_shortcut(count: int) -> void:
 func update_view(which: String) -> void:
 	h=profile.crew.combat_record(id)
 	if h.is_empty(): return
+	figure.texture=Profession.full(h)
+	class_seal.texture=Profession.crest(h)
+	class_seal.tooltip_text=Jobs.title(h)
 	desk.clear_children(body)
 	desk.clear_children(sockets)
 	desk.clear_children(right_slots)
@@ -195,19 +203,21 @@ func update_view(which: String) -> void:
 	if desk.flash!="" or (last_power>=0 and last_power!=current):
 		var burst:=SanctumArt.picture(stage,SanctumArt.crest(15))
 		burst.set_anchors_and_offsets_preset(PRESET_CENTER)
-		burst.offset_left=-44
-		burst.offset_right=44
-		burst.offset_top=-50
-		burst.offset_bottom=38
+		burst.offset_left=-28
+		burst.offset_right=28
+		burst.offset_top=-28
+		burst.offset_bottom=28
 		var fx:=create_tween()
 		fx.tween_property(burst,"modulate:a",0,.7)
 		fx.tween_callback(burst.queue_free)
 		desk.flash=""
 	if id=="player": book_button.disabled=profile.data.get("exp_books",0)<1
 	for button in body.find_children("*","Button",true,false):
+		if button.has_meta("recipe_slot"): continue
 		if button.get_parent() is not GridContainer: button.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		SanctumArt.dress_button(button)
 	for label in body.find_children("*","Label",true,false):
+		if label.has_meta("table_cell"): continue
 		label.add_theme_color_override("font_color",Color("#673221") if label.get_theme_font_size("font_size")>=17 else Color("#352635"))
 		label.add_theme_constant_override("outline_size",0)
 	for action in identity.find_children("*","Button",true,false):
@@ -215,30 +225,52 @@ func update_view(which: String) -> void:
 	last_power=current
 	fit.call_deferred()
 
+# Shared parchment ledger. Values stay aligned as the sheet gets narrower.
+func ledger_row(parent: Control, cells: Array, header := false, index := 0) -> void:
+	var panel := PanelContainer.new()
+	var fill := Color("#342b40") if header else (Color("#f4e8cb") if index%2==0 else Color("#e5d5b1"))
+	panel.add_theme_stylebox_override("panel",W.frame(fill,Color("#bba27d"),5))
+	parent.add_child(panel)
+	var row := HBoxContainer.new()
+	panel.add_child(row)
+	for i in cells.size():
+		var tint := Color("#ffe1a1") if header else (Color("#493649") if i==0 else Color("#38281c"))
+		var label := W.label(row,str(cells[i]),14,tint)
+		label.set_meta("table_cell",true)
+		label.size_flags_horizontal=SIZE_EXPAND_FILL
+		label.size_flags_stretch_ratio=1.4 if i==0 else 1.0
+		if i>0: label.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+
 func overview() -> void:
 	var values:=C.stats(h)
-	W.label(body,"Vai trò · " + str(C.all().get(id,{}).get("combat_role",Jobs.JOBS[h.job].role)),16,W.GOLD)
-	W.label(body,"Cơ bản và chiến đấu",17,W.MINT)
-	var stat_label:=W.label(body,"Sinh lực   %d      Tấn công   %.1f\nNhịp đánh   %.2f giây      Di chuyển   %d\nTầm đánh   %d" % [roundi(values.hp),values.atk,values.pace,values.speed,values.reach],17)
-	stat_label.mouse_filter=Control.MOUSE_FILTER_PASS
-	stat_label.tooltip_text="Nhịp đánh là số giây giữa hai đòn thường khi đã vào tầm. Di chuyển tính bằng đơn vị sân mỗi giây."
-	var names := {"color_grade":"Bậc màu","base":"Cơ bản","level":"Level","job":"Bậc nghề","evolution":"Tiến hóa","gear":"Phụ kiện"}
-	var defense:=W.label(body,"Phòng thủ · %.0f HP tối đa" % values.hp,15)
-	defense.mouse_filter=MOUSE_FILTER_PASS
-	defense.tooltip_text="Hồi phục và lá chắn đến từ kỹ năng. Lá chắn trong trận hấp thụ sát thương trước HP."
-	var dps:=W.label(body,"Đánh thường · %.1f sát thương/giây cơ sở" % (C.normal_damage(values.atk,h.tier)/values.pace),15)
-	dps.mouse_filter=MOUSE_FILTER_PASS
-	dps.tooltip_text="Sát thương mỗi đòn chia cho nhịp đánh. Hệ thống lực chiến dùng chỉ số cơ sở này cùng HP."
-	W.label(body,"Nguồn chỉ số",17,W.MINT)
+	var role:String=C.all().get(id,{}).get("combat_role",Jobs.JOBS[h.job].role)
+	W.label(body,role+" · "+Jobs.title(h),16,W.GOLD)
+	var ledger:=W.column(body,1)
+	ledger_row(ledger,["Lực chiến",str(C.power(h))],true)
+	var rows := [
+		["Sinh lực","%.0f HP" % values.hp],["Tấn công","%.1f" % values.atk],
+		["Nhịp đánh","%.2f giây" % values.pace],["Tầm đánh","%d" % values.reach],
+		["Di chuyển","%d / giây" % values.speed],
+		["DPS cơ sở","%.1f" % (C.normal_damage(values.atk,h.tier)/values.pace)]]
+	for i in rows.size(): ledger_row(ledger,rows[i],false,i)
 	var parts:=C.sources(h)
+	var names := {"color_grade":"Bậc màu","base":"Cơ bản","level":"Cấp độ","job":"Bậc nghề","evolution":"Tiến hóa","gear":"Phụ kiện"}
+	var spec: Dictionary=C.all().get(id,{}).get("base_stats",Jobs.JOBS[h.job])
+	W.label(body,"Nguồn chỉ số",17,W.GOLD)
+	var sources:=W.column(body,1)
+	ledger_row(sources,["Nguồn","HP","ATK"],true)
+	var index:=0
 	for source in parts:
 		if parts[source]<=0: continue
-		var spec: Dictionary=C.all().get(id,{}).get("base_stats",Jobs.JOBS[h.job])
-		W.label(body,"%s    +%.1f HP    +%.1f ATK" % [names[source],spec.hp*parts[source],spec.atk*parts[source]],15,W.SOFT)
-	W.label(body,"Nội tại chiến lợi phẩm",17,W.MINT)
-	W.label(body,"Mỗi trận chiến dịch thắng: +%d EXP · +%d vàng · +%d nguyên liệu." % [profile.reliquary.socket(h,"ruby"),profile.reliquary.socket(h,"amber"),h.get("relic_level",0)],14)
+		ledger_row(sources,[names[source],"+%.1f" % (spec.hp*parts[source]),"+%.1f" % (spec.atk*parts[source])],false,index)
+		index+=1
+	var bonus:=W.column(body,1)
+	ledger_row(bonus,["Chiến lợi phẩm","Mỗi trận thắng"],true)
+	ledger_row(bonus,["Kinh nghiệm","+%d" % profile.reliquary.socket(h,"ruby")])
+	ledger_row(bonus,["Vàng","+%d" % profile.reliquary.socket(h,"amber")],false,1)
+	ledger_row(bonus,["Nguyên liệu","+%d" % h.get("relic_level",0)])
 	if h.get("acquired_at",0)>0:
-		W.label(body,"Gia nhập  ·  "+Time.get_datetime_string_from_unix_time(h.acquired_at,true)+" UTC",14,W.SOFT)
+		W.label(body,"Gia nhập · "+Time.get_datetime_string_from_unix_time(h.acquired_at,true)+" UTC",14,W.SOFT)
 
 func progress_bar(current: int, goal: int, color: Color) -> void:
 	var bar:=ProgressBar.new()
@@ -253,7 +285,63 @@ func comparison(after: Dictionary) -> void:
 	var before:=C.stats(h)
 	var next:=C.stats(after)
 	var delta:=C.power(after)-C.power(h)
-	W.label(body,"Sinh lực    %.1f → %.1f   (%+.1f)\nTấn công   %.1f → %.1f   (%+.1f)\nLực chiến   %d → %d   (%+d)" % [before.hp,next.hp,next.hp-before.hp,before.atk,next.atk,next.atk-before.atk,C.power(h),C.power(after),delta],16,W.MINT)
+	var table:=W.column(body,1)
+	ledger_row(table,["Chỉ số","Trước","Sau"],true)
+	ledger_row(table,["Sinh lực","%.1f" % before.hp,"%.1f" % next.hp])
+	ledger_row(table,["Tấn công","%.1f" % before.atk,"%.1f" % next.atk],false,1)
+	ledger_row(table,["Lực chiến",str(C.power(h)),str(C.power(h)+delta)])
+
+const ORES := ["e0e1eb","90cf92","76d9c8","8cb9eb","c5b0e7","efba76","d0dae7","f6cc9c","a7dcc5","f0c86c","f9947f","e7805a","e19a82","f48268","f4cf82","b7a9b3","afa4e1","e799ac","e58298","ec816e","ae9bcc","a99ebc"]
+
+func recipe(chapter: Dictionary, grade: int) -> void:
+	var grid:=GridContainer.new()
+	grid.columns=3
+	grid.add_theme_constant_override("h_separation",4)
+	grid.add_theme_constant_override("v_separation",4)
+	body.add_child(grid)
+	for slot in chapter.items.size():
+		var item:String=chapter.items[slot]
+		var owned:=int(profile.data.grade_bag.get(item,0))
+		var btn:=Button.new()
+		btn.set_meta("recipe_slot",true)
+		btn.size_flags_horizontal=SIZE_EXPAND_FILL
+		btn.custom_minimum_size.y=49
+		btn.tooltip_text=item+" · "+material_source(slot,grade)
+		btn.accessibility_name="%s · %d/1" % [item,owned]
+		var edge:=W.GOLD if slot==material_slot else Color("#8a745f")
+		btn.add_theme_stylebox_override("normal",W.frame(Color("#392b3c"),edge,1))
+		btn.add_theme_stylebox_override("hover",W.frame(Color("#504057"),W.GOLD,1))
+		grid.add_child(btn)
+		var pic:=SanctumArt.picture(btn,Profession.material(slot))
+		pic.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		pic.offset_top=2
+		pic.offset_bottom=-2
+		pic.modulate=Color(ORES[grade])
+		pic.accessibility_name=item
+		var count:=Label.new()
+		btn.add_child(count)
+		count.mouse_filter=MOUSE_FILTER_IGNORE
+		count.text="%d/1" % owned
+		count.set_meta("table_cell",true)
+		count.add_theme_font_size_override("font_size",12)
+		count.add_theme_color_override("font_color",Color("#c1ffbc") if owned>0 else Color("#ffdfba"))
+		count.add_theme_constant_override("outline_size",4)
+		count.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT)
+		count.grow_horizontal=GROW_DIRECTION_BEGIN
+		count.grow_vertical=GROW_DIRECTION_BEGIN
+		count.offset_right=-3
+		btn.pressed.connect(select_material.bind(slot))
+	var selected:String=chapter.items[material_slot]
+	W.label(body,selected+" · "+material_source(material_slot,grade),15)
+
+func material_source(slot: int, grade: int) -> String:
+	var source: String="Thường" if slot<3 else ("Tinh anh" if slot<5 else "Điện thờ")
+	var number:=slot+1 if slot<3 else (slot-2 if slot<5 else 1)
+	return "%s %d.%d" % [source,grade+1,number]
+
+func select_material(slot: int) -> void:
+	material_slot=slot
+	update_view("level")
 
 func levels() -> void:
 	var grade:int=int(h.get("color_grade",0))
@@ -262,16 +350,12 @@ func levels() -> void:
 	if grade+1<grades.size():
 		var upgraded:=h.duplicate(true)
 		upgraded.color_grade=grade+1
-		comparison(upgraded)
 		var chapter:Dictionary=profile.MAPS.chapters[grade]
-		W.label(body,"Nguyên liệu · "+str(chapter.name),18,W.GOLD)
-		for slot in 6:
-			var item:String=chapter.items[slot]
-			var source:String="Thường" if slot<3 else ("Tinh anh" if slot<5 else "Điện thờ")
-			W.label(body,"%s · %d/1 · %s %d.%d" % [item,profile.data.grade_bag.get(item,0),source,grade+1,slot+1 if slot<3 else (slot-2 if slot<5 else 1)],15)
+		recipe(chapter,grade)
 		W.action(body,"Lên bậc "+str(grades[grade+1].name.vi),func():
 			var old:=C.power(h)
 			desk.finish(profile.grade_up(id,grade),old,"Đã nâng bậc màu.")).disabled=not profile.has_recipe(grade)
+		comparison(upgraded)
 	var xp:int=profile.data.xp if id=="player" else h.experience
 	var goal:int=profile.crew.exp_goal(h.level)
 	W.label(body,"Kinh nghiệm   %d / %d" % [xp,goal],18,W.GOLD)
@@ -540,15 +624,24 @@ func awakening() -> void:
 func jobs() -> void:
 	var spec:Dictionary=Jobs.JOBS[h.job]
 	var tier:=int(h.tier)
-	var sigil:=SanctumArt.picture(body,SanctumArt.crest(9+Jobs.JOBS.keys().find(h.job)))
+	var sigil:=SanctumArt.picture(body,Profession.crest(h))
 	sigil.custom_minimum_size.y=52
 	W.label(body,"%s · Job %d/4" % [Jobs.title(h),tier],17,W.MINT)
 	W.label(body,"Trần phẩm chất chiêu mộ theo nghề chủ tướng: D / B / S / SSS.",14,W.SOFT)
 	for branch in 2:
 		var path: Array=spec.paths[branch]
-		W.label(body," → ".join([h.job]+path),17,W.GOLD)
+		W.label(body,"Nhánh %d · %s" % [branch+1,path[0]],17,W.GOLD)
 		for i in 3:
-			W.label(body,"Cấp %d · %s · %s" % [Jobs.PROMOTION_LEVELS[i],path[i],spec.techniques[branch][i]],14)
+			var look:Dictionary={"job":h.job,"gender":h.gender,"tier":i+2,"branch":branch}
+			var line:=HBoxContainer.new()
+			body.add_child(line)
+			SanctumArt.picture(line,Profession.crest(look)).custom_minimum_size=Vector2(30,30)
+			var caption:=W.column(line,0)
+			W.label(caption,path[i],16,W.GOLD)
+			W.label(caption,"Cấp %d · %s" % [Jobs.PROMOTION_LEVELS[i],spec.techniques[branch][i]],13)
+			var preview:=SanctumArt.picture(line,Profession.full(look))
+			preview.custom_minimum_size=Vector2(46,52)
+			preview.accessibility_name=path[i]
 		if id=="player" and tier<4 and (tier==1 or branch==h.branch):
 			var after:=h.duplicate()
 			after.tier=tier+1

@@ -1,0 +1,146 @@
+{
+  "swordmaster": {
+    "Nữ": "tuong-vi",
+    "Nam": "bach-nghi"
+  },
+  "knight": {
+    "Nữ": "thanh-lieu",
+    "Nam": "hung-nham"
+  },
+  "blade-master": {
+    "Nữ": "nguyet-sa",
+    "Nam": "khai-tung"
+  },
+  "crusader": {
+    "Nữ": "tich-lam",
+    "Nam": "tan-hao"
+  },
+  "sword-saint": {
+    "Nữ": "lien-hoa",
+    "Nam": "dong-quan"
+  },
+  "paladin": {
+    "Nữ": "huyen-nga",
+    "Nam": "lac-vien"
+  },
+  "berserker": {
+    "Nữ": "bich-sam",
+    "Nam": "kinh-vu"
+  },
+  "dragoon": {
+    "Nữ": "yen-phi",
+    "Nam": "khuong-hai"
+  },
+  "warlord": {
+    "Nữ": "tu-lien",
+    "Nam": "du-muc"
+  },
+  "dragon-knight": {
+    "Nữ": "tinh-di",
+    "Nam": "kieu-nham"
+  },
+  "warbringer": {
+    "Nữ": "phuong-y",
+    "Nam": "truc-phong"
+  },
+  "dragon-lord": {
+    "Nữ": "nhan-chi",
+    "Nam": "hoang-son"
+  },
+  "elementalist": {
+    "Nữ": "luu-dan",
+    "Nam": "dam-vu"
+  },
+  "sorcerer": {
+    "Nữ": "bich-tuyet",
+    "Nam": "lam-nghi-thuat-si"
+  },
+  "elemental-master": {
+    "Nữ": "man-da",
+    "Nam": "thanh-uyen"
+  },
+  "warlock": {
+    "Nữ": "moc-khe",
+    "Nam": "hac-nghiem"
+  },
+  "arch-elementalist": {
+    "Nữ": "tinh-la",
+    "Nam": "bach-trieu"
+  },
+  "void-arcanist": {
+    "Nữ": "hu-lam",
+    "Nam": "vo-tran"
+  },
+  "cleric": {
+    "Nữ": "san-diep",
+    "Nam": "giac-hai"
+  },
+  "oracle": {
+    "Nữ": "cam-duong",
+    "Nam": "dam-vinh"
+  },
+  "high-priest": {
+    "Nữ": "lyra",
+    "Nam": "thien-an"
+  },
+  "prophet": {
+    "Nữ": "linh-to",
+    "Nam": "vien-minh"
+  },
+  "archbishop": {
+    "Nữ": "kim-lien",
+    "Nam": "bao-dinh"
+  },
+  "seraph": {
+    "Nữ": "sao-mai",
+    "Nam": "da-huy"
+  },
+  "sniper": {
+    "Nữ": "tu-anh",
+    "Nam": "trieu-nguyen"
+  },
+  "ranger": {
+    "Nữ": "mien-du",
+    "Nam": "khai-binh"
+  },
+  "sharpshooter": {
+    "Nữ": "hai-duong",
+    "Nam": "liem-son"
+  },
+  "beastmaster": {
+    "Nữ": "diep-ha",
+    "Nam": "sam-dang"
+  },
+  "deadeye": {
+    "Nữ": "ha-san",
+    "Nam": "phong-tam"
+  },
+  "wildwarden": {
+    "Nữ": "nha-senh",
+    "Nam": "son-vi"
+  },
+  "assassin": {
+    "Nữ": "sable",
+    "Nam": "nghe-vu"
+  },
+  "thief": {
+    "Nữ": "la-yen",
+    "Nam": "mieu-hai"
+  },
+  "shadowblade": {
+    "Nữ": "tuyet-ly",
+    "Nam": "thach-an"
+  },
+  "phantom-thief": {
+    "Nữ": "lien-tin",
+    "Nam": "giang-ky"
+  },
+  "nightblade": {
+    "Nữ": "lam-nghi",
+    "Nam": "huyet-phong"
+  },
+  "treasure-hunter": {
+    "Nữ": "moc-tam",
+    "Nam": "tai-van"
+  }
+}

@@ -1,5 +1,7 @@
 extends Control
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 const Jobs = preload("res://game/jobs.gd")
 const Progress = preload("res://game/progress.gd")
 const Battle = preload("res://game/battle.gd")
@@ -9,6 +11,9 @@ const Guild = preload("res://scenes/guild/Guild.tscn")
 const Catalog = preload("res://game/guild/catalog.gd")
 var guild_screen: Control
 var harbor:Control
+var shown_job := ""
+var hud_face:TextureRect
+var hud_badge:Label
 var top_hud:Control
 var crew_badges:Array=[]
 var creator_scale:=Vector2i.ZERO
@@ -54,7 +59,8 @@ func _ready() -> void:
 	if profile.load_profile():
 		var reward := profile.claim_offline()
 		_build_game()
-		if "--hero-skills" in OS.get_cmdline_user_args(): _open_guild("player","skills")
+		if "--hero-jobs" in OS.get_cmdline_user_args(): _open_guild("player","jobs")
+		elif "--hero-skills" in OS.get_cmdline_user_args(): _open_guild("player","skills")
 		if not reward.is_empty():
 			_offline_report(reward)
 	else:
@@ -204,7 +210,7 @@ func _build_creator() -> void:
 			preview.add_theme_color_override("font_color", Color(spec["color"]))
 			paths.text = "%s  /  %s" % [spec["paths"][0][0], spec["paths"][1][0]]
 		)
-		option.icon = HeroArt.skill_icon(job, true)
+		option.icon = Profession.crest({"job":job})
 		option.expand_icon = true
 		option.custom_minimum_size.y = 80
 		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -238,13 +244,14 @@ func _build_game() -> void:
 	page.add_child(trim)
 	trim.add_child(hud)
 	var player:Dictionary=profile.data.hero
-	var portrait:=_avatar(hud,HeroArt.starter_texture(player.job,player.gender),44)
-	portrait.custom_minimum_size.x=44
+	hud_face=_avatar(hud,Profession.portrait(player),44)
+	hud_face.custom_minimum_size.x=44
 	var badge:=_label(hud,"%s · %s" % [player.name,player.job],17,GOLD)
 	badge.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	badge.autowrap_mode=TextServer.AUTOWRAP_OFF
 	badge.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 	badge.tooltip_text=badge.text
+	hud_badge=badge
 	resources=_label(hud,"",15,INK)
 	resources.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	resources.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
@@ -252,7 +259,7 @@ func _build_game() -> void:
 	menu.text="Hành trang"
 	menu.custom_minimum_size.y=44
 	hud.add_child(menu)
-	var actions:=[_show_tab.bind("profile"),_show_tab.bind("jobs"),_open_guild.bind("player","gear"),_open_arena]
+	var actions:=[_open_guild.bind("player","overview"),_open_guild.bind("player","jobs"),_open_guild.bind("player","gear"),_open_arena]
 	for title in ["Nhân vật","Chuyển chức","Trang bị","Đấu trường"]: menu.get_popup().add_item(title)
 	menu.get_popup().id_pressed.connect(func(i): actions[i].call())
 	journal=ScrollContainer.new()
@@ -291,11 +298,32 @@ func _build_game() -> void:
 	add_child(harbor)
 	harbor.setup(profile)
 	harbor.destination.connect(_port_destination)
+	shown_job=Jobs.title(player)
+	profile.crew.changed.connect(_sync_profession)
 	_show_tab("harbor")
 	_begin_round()
 
+func _sync_profession() -> void:
+	var hero:Dictionary=profile.data.hero
+	var title:=Jobs.title(hero)
+	if shown_job==title: return
+	shown_job=title
+	hud_face.texture=Profession.portrait(hero)
+	hud_badge.text="%s · %s" % [hero.name,title]
+	hud_badge.tooltip_text=hud_badge.text
+	harbor.refresh_party()
+	# Swap only the visual. The active encounter keeps its original combat stats.
+	for ally in battle.allies:
+		if ally.get("is_player",false):
+			ally.portrait=hud_face.texture
+			ally.sheet=Profession.full(hero)
+			ally.still=true
+			battle.queue_redraw()
+			break
+
 func _port_destination(key:String) -> void:
 	match key:
+		"profile": _open_guild("player","overview")
 		"routes": section_tab="routes"; _open_activities()
 		"tower": section_tab="tower"; _open_activities()
 		"guild": _open_guild()
@@ -441,7 +469,7 @@ func _show_tab(tab: String) -> void:
 	match tab:
 		"profile":
 			var card:=_panel(content)
-			_avatar(card,HeroArt.starter_texture(profile.data.hero.job,profile.data.hero.gender),130)
+			_avatar(card,Profession.full(profile.data.hero),130)
 			_label(card,hero_summary.text,18,GOLD)
 			_label(card,"Thưởng AFK tích lũy tối đa 8 giờ theo ải cao nhất đã vượt.",15,MUTED)
 			_button(card,"Đọc Sổ khắc ấn",_show_tab.bind("lore"))
@@ -466,7 +494,7 @@ func _build_jobs() -> void:
 	var job_head := HBoxContainer.new()
 	job_head.add_theme_constant_override("separation", 10)
 	panel.add_child(job_head)
-	var job_icon := _avatar(job_head, HeroArt.skill_icon(hero["job"], tier >= 2), 36)
+	var job_icon := _avatar(job_head, Profession.crest(hero), 36)
 	job_icon.custom_minimum_size = Vector2(36, 36)
 	var job_info := _label(job_head, "%s  ·  Bậc %d/4  ·  Kỹ năng %s" % [Jobs.title(hero), tier, Jobs.skill(hero)], 19, GOLD)
 	job_info.size_flags_horizontal=Control.SIZE_EXPAND_FILL

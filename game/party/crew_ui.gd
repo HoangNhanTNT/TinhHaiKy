@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+const Profession = preload("res://game/party/profession_art.gd")
+
 const W = preload("res://game/guild/widgets.gd")
 const C = preload("res://game/guild/catalog.gd")
 const Jobs = preload("res://game/jobs.gd")
@@ -244,9 +246,7 @@ func filter_choice(parent: Control,key: String,title: String,values: Array,numer
 		render())
 
 func portrait(id: String) -> Texture2D:
-	if C.all().has(id): return C.portrait(id)
-	var h:Dictionary=profile.crew.hero(id)
-	return Art.starter_texture(h.job,h.gender)
+	return Profession.portrait(profile.crew.display_hero(id))
 
 func adjust(width: float) -> void:
 	if is_instance_valid(board): board.adjust(width)
