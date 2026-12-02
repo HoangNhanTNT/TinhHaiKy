@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Catalog = preload("res://game/guild/catalog.gd")
 const REGIONS = preload("res://data/party/sea_routes.json")
 const GRADES = preload("res://data/party/color_grades.json")
 const RANKS = ["F","E","D","C","B","A","S","SS","SSS"]
@@ -35,3 +36,26 @@ static func enemy_rating(hero: Dictionary, offset: int) -> Dictionary:
 
 static func badge(rating: Dictionary) -> String:
 	return "%s · %s" % [RANKS[rating.rank_index], GRADES.data[rating.color_grade].name.vi]
+
+static func enemy_stats(leader: Dictionary, activity: String, stage: int, index: int, boss: bool) -> Dictionary:
+	var factor := 1.0 + (.009 if activity != "" else .093) * (stage - 1)
+	var rating := {}
+	if activity in ["normal", "elite", "voyage", "voyage_elite"] and not leader.is_empty():
+		var offset := index % 2
+		if activity in ["elite", "voyage_elite"]:
+			offset = 3 if boss else 1 + offset
+		elif boss:
+			offset = 1
+		rating = enemy_rating(leader, offset)
+		factor = (1.0 + (int(leader.level) - 1) * float(Catalog.progression.level_growth)
+			+ rating.rank_index * .04 + rating.color_grade * .025 + rating.training_grade * .02
+			+ (int(leader.tier) - 1) * float(Catalog.progression.job_growth))
+	return {"hp": (160.0 if boss else 91.0) * factor, "atk": (21.0 if boss else 13.0) * factor,
+		"pace": 1.30, "tier": rating.get("tier", 2 if boss else 1), "rating": rating}
+
+static func encounter_power(leader: Dictionary, stage: Dictionary) -> int:
+	var total := 0
+	for index in stage.enemies.size():
+		var stats := enemy_stats(leader, stage.kind, stage.level, index, stage.enemies[index] == "boss")
+		total += Catalog.power_score(stats, stats.tier)
+	return total

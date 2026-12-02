@@ -90,8 +90,8 @@ func _process(delta: float) -> void:
 		var energy := 0.0
 		for ally in battle.allies:
 			if ally.hp > 0: energy=maxf(energy,ally.energy)
-		cast_button.update_meter(energy/100.0,battle.auto_skill)
-	cast_button.disabled = not battle.active or battle.auto_skill or not battle.allies.any(battle.ultimate_ready)
+		cast_button.update_meter(energy/100.0,battle.auto_skill,not battle.casting_boss.is_empty())
+	cast_button.disabled = not battle.active or (battle.auto_skill and battle.casting_boss.is_empty()) or not battle.allies.any(battle.ultimate_ready)
 
 func _build_shell() -> void:
 	for child in get_children():
@@ -577,7 +577,7 @@ func _toggle_skill() -> void:
 	battle.auto_skill = not battle.auto_skill
 	profile.data["auto_skill"] = battle.auto_skill
 	if battle.auto_skill:
-		battle.cast_ready()
+		battle.cast_ready(false)
 	profile.save_profile()
 	_refresh()
 

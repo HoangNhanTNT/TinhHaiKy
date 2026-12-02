@@ -113,7 +113,8 @@ Kế thừa `Control`, phát tín hiệu `resolved(victory: bool)` khi kết th�
   - `dt = minf(delta, 0.05) * speed` (tốc độ ×1, ×2, ×3). Giới hạn thời gian trận là **75 giây mô phỏng** (`clock >= 75.0` bị xử thua).
   - Mỗi đơn vị còn sống tìm mục tiêu gần nhất (`_nearest`), tiến về phía mục tiêu nếu ngoài tầm đánh `reach`, ngược lại tung đòn thường mỗi `pace` giây:
     - Sát thương đòn thường: `atk * (1.0 + 0.06 * (tier - 1))`, cộng `+25` năng lượng (tối đa 100).
-    - Khi đạt `100` năng lượng: địch tự tung chiêu ngay; đồng minh tự tung nếu `auto_skill == true`, hoặc chờ người chơi bấm nút `cast_ready()`.
+    - Khi tuyệt kỹ sẵn sàng, đồng minh tự thi triển nếu bật Tự động. Chạm một địch để ưu tiên mục tiêu cho di chuyển và đòn đánh trực tiếp. Chạm khoảng trống để bỏ chọn.
+    - Ở Ngai Vỏ Trăng và ải 1-5 Vịnh Triều Đen, boss báo trước đòn đánh toàn đội trong 3 giây chiến đấu. Trong khoảng này, đội giữ tuyệt kỹ kể cả khi bật Tự động. Bấm **Ngắt chiêu** khi có ít nhất một đồng minh sẵn sàng.
 - **Hiệu ứng kỹ năng theo nghề & nhánh (`_cast`)**:
   - Sức mạnh cơ sở `force = atk * (1.85 + 0.38 * (tier - 1))` (nhân thêm `1.25` nếu `branch == 0` với `Swordsman`, `Fighter`, `Archer`, `Rogue`).
   - `Priest`: hồi máu đồng minh có tỷ lệ máu thấp nhất (`1.35 * force`); nhánh 0 tạo thêm khiên (`0.55 * force`, tối đa 35% máu); nhánh 1 hoặc từ bậc 3 trở lên hồi thêm cho toàn đội (`0.38 * force`).
@@ -137,7 +138,7 @@ Kế thừa `Control`, phát tín hiệu `resolved(victory: bool)` khi kết th�
 - **Màn hình Tạo nhân vật (`_build_creator`)**:
   - Nhập tên (tối đa 20 ký tự), chọn giới tính (`Nam`/`Nữ`), chọn 1 trong 6 nghề khởi đầu và xem trước sprite (nếu là Swordsman) + 2 nhánh tiến cấp.
 - **Màn hình Game chính (`_build_game`)** có các lối vào sau:
-  1. **`Chiến đấu` (`_build_battle`)**: Khung đấu trường `Battle`, nút đổi tốc độ (`×1 / ×2 / ×3`), bật/tắt `Auto Skill`, nút `Thi triển kỹ năng` (chỉ bật khi tắt Auto Skill và có ít nhất 1 tướng đủ 100 năng lượng), cùng cột bên phải hiển thị thông tin nhân vật chính & trạng thái có thể chuyển chức.
+  1. **`Chiến đấu` (`_build_battle`)**: Khung đấu trường `Battle`, nút đổi tốc độ (`×1 / ×2 / ×3`), bật/tắt `Auto Skill`, nút `Thi triển kỹ năng` (bật khi có tướng sẵn sàng ở chế độ thủ công hoặc khi boss đang vận chiêu), cùng cột bên phải hiển thị thông tin nhân vật chính & trạng thái có thể chuyển chức.
   2. **Đồng đội và Đội hình** mở danh sách sở hữu, hồ sơ chi tiết và bàn xếp đội.
   3. **`Chuyển chức` (`_build_jobs`)**: Hiển thị cây 2 nhánh × 3 bậc của nhân vật chính và nút chuyển chức khi đủ cấp `[5, 12, 20]`.
   4. **Trang bị** mở ô phụ kiện của nhân vật chính. Mỗi đồng đội có cùng chức năng trong hồ sơ riêng.

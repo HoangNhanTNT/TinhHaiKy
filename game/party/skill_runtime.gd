@@ -5,8 +5,9 @@ const BALANCE = preload("res://data/characters/expedition-balance.json")
 const GOOD := ["heal", "ward", "charge", "haste", "cleanse"]
 const HARMFUL := ["burn","poison","bleed","slow","expose","weaken","stun","mark"]
 
-static func select_targets(key: String, actor: Dictionary, friends: Array, foes: Array) -> Array:
+static func select_targets(key: String, actor: Dictionary, friends: Array, foes: Array, preferred := {}) -> Array:
 	if key == "self": return [actor]
+	if key == "nearest" and preferred.get("hp",0) > 0: return [preferred]
 	var friendly := key in ["ally","front","rear","team"]
 	var pool: Array = (friends if friendly else foes).filter(func(a): return a.hp > 0)
 	if pool.is_empty() or key == "team": return pool
@@ -38,8 +39,9 @@ static func run(arena, skill: Dictionary, actor: Dictionary, friends: Array, foe
 	if float(skill.proc_chance) < 1 and randf() >= float(skill.proc_chance): return
 	var cfg: Dictionary = BALANCE.data
 	actor.last_skill = skill.skill_id
+	var preferred: Dictionary = arena.focus_target if actor.get("side",1) == 0 else {}
 	for effect in skill.effects:
-		for t in select_targets(effect.target,actor,friends,foes):
+		for t in select_targets(effect.target,actor,friends,foes,preferred):
 			if not meets(effect.get("condition",""),t): continue
 			var force: float = actor.atk * effect.power * cfg.battle_force_scale
 			match effect.module:

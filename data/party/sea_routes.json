@@ -7,7 +7,7 @@
     "stages": [
       {"name":"Bãi Triều Ngọc","kind":"voyage","level":1,"drop_slot":0,"enemies":["melee","ranged"]},
       {"name":"Lối Xuyên San Hô","kind":"voyage","level":2,"drop_slot":1,"enemies":["diver","melee","ranged"]},
-      {"name":"Ngai Vỏ Trăng","kind":"voyage_elite","level":1,"drop_slot":3,"enemies":["boss","diver","ranged"]}
+      {"name":"Ngai Vỏ Trăng","boss_cast":{"name":"Sóng Nguyệt Triều","seconds":3.0,"multiplier":2.2},"kind":"voyage_elite","level":1,"drop_slot":3,"enemies":["boss","diver","ranged"]}
     ]
   },
   {

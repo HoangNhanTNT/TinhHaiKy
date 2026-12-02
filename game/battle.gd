@@ -39,6 +39,10 @@ var clock := 0.0
 const STEP := 0.05
 var step_bank := 0.0
 var played_seconds := 0.0
+var focus_target := {}
+var boss_move := {}
+var casting_boss := {}
+var cast_deadline := 0.0
 
 func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1, activity := "") -> void:
 	allies.clear()
@@ -52,6 +56,11 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 	step_bank = 0.0
 	played_seconds = 0.0
 	var route := Routes.encounter(activity, stage)
+	focus_target = {}
+	casting_boss = {}
+	boss_move = route.get("stage", {}).get("boss_cast", {})
+	if activity == "normal" and stage == 5 and boss_override != 0:
+		boss_move = Techniques.BALANCE.data.campaign_boss_cast
 	arena_texture = QUAY if route.is_empty() else load(route.region.arena)
 	var leader: Dictionary = {}
 	var used_slots := [0, 0, 0]
@@ -98,7 +107,6 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 		allies.append(actor)
 	var count := mini(5, 2 + ceili(stage / 4.0))
 	if not route.is_empty(): count = route.stage.enemies.size()
-	var scaled := activity in ["normal", "elite", "voyage", "voyage_elite"] and not leader.is_empty()
 	for index in count:
 		var boss := index == 0 and (stage % 5 == 0 if boss_override<0 else boss_override==1)
 		var ranged := index % 3 == 2
@@ -110,32 +118,22 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			enemy_kind = route.stage.enemies[index]
 			boss = enemy_kind == "boss"
 			ranged = enemy_kind == "ranged"
-		var scale_factor := 1.0 + (.009 if activity!="" else .093) * (stage - 1)
-		var rating := {}
-		if scaled:
-			var elite := activity in ["elite", "voyage_elite"]
-			var offset := index % 2
-			if elite: offset = 3 if boss else 1 + offset
-			elif boss: offset = 1
-			rating = Routes.enemy_rating(leader, offset)
-			scale_factor = (1.0 + (int(leader.level) - 1) * float(Catalog.progression.level_growth)
-				+ rating.rank_index * 0.04 + rating.color_grade * 0.025 + rating.training_grade * 0.02
-				+ (int(leader.tier) - 1) * float(Catalog.progression.job_growth))
+		var stats := Routes.enemy_stats(leader, activity, stage, index, boss)
 		var enemy_name: String = "Hộ vệ vực sâu" if boss else ("Pháp đồ" if ranged else "Hải thú")
 		if not route.is_empty(): enemy_name = route.region.monsters[enemy_kind]
-		var enemy := _actor(enemy_name, "", "", Vector2(548 + 45 * (index % 2), 104 + (index - (count - 1) / 2.0) * 43 + 42), (160.0 if boss else 91.0) * scale_factor, (21.0 if boss else 13.0) * scale_factor, Color("#ff7889"))
+		var enemy := _actor(enemy_name, "", "", Vector2(548 + 45 * (index % 2), 104 + (index - (count - 1) / 2.0) * 43 + 42), stats.hp, stats.atk, Color("#ff7889"))
 		enemy.merge({
 			"reach": 151.0 if ranged else 37.0,
-			"pace": 1.30,
+			"pace": stats.pace,
 			"speed": 88.0,
-			"tier": 2 if boss else 1,
+			"tier": stats.tier,
 			"branch": -1,
 			"skill": "Cuồng kích",
 			"enemy_kind": enemy_kind,
 			"sheet": HeroArt.enemy_sheet(enemy_kind),
 			"skill_icon": HeroArt.skill_icon("boss") if boss else null,
 		})
-		enemy.merge(rating, true)
+		enemy.merge(stats.rating, true)
 		enemy.side = 1
 		pacing.health[1] += enemy.max_hp
 		enemies.append(enemy)
@@ -198,6 +196,7 @@ func _process(delta: float) -> void:
 		for unit in allies+enemies:
 			if unit.hp>0: Techniques.tick(self,unit,STEP)
 		_step(allies, enemies, STEP, true)
+		_update_boss_cast()
 		_step(enemies, allies, STEP, false)
 		if _nearest(Vector2.ZERO, enemies).is_empty():
 			_finish(true)
@@ -208,18 +207,20 @@ func _process(delta: float) -> void:
 
 func _finish(victory: bool) -> void:
 	active = false
+	casting_boss = {}
+	focus_target = {}
 	status = "Chiến thắng" if victory else "Đội đã rút lui"
 	queue_redraw()
 	resolved.emit(victory)
 
 func _step(group: Array[Dictionary], opponents: Array[Dictionary], dt: float, player_side: bool) -> void:
 	for actor in group:
-		if actor.hp <= 0 or actor.states.has("stun"):
+		if actor.hp <= 0 or actor.states.has("stun") or is_same(actor,casting_boss):
 			continue
 		if actor.hp <= actor.max_hp*.5: _trait(actor,group,opponents,"low_hp")
 		_trait(actor,group,opponents,"interval")
 		var pos: Vector2 = actor["pos"]
-		var target := _nearest(pos, opponents)
+		var target := combat_target(actor, opponents)
 		if target.is_empty():
 			return
 		var tempo := 1.0 + (float(Techniques.BALANCE.data.speed_change) if actor.states.has("haste") else 0.0) - (float(Techniques.BALANCE.data.speed_change) if actor.states.has("slow") else 0.0)
@@ -249,17 +250,65 @@ func _step(group: Array[Dictionary], opponents: Array[Dictionary], dt: float, pl
 					actor.energy-=basic.mana_cost
 					_perform(actor,basic,group,opponents)
 			actor["energy"] = minf(100.0, float(actor["energy"]) + 25.0)
-			if ultimate_ready(actor) and (auto_skill or not player_side):
-				_cast(actor, group, opponents)
+			if ultimate_ready(actor):
+				if not player_side and actor.enemy_kind == "boss" and not boss_move.is_empty():
+					casting_boss = actor
+					cast_deadline = clock + float(boss_move.seconds)
+					actor.energy = 0.0
+				elif not player_side or (auto_skill and casting_boss.is_empty()):
+					_cast(actor, group, opponents)
 
 func ultimate_ready(actor:Dictionary) -> bool:
 	if actor.hp<=0 or actor.states.has("stun"): return false
 	if actor.kit.is_empty(): return actor.energy>=100
 	return actor.energy>=Techniques.BOOK.data[actor.kit[2]].mana_cost and clock>=actor.ult_ready_at
 
-func cast_ready() -> void:
-	if not active:
+func _update_boss_cast() -> void:
+	if casting_boss.is_empty(): return
+	if casting_boss.hp <= 0:
+		casting_boss = {}
+	elif clock >= cast_deadline:
+		var boss := casting_boss
+		casting_boss = {}
+		boss.cooldown = boss.pace
+		for ally in allies:
+			if ally.hp > 0:
+				_damage(boss, ally, boss.atk * boss_move.multiplier * Techniques.BALANCE.data.battle_force_scale, true)
+		_flash(boss.pos,boss.pos,boss.color,boss_move.name,.8)
+
+func combat_target(actor: Dictionary, opponents: Array[Dictionary]) -> Dictionary:
+	if actor.side == 0 and focus_target.get("hp",0) > 0:
+		return focus_target
+	return _nearest(actor.pos, opponents)
+
+func _gui_input(event: InputEvent) -> void:
+	if not active or size.x <= 0 or size.y <= 0: return
+	if event is InputEventMouseButton:
+		if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed: return
+	elif event is InputEventScreenTouch:
+		if not event.pressed: return
+	else: return
+	var point: Vector2 = field_transform().affine_inverse() * event.position
+	var closest := 42.0
+	focus_target = {}
+	for enemy in enemies:
+		var at: Vector2 = enemy.pos + Vector2(enemy.lunge_x,-15)
+		var distance := point.distance_to(at)
+		if enemy.hp > 0 and distance < closest:
+			closest = distance
+			focus_target = enemy
+	queue_redraw()
+	accept_event()
+
+func cast_ready(manual := true) -> void:
+	if not active or (not manual and not casting_boss.is_empty()):
 		return
+	if manual and not casting_boss.is_empty() and allies.any(ultimate_ready):
+		focus_target = casting_boss
+		_flash(casting_boss.pos,casting_boss.pos,Color("#ffe391"),"Đã ngắt chiêu",1.2)
+		status = "Đã ngắt " + str(boss_move.name)
+		casting_boss.cooldown = casting_boss.pace
+		casting_boss = {}
 	for actor in allies:
 		if ultimate_ready(actor):
 			_cast(actor, allies, enemies)
@@ -276,7 +325,7 @@ func _nearest(pos: Vector2, group: Array[Dictionary]) -> Dictionary:
 	return best
 
 func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Dictionary]) -> void:
-	var target := _nearest(actor["pos"], opponents)
+	var target := combat_target(actor, opponents)
 	if target.is_empty():
 		return
 	if actor.kit.is_empty(): actor.energy=0
@@ -321,7 +370,7 @@ func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Diction
 	else:
 		if job == "Rogue":
 			for enemy in opponents:
-				if enemy["hp"] > 0 and enemy["hp"] < target["hp"]:
+				if focus_target.get("hp",0) <= 0 and enemy["hp"] > 0 and enemy["hp"] < target["hp"]:
 					target = enemy
 			actor["pos"] = Vector2(target["pos"]) + Vector2(-29, 0)
 		_damage(actor, target, force, true)
@@ -487,6 +536,14 @@ func _draw() -> void:
 	if not cutin.is_empty():
 		_draw_cutin(font)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
+	if not casting_boss.is_empty():
+		var remaining := maxf(0,cast_deadline-clock)
+		var width := minf(size.x, 248)
+		var left := size.x-width
+		var top := 48.0 if size.x < 600 else 0.0
+		draw_rect(Rect2(left,top,width,28),Color("#41212cef"))
+		draw_rect(Rect2(left,top+25,width*clampf(remaining/float(boss_move.seconds),0,1),3),Color("#ffab77"))
+		draw_string(font,Vector2(left+6,top+18),"%s · %.1f" % [boss_move.name,remaining],HORIZONTAL_ALIGNMENT_CENTER,width-12,14,Color("#fff0c8"))
 	var stamp:="%s · %02ds" % [status,floori(played_seconds)]
 	var width:=minf(size.x,font.get_string_size(stamp,HORIZONTAL_ALIGNMENT_LEFT,-1,13).x+16)
 	draw_rect(Rect2(0,size.y-22,width,22),Color("#132632dc"))
@@ -518,6 +575,8 @@ func _draw_actor(actor: Dictionary, font: Font) -> void:
 	var radius := 19.0 if is_boss else (15.0 if actor["gender"] == "Nữ" else 16.0)
 	var draw_pos := pos + Vector2(float(actor["lunge_x"]), 0)
 	draw_circle(draw_pos + Vector2(0, 7), radius + 4, Color("#080d17"), true, -1.0, true)
+	if active and is_same(actor,focus_target):
+		draw_arc(draw_pos+Vector2(0,3),radius+8,0,TAU,40,Color("#ffe28d"),2.5,true)
 	if actor["shield"] > 0.0 or actor["tier"] > 1:
 		draw_arc(draw_pos, radius + 4 + actor["tier"], 0, TAU, 24, tint.darkened(0.15), 1.5, true)
 

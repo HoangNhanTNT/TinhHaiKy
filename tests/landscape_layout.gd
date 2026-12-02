@@ -60,6 +60,18 @@ func run():
 		bounds(main,"campaign")
 		verify(root.get_visible_rect().encloses(main.cast_button.get_global_rect()),"ultimate on screen")
 		verify(main.current_tab=="battle" and not main.nav.visible,"immersive combat")
+		if dims.x == 667:
+			main.battle.begin(main.profile.party(),1,false,-1,"voyage_elite")
+			main.battle.auto_skill = true
+			while main.battle.active and main.battle.casting_boss.is_empty():
+				main.battle._process(.05)
+			verify(main.battle.active,"boss channel starts in auto")
+			if main.battle.active:
+				main.battle.allies[0].energy = 100
+				main._process(0)
+				verify(main.cast_button.accessibility_name == "Ngắt chiêu" and not main.cast_button.disabled,"auto exposes interrupt button")
+				main.cast_button.pressed.emit()
+				verify(main.battle.casting_boss.is_empty(),"HUD interrupts boss while auto is on")
 		if dims.x==844 and "--frames" in OS.get_cmdline_user_args():
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-landscape-hud.png"))

@@ -174,6 +174,10 @@ func select(i: int) -> void:
 	W.label(notes,"Đội %d LC · ×%.2f" % [profile.formations.power(slots),profile.formations.power_factor(slots)],14,W.GOLD)
 	if section == "voyages":
 		var hero: Dictionary = profile.data.hero
+		var encounter_stage: Dictionary = Routes.encounter(p.kind, p.level).stage
+		W.label(notes,"Địch %d LC" % Routes.encounter_power(hero,encounter_stage),14,Color("#ffad91"))
+		if encounter_stage.has("boss_cast"):
+			W.label(notes,"Giữ tuyệt kỹ để ngắt " + str(encounter_stage.boss_cast.name),13,W.SOFT)
 		W.label(notes, "Chủ tướng  " + Routes.badge(Routes.enemy_rating(hero,0)),14)
 		var maximum := 3 if p.kind == "voyage_elite" else 1
 		W.label(notes,"Địch  %s  →  %s" % [Routes.badge(Routes.enemy_rating(hero,1 if maximum==3 else 0)), Routes.badge(Routes.enemy_rating(hero,maximum))],14)
