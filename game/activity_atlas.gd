@@ -3,8 +3,8 @@ extends Control
 const W = preload("res://game/guild/widgets.gd")
 const Rim = preload("res://game/relic_frame.gd")
 const Routes = preload("res://game/sea_routes.gd")
-const ICONS = preload("res://art/guild/harbor-emblems.webp")
-const SECTIONS = [["routes","Hải trình"],["voyages","Hải vực"],["tower","Tháp"],["dungeons","Phó bản"]]
+const ICONS = preload("res://art/dungeon/emblems.svg")
+const SECTIONS = [["routes","Hầm ngục"],["voyages","Di tích"],["tower","Tháp"],["dungeons","Phó bản"]]
 const SIX = [Vector2(.14,.68),Vector2(.40,.53),Vector2(.66,.72),Vector2(.86,.48),Vector2(.60,.26),Vector2(.28,.22)]
 const THREE = [Vector2(.18,.65),Vector2(.46,.4),Vector2(.79,.57)]
 var host
@@ -42,14 +42,14 @@ func setup(game) -> void:
 			region = sea.name
 			for stage in sea.stages: add_location(stage.kind,stage.level,stage.name)
 		"routes":
-			art = preload("res://art/arenas/tide-chart.webp")
+			art = preload("res://art/dungeon/citadel-map.webp")
 			region = profile.MAPS.chapters[host.map_chapter].name
 			for i in 6:
 				var kind: String = ["normal","normal","normal","elite","elite","shrine"][i]
 				var level: int = host.map_chapter*3+i+1 if i<3 else (host.map_chapter*2+i-2 if i<5 else host.map_chapter+1)
-				add_location(kind,level,profile.map_item(kind,level))
+				add_location(kind,level,["Tiền sảnh","Hành lang","Gian tế lễ","Phòng hộ vệ","Phòng thủ lĩnh","Điện thờ"][i])
 		"tower":
-			art = preload("res://art/arenas/night-observatory.webp")
+			art = preload("res://art/dungeon/hollow-throne.webp")
 			region = "Tháp Bóng Tối"
 			var floor_no := mini(500, int(profile.data.get("tower_cleared",0))+1)
 			var start := clampi(floor_no-1,1,498)
@@ -65,7 +65,7 @@ func setup(game) -> void:
 	if section == "routes": selection = clampi(int(profile.data.stage)-host.map_chapter*3-1,0,2)
 	add_child(header)
 	header.add_theme_constant_override("separation",9)
-	host._button(header,"‹ Cảng",host._show_tab.bind("harbor"))
+	host._button(header,"‹ Đại sảnh",host._show_tab.bind("harbor"))
 	title.text = region
 	title.size_flags_horizontal = SIZE_EXPAND_FILL
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -266,7 +266,7 @@ func _draw() -> void:
 	var crop := size/maxf(size.x/src.x,size.y/src.y)
 	draw_texture_rect_region(art,Rect2(Vector2.ZERO,size),Rect2((src-crop)*.5,crop))
 	if section == "voyages" and chart.has_area():
-		draw_texture_rect_region(art,chart,Rect2(Vector2.ZERO,src*Vector2(.70,1)))
+		draw_texture_rect_region(art,chart,Rect2(Vector2.ZERO,src))
 		draw_rect(chart,Color("#d2b07d"),false,1)
 	for band in [Rect2(0,0,size.x,74),Rect2(0,size.y-62,size.x,62)]:
 		var dark := Color("#101827e8")

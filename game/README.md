@@ -1,6 +1,8 @@
-# Chú thích Prototype Godot 4.7 — Tinh Hải Ký
+# Chú thích Prototype Godot 4.7 — Hắc Ấn Mê Cung
 
-Thư mục `game/` chứa **bản prototype chơi được hoàn toàn offline** của game **Tinh Hải Ký**, được xây dựng bằng Godot 4.7 (GL Compatibility) và lập trình giao diện thuần bằng mã GDScript.
+Thư mục `game/` chứa **bản prototype chơi được hoàn toàn offline** của game **Hắc Ấn Mê Cung**, được xây dựng bằng Godot 4.7 (GL Compatibility) và lập trình giao diện thuần bằng mã GDScript.
+
+Từ **Đại Sảnh Tro**, chọn **Vào hầm** để tiếp tục chiến dịch hoặc **Bản đồ → Di tích** để thách đấu trong Lăng Vua Rỗng. **Sổ khắc ấn** ghi lại nguồn gốc phong ấn, các thế lực và sáu nghề khởi đầu. Trên máy tính, game tiếp tục dùng hồ sơ Tinh Hải Ký khi tìm thấy tiến độ cũ.
 
 ---
 
@@ -8,7 +10,7 @@ Thư mục `game/` chứa **bản prototype chơi được hoàn toàn offline**
 
 | File | Vai trò |
 | --- | --- |
-| [`../project.godot`](../project.godot) | Khai báo tên game `"Tinh Hải Ký"`, scene khởi động `res://game/main.tscn`, độ phân giải `1180×740` (`stretch/mode="canvas_items"`, `aspect="expand"`), renderer `gl_compatibility`, vật lý `Jolt Physics`, và bật plugin `godot_mcp_toolkit` kèm autoload `MCPRuntimeServer`. |
+| [`../project.godot`](../project.godot) | Khai báo tên game `"Hắc Ấn Mê Cung"`, scene khởi động `res://game/main.tscn`, độ phân giải `1180×740` (`stretch/mode="canvas_items"`, `aspect="expand"`), renderer `gl_compatibility`, vật lý `Jolt Physics`, và bật plugin `godot_mcp_toolkit` kèm autoload `MCPRuntimeServer`. |
 | [`main.tscn`](main.tscn) | Scene chính chỉ gồm duy nhất một node gốc `Control` tên `TinhHaiKy` (`anchors_preset = 15`, full rect) gắn script [`main.gd`](main.gd). Toàn bộ UI con được sinh động bằng code trong `main.gd`. |
 | [`../node_2d.tscn`](../node_2d.tscn) | Scene `Node2D` trống mặc định khi tạo project, không nằm trong luồng chạy chính. |
 | [`../.mcp.json`](../.mcp.json) & `../addons/godot_mcp_toolkit/` | Cầu nối MCP (`@npgamedev/godot-mcp-server`) phục vụ điều khiển Godot Editor từ trợ lý AI, không chứa logic gameplay. |
@@ -114,7 +116,7 @@ Kế thừa `Control`, phát tín hiệu `resolved(victory: bool)` khi kết th�
   - Mỗi đơn vị còn sống tìm mục tiêu gần nhất (`_nearest`), tiến về phía mục tiêu nếu ngoài tầm đánh `reach`, ngược lại tung đòn thường mỗi `pace` giây:
     - Sát thương đòn thường: `atk * (1.0 + 0.06 * (tier - 1))`, cộng `+25` năng lượng (tối đa 100).
     - Khi tuyệt kỹ sẵn sàng, đồng minh tự thi triển nếu bật Tự động. Chạm một địch để ưu tiên mục tiêu cho di chuyển và đòn đánh trực tiếp. Chạm khoảng trống để bỏ chọn.
-    - Ở Ngai Vỏ Trăng và ải 1-5 Vịnh Triều Đen, boss báo trước đòn đánh toàn đội trong 3 giây chiến đấu. Trong khoảng này, đội giữ tuyệt kỹ kể cả khi bật Tự động. Bấm **Ngắt chiêu** khi có ít nhất một đồng minh sẵn sàng.
+    - Ở Ngai Tro Lạnh và ải 1-5 Hầm Tro Tàn, boss báo trước đòn đánh toàn đội trong 3 giây chiến đấu. Trong khoảng này, đội giữ tuyệt kỹ kể cả khi bật Tự động. Bấm **Ngắt chiêu** khi có ít nhất một đồng minh sẵn sàng.
 - **Hiệu ứng kỹ năng theo nghề & nhánh (`_cast`)**:
   - Sức mạnh cơ sở `force = atk * (1.85 + 0.38 * (tier - 1))` (nhân thêm `1.25` nếu `branch == 0` với `Swordsman`, `Fighter`, `Archer`, `Rogue`).
   - `Priest`: hồi máu đồng minh có tỷ lệ máu thấp nhất (`1.35 * force`); nhánh 0 tạo thêm khiên (`0.55 * force`, tối đa 35% máu); nhánh 1 hoặc từ bậc 3 trở lên hồi thêm cho toàn đội (`0.38 * force`).

@@ -109,7 +109,7 @@ def editor():
     from tkinter import ttk, messagebox
     book, skills = read(BOOK), read(SKILLS)
     window=tk.Tk()
-    window.title("Tinh Hải Ký · Biên tập nhân vật")
+    window.title("Hắc Ấn Mê Cung · Biên tập nhân vật")
     window.geometry("940x720")
     selected, section = tk.StringVar(), tk.StringVar(value="Hồ sơ")
     saved=[]

@@ -1,7 +1,7 @@
 {
   "torren-1": {
     "skill_id": "torren-1",
-    "name": "Trảm la bàn",
+    "name": "Trảm chìa đồng",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "torren",
@@ -50,7 +50,7 @@
   },
   "torren-2": {
     "skill_id": "torren-2",
-    "name": "Viêm vũ la bàn",
+    "name": "Viêm vũ chìa đồng",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "torren",
@@ -99,7 +99,7 @@
   },
   "torren-3": {
     "skill_id": "torren-3",
-    "name": "Phá ấn la bàn",
+    "name": "Phá ấn chìa đồng",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "torren",
@@ -148,7 +148,7 @@
   },
   "torren-4": {
     "skill_id": "torren-4",
-    "name": "Hộ ấn la bàn",
+    "name": "Hộ ấn chìa đồng",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "torren",
@@ -190,7 +190,7 @@
   },
   "van-kieu-1": {
     "skill_id": "van-kieu-1",
-    "name": "Hộ ấn la bàn",
+    "name": "Hộ ấn chìa đồng",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "van-kieu",
@@ -239,7 +239,7 @@
   },
   "van-kieu-2": {
     "skill_id": "van-kieu-2",
-    "name": "Xuyên giáp la bàn",
+    "name": "Xuyên giáp chìa đồng",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "van-kieu",
@@ -288,7 +288,7 @@
   },
   "van-kieu-3": {
     "skill_id": "van-kieu-3",
-    "name": "Dẫn mạch la bàn",
+    "name": "Dẫn mạch chìa đồng",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "van-kieu",
@@ -337,7 +337,7 @@
   },
   "van-kieu-4": {
     "skill_id": "van-kieu-4",
-    "name": "Hồi âm la bàn",
+    "name": "Hồi âm chìa đồng",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "van-kieu",
@@ -379,7 +379,7 @@
   },
   "to-hanh-1": {
     "skill_id": "to-hanh-1",
-    "name": "Khắc ấn la bàn",
+    "name": "Khắc ấn chìa đồng",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "to-hanh",
@@ -428,7 +428,7 @@
   },
   "to-hanh-2": {
     "skill_id": "to-hanh-2",
-    "name": "Xé triều la bàn",
+    "name": "Xé triều chìa đồng",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "to-hanh",
@@ -477,7 +477,7 @@
   },
   "to-hanh-3": {
     "skill_id": "to-hanh-3",
-    "name": "Chấn động la bàn",
+    "name": "Chấn động chìa đồng",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "to-hanh",
@@ -526,7 +526,7 @@
   },
   "to-hanh-4": {
     "skill_id": "to-hanh-4",
-    "name": "Tiếp lực la bàn",
+    "name": "Tiếp lực chìa đồng",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "to-hanh",
@@ -568,7 +568,7 @@
   },
   "tuong-vi-1": {
     "skill_id": "tuong-vi-1",
-    "name": "Trảm gió lộng",
+    "name": "Trảm phong ấn",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "tuong-vi",
@@ -617,7 +617,7 @@
   },
   "tuong-vi-2": {
     "skill_id": "tuong-vi-2",
-    "name": "Xuyên giáp gió lộng",
+    "name": "Xuyên giáp phong ấn",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "tuong-vi",
@@ -666,7 +666,7 @@
   },
   "tuong-vi-3": {
     "skill_id": "tuong-vi-3",
-    "name": "Dẫn mạch gió lộng",
+    "name": "Dẫn mạch phong ấn",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "tuong-vi",
@@ -715,7 +715,7 @@
   },
   "tuong-vi-4": {
     "skill_id": "tuong-vi-4",
-    "name": "Hộ ấn gió lộng",
+    "name": "Hộ ấn phong ấn",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "tuong-vi",
@@ -757,7 +757,7 @@
   },
   "bach-nghi-1": {
     "skill_id": "bach-nghi-1",
-    "name": "Hộ ấn gió lộng",
+    "name": "Hộ ấn phong ấn",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "bach-nghi",
@@ -806,7 +806,7 @@
   },
   "bach-nghi-2": {
     "skill_id": "bach-nghi-2",
-    "name": "Xé triều gió lộng",
+    "name": "Xé triều phong ấn",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "bach-nghi",
@@ -855,7 +855,7 @@
   },
   "bach-nghi-3": {
     "skill_id": "bach-nghi-3",
-    "name": "Chấn động gió lộng",
+    "name": "Chấn động phong ấn",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "bach-nghi",
@@ -904,7 +904,7 @@
   },
   "bach-nghi-4": {
     "skill_id": "bach-nghi-4",
-    "name": "Hồi âm gió lộng",
+    "name": "Hồi âm phong ấn",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "bach-nghi",
@@ -946,7 +946,7 @@
   },
   "yen-dan-1": {
     "skill_id": "yen-dan-1",
-    "name": "Khắc ấn gió lộng",
+    "name": "Khắc ấn phong ấn",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "yen-dan",
@@ -995,7 +995,7 @@
   },
   "yen-dan-2": {
     "skill_id": "yen-dan-2",
-    "name": "Áp chế gió lộng",
+    "name": "Áp chế phong ấn",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "yen-dan",
@@ -1044,7 +1044,7 @@
   },
   "yen-dan-3": {
     "skill_id": "yen-dan-3",
-    "name": "Giải giáp gió lộng",
+    "name": "Giải giáp phong ấn",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "yen-dan",
@@ -1093,7 +1093,7 @@
   },
   "yen-dan-4": {
     "skill_id": "yen-dan-4",
-    "name": "Tiếp lực gió lộng",
+    "name": "Tiếp lực phong ấn",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "yen-dan",
@@ -1135,7 +1135,7 @@
   },
   "thanh-lieu-1": {
     "skill_id": "thanh-lieu-1",
-    "name": "Trảm mai rùa",
+    "name": "Trảm hắc giáp",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "thanh-lieu",
@@ -1184,7 +1184,7 @@
   },
   "thanh-lieu-2": {
     "skill_id": "thanh-lieu-2",
-    "name": "Xé triều mai rùa",
+    "name": "Xé triều hắc giáp",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "thanh-lieu",
@@ -1233,7 +1233,7 @@
   },
   "thanh-lieu-3": {
     "skill_id": "thanh-lieu-3",
-    "name": "Chấn động mai rùa",
+    "name": "Chấn động hắc giáp",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "thanh-lieu",
@@ -1282,7 +1282,7 @@
   },
   "thanh-lieu-4": {
     "skill_id": "thanh-lieu-4",
-    "name": "Hộ ấn mai rùa",
+    "name": "Hộ ấn hắc giáp",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "thanh-lieu",
@@ -1324,7 +1324,7 @@
   },
   "hung-nham-1": {
     "skill_id": "hung-nham-1",
-    "name": "Hộ ấn mai rùa",
+    "name": "Hộ ấn hắc giáp",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "hung-nham",
@@ -1373,7 +1373,7 @@
   },
   "hung-nham-2": {
     "skill_id": "hung-nham-2",
-    "name": "Áp chế mai rùa",
+    "name": "Áp chế hắc giáp",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "hung-nham",
@@ -1422,7 +1422,7 @@
   },
   "hung-nham-3": {
     "skill_id": "hung-nham-3",
-    "name": "Giải giáp mai rùa",
+    "name": "Giải giáp hắc giáp",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "hung-nham",
@@ -1471,7 +1471,7 @@
   },
   "hung-nham-4": {
     "skill_id": "hung-nham-4",
-    "name": "Hồi âm mai rùa",
+    "name": "Hồi âm hắc giáp",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "hung-nham",
@@ -1513,7 +1513,7 @@
   },
   "chieu-minh-1": {
     "skill_id": "chieu-minh-1",
-    "name": "Khắc ấn mai rùa",
+    "name": "Khắc ấn hắc giáp",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "chieu-minh",
@@ -1562,7 +1562,7 @@
   },
   "chieu-minh-2": {
     "skill_id": "chieu-minh-2",
-    "name": "Độc tức mai rùa",
+    "name": "Độc tức hắc giáp",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "chieu-minh",
@@ -1611,7 +1611,7 @@
   },
   "chieu-minh-3": {
     "skill_id": "chieu-minh-3",
-    "name": "Trảm mai rùa",
+    "name": "Trảm hắc giáp",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "chieu-minh",
@@ -1660,7 +1660,7 @@
   },
   "chieu-minh-4": {
     "skill_id": "chieu-minh-4",
-    "name": "Tiếp lực mai rùa",
+    "name": "Tiếp lực hắc giáp",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "chieu-minh",
@@ -1702,7 +1702,7 @@
   },
   "nguyet-sa-1": {
     "skill_id": "nguyet-sa-1",
-    "name": "Trảm lưỡi sóng",
+    "name": "Trảm lưỡi liềm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "nguyet-sa",
@@ -1751,7 +1751,7 @@
   },
   "nguyet-sa-2": {
     "skill_id": "nguyet-sa-2",
-    "name": "Áp chế lưỡi sóng",
+    "name": "Áp chế lưỡi liềm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "nguyet-sa",
@@ -1800,7 +1800,7 @@
   },
   "nguyet-sa-3": {
     "skill_id": "nguyet-sa-3",
-    "name": "Giải giáp lưỡi sóng",
+    "name": "Giải giáp lưỡi liềm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "nguyet-sa",
@@ -1849,7 +1849,7 @@
   },
   "nguyet-sa-4": {
     "skill_id": "nguyet-sa-4",
-    "name": "Hộ ấn lưỡi sóng",
+    "name": "Hộ ấn lưỡi liềm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "nguyet-sa",
@@ -1891,7 +1891,7 @@
   },
   "khai-tung-1": {
     "skill_id": "khai-tung-1",
-    "name": "Hộ ấn lưỡi sóng",
+    "name": "Hộ ấn lưỡi liềm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "khai-tung",
@@ -1940,7 +1940,7 @@
   },
   "khai-tung-2": {
     "skill_id": "khai-tung-2",
-    "name": "Độc tức lưỡi sóng",
+    "name": "Độc tức lưỡi liềm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "khai-tung",
@@ -1989,7 +1989,7 @@
   },
   "khai-tung-3": {
     "skill_id": "khai-tung-3",
-    "name": "Trảm lưỡi sóng",
+    "name": "Trảm lưỡi liềm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "khai-tung",
@@ -2038,7 +2038,7 @@
   },
   "khai-tung-4": {
     "skill_id": "khai-tung-4",
-    "name": "Hồi âm lưỡi sóng",
+    "name": "Hồi âm lưỡi liềm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "khai-tung",
@@ -2080,7 +2080,7 @@
   },
   "hong-loan-1": {
     "skill_id": "hong-loan-1",
-    "name": "Khắc ấn lưỡi sóng",
+    "name": "Khắc ấn lưỡi liềm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "hong-loan",
@@ -2129,7 +2129,7 @@
   },
   "hong-loan-2": {
     "skill_id": "hong-loan-2",
-    "name": "Hãm lưu lưỡi sóng",
+    "name": "Hãm lưu lưỡi liềm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "hong-loan",
@@ -2178,7 +2178,7 @@
   },
   "hong-loan-3": {
     "skill_id": "hong-loan-3",
-    "name": "Đoạt khí lưỡi sóng",
+    "name": "Đoạt khí lưỡi liềm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "hong-loan",
@@ -2227,7 +2227,7 @@
   },
   "hong-loan-4": {
     "skill_id": "hong-loan-4",
-    "name": "Tiếp lực lưỡi sóng",
+    "name": "Tiếp lực lưỡi liềm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "hong-loan",
@@ -2269,7 +2269,7 @@
   },
   "tich-lam-1": {
     "skill_id": "tich-lam-1",
-    "name": "Trảm hải đăng",
+    "name": "Trảm đèn mộ",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "tich-lam",
@@ -2318,7 +2318,7 @@
   },
   "tich-lam-2": {
     "skill_id": "tich-lam-2",
-    "name": "Độc tức hải đăng",
+    "name": "Độc tức đèn mộ",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "tich-lam",
@@ -2367,7 +2367,7 @@
   },
   "tich-lam-3": {
     "skill_id": "tich-lam-3",
-    "name": "Trảm hải đăng",
+    "name": "Trảm đèn mộ",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "tich-lam",
@@ -2416,7 +2416,7 @@
   },
   "tich-lam-4": {
     "skill_id": "tich-lam-4",
-    "name": "Hộ ấn hải đăng",
+    "name": "Hộ ấn đèn mộ",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "tich-lam",
@@ -2458,7 +2458,7 @@
   },
   "tan-hao-1": {
     "skill_id": "tan-hao-1",
-    "name": "Hộ ấn hải đăng",
+    "name": "Hộ ấn đèn mộ",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "tan-hao",
@@ -2507,7 +2507,7 @@
   },
   "tan-hao-2": {
     "skill_id": "tan-hao-2",
-    "name": "Hãm lưu hải đăng",
+    "name": "Hãm lưu đèn mộ",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "tan-hao",
@@ -2556,7 +2556,7 @@
   },
   "tan-hao-3": {
     "skill_id": "tan-hao-3",
-    "name": "Đoạt khí hải đăng",
+    "name": "Đoạt khí đèn mộ",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "tan-hao",
@@ -2605,7 +2605,7 @@
   },
   "tan-hao-4": {
     "skill_id": "tan-hao-4",
-    "name": "Hồi âm hải đăng",
+    "name": "Hồi âm đèn mộ",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "tan-hao",
@@ -2647,7 +2647,7 @@
   },
   "tieu-dao-1": {
     "skill_id": "tieu-dao-1",
-    "name": "Khắc ấn hải đăng",
+    "name": "Khắc ấn đèn mộ",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "tieu-dao",
@@ -2696,7 +2696,7 @@
   },
   "tieu-dao-2": {
     "skill_id": "tieu-dao-2",
-    "name": "Khắc ấn hải đăng",
+    "name": "Khắc ấn đèn mộ",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "tieu-dao",
@@ -2745,7 +2745,7 @@
   },
   "tieu-dao-3": {
     "skill_id": "tieu-dao-3",
-    "name": "Xuyên giáp hải đăng",
+    "name": "Xuyên giáp đèn mộ",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "tieu-dao",
@@ -2794,7 +2794,7 @@
   },
   "tieu-dao-4": {
     "skill_id": "tieu-dao-4",
-    "name": "Tiếp lực hải đăng",
+    "name": "Tiếp lực đèn mộ",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "tieu-dao",
@@ -3403,7 +3403,7 @@
   },
   "huyen-nga-1": {
     "skill_id": "huyen-nga-1",
-    "name": "Trảm kình cốt",
+    "name": "Trảm bạch cốt",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "huyen-nga",
@@ -3452,7 +3452,7 @@
   },
   "huyen-nga-2": {
     "skill_id": "huyen-nga-2",
-    "name": "Khắc ấn kình cốt",
+    "name": "Khắc ấn bạch cốt",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "huyen-nga",
@@ -3501,7 +3501,7 @@
   },
   "huyen-nga-3": {
     "skill_id": "huyen-nga-3",
-    "name": "Xuyên giáp kình cốt",
+    "name": "Xuyên giáp bạch cốt",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "huyen-nga",
@@ -3550,7 +3550,7 @@
   },
   "huyen-nga-4": {
     "skill_id": "huyen-nga-4",
-    "name": "Hộ ấn kình cốt",
+    "name": "Hộ ấn bạch cốt",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "huyen-nga",
@@ -3592,7 +3592,7 @@
   },
   "lac-vien-1": {
     "skill_id": "lac-vien-1",
-    "name": "Hộ ấn kình cốt",
+    "name": "Hộ ấn bạch cốt",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "lac-vien",
@@ -3641,7 +3641,7 @@
   },
   "lac-vien-2": {
     "skill_id": "lac-vien-2",
-    "name": "Viêm vũ kình cốt",
+    "name": "Viêm vũ bạch cốt",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "lac-vien",
@@ -3690,7 +3690,7 @@
   },
   "lac-vien-3": {
     "skill_id": "lac-vien-3",
-    "name": "Phá ấn kình cốt",
+    "name": "Phá ấn bạch cốt",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "lac-vien",
@@ -3739,7 +3739,7 @@
   },
   "lac-vien-4": {
     "skill_id": "lac-vien-4",
-    "name": "Hồi âm kình cốt",
+    "name": "Hồi âm bạch cốt",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "lac-vien",
@@ -3781,7 +3781,7 @@
   },
   "thanh-suong-1": {
     "skill_id": "thanh-suong-1",
-    "name": "Khắc ấn kình cốt",
+    "name": "Khắc ấn bạch cốt",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "thanh-suong",
@@ -3830,7 +3830,7 @@
   },
   "thanh-suong-2": {
     "skill_id": "thanh-suong-2",
-    "name": "Xuyên giáp kình cốt",
+    "name": "Xuyên giáp bạch cốt",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "thanh-suong",
@@ -3879,7 +3879,7 @@
   },
   "thanh-suong-3": {
     "skill_id": "thanh-suong-3",
-    "name": "Dẫn mạch kình cốt",
+    "name": "Dẫn mạch bạch cốt",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "thanh-suong",
@@ -3928,7 +3928,7 @@
   },
   "thanh-suong-4": {
     "skill_id": "thanh-suong-4",
-    "name": "Tiếp lực kình cốt",
+    "name": "Tiếp lực bạch cốt",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "thanh-suong",
@@ -3970,7 +3970,7 @@
   },
   "mai-dang-1": {
     "skill_id": "mai-dang-1",
-    "name": "Trảm dây neo",
+    "name": "Trảm xích sắt",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "mai-dang",
@@ -4019,7 +4019,7 @@
   },
   "mai-dang-2": {
     "skill_id": "mai-dang-2",
-    "name": "Xuyên giáp dây neo",
+    "name": "Xuyên giáp xích sắt",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "mai-dang",
@@ -4068,7 +4068,7 @@
   },
   "mai-dang-3": {
     "skill_id": "mai-dang-3",
-    "name": "Chấn động dây neo",
+    "name": "Chấn động xích sắt",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "mai-dang",
@@ -4117,7 +4117,7 @@
   },
   "mai-dang-4": {
     "skill_id": "mai-dang-4",
-    "name": "Hộ ấn dây neo",
+    "name": "Hộ ấn xích sắt",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "mai-dang",
@@ -4159,7 +4159,7 @@
   },
   "ngan-chau-1": {
     "skill_id": "ngan-chau-1",
-    "name": "Xé triều dây neo",
+    "name": "Xé triều xích sắt",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "ngan-chau",
@@ -4208,7 +4208,7 @@
   },
   "ngan-chau-2": {
     "skill_id": "ngan-chau-2",
-    "name": "Xé triều dây neo",
+    "name": "Xé triều xích sắt",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "ngan-chau",
@@ -4257,7 +4257,7 @@
   },
   "ngan-chau-3": {
     "skill_id": "ngan-chau-3",
-    "name": "Giải giáp dây neo",
+    "name": "Giải giáp xích sắt",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "ngan-chau",
@@ -4306,7 +4306,7 @@
   },
   "ngan-chau-4": {
     "skill_id": "ngan-chau-4",
-    "name": "Hồi âm dây neo",
+    "name": "Hồi âm xích sắt",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "ngan-chau",
@@ -4348,7 +4348,7 @@
   },
   "kael-1": {
     "skill_id": "kael-1",
-    "name": "Dẫn mạch dây neo",
+    "name": "Dẫn mạch xích sắt",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "kael",
@@ -4397,7 +4397,7 @@
   },
   "kael-2": {
     "skill_id": "kael-2",
-    "name": "Áp chế dây neo",
+    "name": "Áp chế xích sắt",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "kael",
@@ -4446,7 +4446,7 @@
   },
   "kael-3": {
     "skill_id": "kael-3",
-    "name": "Trảm dây neo",
+    "name": "Trảm xích sắt",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "kael",
@@ -4495,7 +4495,7 @@
   },
   "kael-4": {
     "skill_id": "kael-4",
-    "name": "Tiếp lực dây neo",
+    "name": "Tiếp lực xích sắt",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "kael",
@@ -4537,7 +4537,7 @@
   },
   "bich-sam-1": {
     "skill_id": "bich-sam-1",
-    "name": "Trảm mỏ neo",
+    "name": "Trảm búa đá",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "bich-sam",
@@ -4586,7 +4586,7 @@
   },
   "bich-sam-2": {
     "skill_id": "bich-sam-2",
-    "name": "Xé triều mỏ neo",
+    "name": "Xé triều búa đá",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "bich-sam",
@@ -4635,7 +4635,7 @@
   },
   "bich-sam-3": {
     "skill_id": "bich-sam-3",
-    "name": "Giải giáp mỏ neo",
+    "name": "Giải giáp búa đá",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "bich-sam",
@@ -4684,7 +4684,7 @@
   },
   "bich-sam-4": {
     "skill_id": "bich-sam-4",
-    "name": "Hộ ấn mỏ neo",
+    "name": "Hộ ấn búa đá",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "bich-sam",
@@ -4726,7 +4726,7 @@
   },
   "kinh-vu-1": {
     "skill_id": "kinh-vu-1",
-    "name": "Xé triều mỏ neo",
+    "name": "Xé triều búa đá",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "kinh-vu",
@@ -4775,7 +4775,7 @@
   },
   "kinh-vu-2": {
     "skill_id": "kinh-vu-2",
-    "name": "Áp chế mỏ neo",
+    "name": "Áp chế búa đá",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "kinh-vu",
@@ -4824,7 +4824,7 @@
   },
   "kinh-vu-3": {
     "skill_id": "kinh-vu-3",
-    "name": "Trảm mỏ neo",
+    "name": "Trảm búa đá",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "kinh-vu",
@@ -4873,7 +4873,7 @@
   },
   "kinh-vu-4": {
     "skill_id": "kinh-vu-4",
-    "name": "Hồi âm mỏ neo",
+    "name": "Hồi âm búa đá",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "kinh-vu",
@@ -4915,7 +4915,7 @@
   },
   "hanh-van-1": {
     "skill_id": "hanh-van-1",
-    "name": "Dẫn mạch mỏ neo",
+    "name": "Dẫn mạch búa đá",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "hanh-van",
@@ -4964,7 +4964,7 @@
   },
   "hanh-van-2": {
     "skill_id": "hanh-van-2",
-    "name": "Độc tức mỏ neo",
+    "name": "Độc tức búa đá",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "hanh-van",
@@ -5013,7 +5013,7 @@
   },
   "hanh-van-3": {
     "skill_id": "hanh-van-3",
-    "name": "Đoạt khí mỏ neo",
+    "name": "Đoạt khí búa đá",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "hanh-van",
@@ -5062,7 +5062,7 @@
   },
   "hanh-van-4": {
     "skill_id": "hanh-van-4",
-    "name": "Tiếp lực mỏ neo",
+    "name": "Tiếp lực búa đá",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "hanh-van",
@@ -6238,7 +6238,7 @@
   },
   "tinh-di-1": {
     "skill_id": "tinh-di-1",
-    "name": "Trảm hải long",
+    "name": "Trảm địa long",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "tinh-di",
@@ -6287,7 +6287,7 @@
   },
   "tinh-di-2": {
     "skill_id": "tinh-di-2",
-    "name": "Hãm lưu hải long",
+    "name": "Hãm lưu địa long",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "tinh-di",
@@ -6336,7 +6336,7 @@
   },
   "tinh-di-3": {
     "skill_id": "tinh-di-3",
-    "name": "Xuyên giáp hải long",
+    "name": "Xuyên giáp địa long",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "tinh-di",
@@ -6385,7 +6385,7 @@
   },
   "tinh-di-4": {
     "skill_id": "tinh-di-4",
-    "name": "Hộ ấn hải long",
+    "name": "Hộ ấn địa long",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "tinh-di",
@@ -6427,7 +6427,7 @@
   },
   "kieu-nham-1": {
     "skill_id": "kieu-nham-1",
-    "name": "Xé triều hải long",
+    "name": "Xé triều địa long",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "kieu-nham",
@@ -6476,7 +6476,7 @@
   },
   "kieu-nham-2": {
     "skill_id": "kieu-nham-2",
-    "name": "Khắc ấn hải long",
+    "name": "Khắc ấn địa long",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "kieu-nham",
@@ -6525,7 +6525,7 @@
   },
   "kieu-nham-3": {
     "skill_id": "kieu-nham-3",
-    "name": "Phá ấn hải long",
+    "name": "Phá ấn địa long",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "kieu-nham",
@@ -6574,7 +6574,7 @@
   },
   "kieu-nham-4": {
     "skill_id": "kieu-nham-4",
-    "name": "Hồi âm hải long",
+    "name": "Hồi âm địa long",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "kieu-nham",
@@ -6616,7 +6616,7 @@
   },
   "moc-lan-1": {
     "skill_id": "moc-lan-1",
-    "name": "Dẫn mạch hải long",
+    "name": "Dẫn mạch địa long",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "moc-lan",
@@ -6665,7 +6665,7 @@
   },
   "moc-lan-2": {
     "skill_id": "moc-lan-2",
-    "name": "Viêm vũ hải long",
+    "name": "Viêm vũ địa long",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "moc-lan",
@@ -6714,7 +6714,7 @@
   },
   "moc-lan-3": {
     "skill_id": "moc-lan-3",
-    "name": "Dẫn mạch hải long",
+    "name": "Dẫn mạch địa long",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "moc-lan",
@@ -6763,7 +6763,7 @@
   },
   "moc-lan-4": {
     "skill_id": "moc-lan-4",
-    "name": "Tiếp lực hải long",
+    "name": "Tiếp lực địa long",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "moc-lan",
@@ -11908,7 +11908,7 @@
   },
   "an-nhi-1": {
     "skill_id": "an-nhi-1",
-    "name": "Hồi âm chuông bến",
+    "name": "Hồi âm chuông ngầm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "an-nhi",
@@ -11957,7 +11957,7 @@
   },
   "an-nhi-2": {
     "skill_id": "an-nhi-2",
-    "name": "Hồi âm chuông bến",
+    "name": "Hồi âm chuông ngầm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "an-nhi",
@@ -12006,7 +12006,7 @@
   },
   "an-nhi-3": {
     "skill_id": "an-nhi-3",
-    "name": "Hộ ấn chuông bến",
+    "name": "Hộ ấn chuông ngầm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "an-nhi",
@@ -12055,7 +12055,7 @@
   },
   "an-nhi-4": {
     "skill_id": "an-nhi-4",
-    "name": "Hộ ấn chuông bến",
+    "name": "Hộ ấn chuông ngầm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "an-nhi",
@@ -12097,7 +12097,7 @@
   },
   "truc-cam-1": {
     "skill_id": "truc-cam-1",
-    "name": "Hộ ấn chuông bến",
+    "name": "Hộ ấn chuông ngầm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "truc-cam",
@@ -12146,7 +12146,7 @@
   },
   "truc-cam-2": {
     "skill_id": "truc-cam-2",
-    "name": "Tịnh hóa chuông bến",
+    "name": "Tịnh hóa chuông ngầm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "truc-cam",
@@ -12195,7 +12195,7 @@
   },
   "truc-cam-3": {
     "skill_id": "truc-cam-3",
-    "name": "Hồi âm chuông bến",
+    "name": "Hồi âm chuông ngầm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "truc-cam",
@@ -12244,7 +12244,7 @@
   },
   "truc-cam-4": {
     "skill_id": "truc-cam-4",
-    "name": "Hồi âm chuông bến",
+    "name": "Hồi âm chuông ngầm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "truc-cam",
@@ -12286,7 +12286,7 @@
   },
   "sen-hong-1": {
     "skill_id": "sen-hong-1",
-    "name": "Tịnh hóa chuông bến",
+    "name": "Tịnh hóa chuông ngầm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "sen-hong",
@@ -12335,7 +12335,7 @@
   },
   "sen-hong-2": {
     "skill_id": "sen-hong-2",
-    "name": "Hộ ấn chuông bến",
+    "name": "Hộ ấn chuông ngầm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "sen-hong",
@@ -12384,7 +12384,7 @@
   },
   "sen-hong-3": {
     "skill_id": "sen-hong-3",
-    "name": "Tốc hành chuông bến",
+    "name": "Tốc hành chuông ngầm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "sen-hong",
@@ -12433,7 +12433,7 @@
   },
   "sen-hong-4": {
     "skill_id": "sen-hong-4",
-    "name": "Tiếp lực chuông bến",
+    "name": "Tiếp lực chuông ngầm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "sen-hong",
@@ -13609,7 +13609,7 @@
   },
   "lyra-1": {
     "skill_id": "lyra-1",
-    "name": "Hồi âm san hô",
+    "name": "Hồi âm thạch anh",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "lyra",
@@ -13658,7 +13658,7 @@
   },
   "lyra-2": {
     "skill_id": "lyra-2",
-    "name": "Hồi âm san hô",
+    "name": "Hồi âm thạch anh",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "lyra",
@@ -13707,7 +13707,7 @@
   },
   "lyra-3": {
     "skill_id": "lyra-3",
-    "name": "Hộ ấn san hô",
+    "name": "Hộ ấn thạch anh",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "lyra",
@@ -13756,7 +13756,7 @@
   },
   "lyra-4": {
     "skill_id": "lyra-4",
-    "name": "Hộ ấn san hô",
+    "name": "Hộ ấn thạch anh",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "lyra",
@@ -13798,7 +13798,7 @@
   },
   "thien-an-1": {
     "skill_id": "thien-an-1",
-    "name": "Hộ ấn san hô",
+    "name": "Hộ ấn thạch anh",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "thien-an",
@@ -13847,7 +13847,7 @@
   },
   "thien-an-2": {
     "skill_id": "thien-an-2",
-    "name": "Tịnh hóa san hô",
+    "name": "Tịnh hóa thạch anh",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "thien-an",
@@ -13896,7 +13896,7 @@
   },
   "thien-an-3": {
     "skill_id": "thien-an-3",
-    "name": "Hồi âm san hô",
+    "name": "Hồi âm thạch anh",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "thien-an",
@@ -13945,7 +13945,7 @@
   },
   "thien-an-4": {
     "skill_id": "thien-an-4",
-    "name": "Hồi âm san hô",
+    "name": "Hồi âm thạch anh",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "thien-an",
@@ -13987,7 +13987,7 @@
   },
   "hanh-nguyen-1": {
     "skill_id": "hanh-nguyen-1",
-    "name": "Tịnh hóa san hô",
+    "name": "Tịnh hóa thạch anh",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "hanh-nguyen",
@@ -14036,7 +14036,7 @@
   },
   "hanh-nguyen-2": {
     "skill_id": "hanh-nguyen-2",
-    "name": "Hộ ấn san hô",
+    "name": "Hộ ấn thạch anh",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "hanh-nguyen",
@@ -14085,7 +14085,7 @@
   },
   "hanh-nguyen-3": {
     "skill_id": "hanh-nguyen-3",
-    "name": "Tốc hành san hô",
+    "name": "Tốc hành thạch anh",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "hanh-nguyen",
@@ -14134,7 +14134,7 @@
   },
   "hanh-nguyen-4": {
     "skill_id": "hanh-nguyen-4",
-    "name": "Tiếp lực san hô",
+    "name": "Tiếp lực thạch anh",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "hanh-nguyen",
@@ -17011,7 +17011,7 @@
   },
   "mien-du-1": {
     "skill_id": "mien-du-1",
-    "name": "Trảm chim biển",
+    "name": "Trảm quạ đêm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "mien-du",
@@ -17060,7 +17060,7 @@
   },
   "mien-du-2": {
     "skill_id": "mien-du-2",
-    "name": "Khắc ấn chim biển",
+    "name": "Khắc ấn quạ đêm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "mien-du",
@@ -17109,7 +17109,7 @@
   },
   "mien-du-3": {
     "skill_id": "mien-du-3",
-    "name": "Giải giáp chim biển",
+    "name": "Giải giáp quạ đêm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "mien-du",
@@ -17158,7 +17158,7 @@
   },
   "mien-du-4": {
     "skill_id": "mien-du-4",
-    "name": "Hộ ấn chim biển",
+    "name": "Hộ ấn quạ đêm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "mien-du",
@@ -17200,7 +17200,7 @@
   },
   "khai-binh-1": {
     "skill_id": "khai-binh-1",
-    "name": "Khắc ấn chim biển",
+    "name": "Khắc ấn quạ đêm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "khai-binh",
@@ -17249,7 +17249,7 @@
   },
   "khai-binh-2": {
     "skill_id": "khai-binh-2",
-    "name": "Viêm vũ chim biển",
+    "name": "Viêm vũ quạ đêm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "khai-binh",
@@ -17298,7 +17298,7 @@
   },
   "khai-binh-3": {
     "skill_id": "khai-binh-3",
-    "name": "Trảm chim biển",
+    "name": "Trảm quạ đêm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "khai-binh",
@@ -17347,7 +17347,7 @@
   },
   "khai-binh-4": {
     "skill_id": "khai-binh-4",
-    "name": "Hồi âm chim biển",
+    "name": "Hồi âm quạ đêm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "khai-binh",
@@ -17389,7 +17389,7 @@
   },
   "tung-lan-1": {
     "skill_id": "tung-lan-1",
-    "name": "Hãm lưu chim biển",
+    "name": "Hãm lưu quạ đêm",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "tung-lan",
@@ -17438,7 +17438,7 @@
   },
   "tung-lan-2": {
     "skill_id": "tung-lan-2",
-    "name": "Xuyên giáp chim biển",
+    "name": "Xuyên giáp quạ đêm",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "tung-lan",
@@ -17487,7 +17487,7 @@
   },
   "tung-lan-3": {
     "skill_id": "tung-lan-3",
-    "name": "Đoạt khí chim biển",
+    "name": "Đoạt khí quạ đêm",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "tung-lan",
@@ -17536,7 +17536,7 @@
   },
   "tung-lan-4": {
     "skill_id": "tung-lan-4",
-    "name": "Tiếp lực chim biển",
+    "name": "Tiếp lực quạ đêm",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "tung-lan",
@@ -17578,7 +17578,7 @@
   },
   "hai-duong-1": {
     "skill_id": "hai-duong-1",
-    "name": "Trảm cung triều",
+    "name": "Trảm cung sừng",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "hai-duong",
@@ -17627,7 +17627,7 @@
   },
   "hai-duong-2": {
     "skill_id": "hai-duong-2",
-    "name": "Viêm vũ cung triều",
+    "name": "Viêm vũ cung sừng",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "hai-duong",
@@ -17676,7 +17676,7 @@
   },
   "hai-duong-3": {
     "skill_id": "hai-duong-3",
-    "name": "Trảm cung triều",
+    "name": "Trảm cung sừng",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "hai-duong",
@@ -17725,7 +17725,7 @@
   },
   "hai-duong-4": {
     "skill_id": "hai-duong-4",
-    "name": "Hộ ấn cung triều",
+    "name": "Hộ ấn cung sừng",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "hai-duong",
@@ -17767,7 +17767,7 @@
   },
   "liem-son-1": {
     "skill_id": "liem-son-1",
-    "name": "Khắc ấn cung triều",
+    "name": "Khắc ấn cung sừng",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "liem-son",
@@ -17816,7 +17816,7 @@
   },
   "liem-son-2": {
     "skill_id": "liem-son-2",
-    "name": "Xuyên giáp cung triều",
+    "name": "Xuyên giáp cung sừng",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "liem-son",
@@ -17865,7 +17865,7 @@
   },
   "liem-son-3": {
     "skill_id": "liem-son-3",
-    "name": "Đoạt khí cung triều",
+    "name": "Đoạt khí cung sừng",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "liem-son",
@@ -17914,7 +17914,7 @@
   },
   "liem-son-4": {
     "skill_id": "liem-son-4",
-    "name": "Hồi âm cung triều",
+    "name": "Hồi âm cung sừng",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "liem-son",
@@ -17956,7 +17956,7 @@
   },
   "thi-nhan-1": {
     "skill_id": "thi-nhan-1",
-    "name": "Hãm lưu cung triều",
+    "name": "Hãm lưu cung sừng",
     "skill_slot": 1,
     "skill_type": "Basic",
     "owner_character_id": "thi-nhan",
@@ -18005,7 +18005,7 @@
   },
   "thi-nhan-2": {
     "skill_id": "thi-nhan-2",
-    "name": "Xé triều cung triều",
+    "name": "Xé triều cung sừng",
     "skill_slot": 2,
     "skill_type": "Active",
     "owner_character_id": "thi-nhan",
@@ -18054,7 +18054,7 @@
   },
   "thi-nhan-3": {
     "skill_id": "thi-nhan-3",
-    "name": "Xuyên giáp cung triều",
+    "name": "Xuyên giáp cung sừng",
     "skill_slot": 3,
     "skill_type": "Ultimate",
     "owner_character_id": "thi-nhan",
@@ -18103,7 +18103,7 @@
   },
   "thi-nhan-4": {
     "skill_id": "thi-nhan-4",
-    "name": "Tiếp lực cung triều",
+    "name": "Tiếp lực cung sừng",
     "skill_slot": 4,
     "skill_type": "Reaction",
     "owner_character_id": "thi-nhan",

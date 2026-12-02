@@ -20,7 +20,7 @@ func setup(screen, selected: String, tab: String) -> void:
 	identity.add_theme_stylebox_override("panel",W.frame(W.PANEL.lerp(color,.07),color,10))
 	add_child(identity)
 	var backdrop:=TextureRect.new()
-	backdrop.texture=preload("res://art/arenas/beacon-dock.webp")
+	backdrop.texture=preload("res://art/dungeon/ash-hall.webp")
 	backdrop.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.modulate=Color(.6,.66,.72,.35)

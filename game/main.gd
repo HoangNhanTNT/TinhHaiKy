@@ -22,7 +22,7 @@ const Frame=preload("res://game/mobile_frame.gd")
 
 const INK := Color("#e8edf5")
 const MUTED := Color("#9daec5")
-const TEAL := Color("#86e0d1")
+const TEAL := Color("#dcb5f5")
 const GOLD := Color("#f5cc83")
 
 var profile := Progress.new()
@@ -49,7 +49,7 @@ var save_timer := 0.0
 var message := ""
 
 func _ready() -> void:
-	get_window().title="Tinh Hải Ký"
+	get_window().title=ProjectSettings.get_setting("application/config/name")
 	theme = _theme()
 	if profile.load_profile():
 		var reward := profile.claim_offline()
@@ -98,7 +98,7 @@ func _build_shell() -> void:
 		remove_child(child)
 		child.queue_free()
 	var backdrop := TextureRect.new()
-	backdrop.texture = load("res://art/arenas/meridian-harbor.webp")
+	backdrop.texture = load("res://art/dungeon/ash-hall.webp")
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	backdrop.modulate = Color(.46, .53, .58)
@@ -123,7 +123,7 @@ func _build_creator() -> void:
 	var inset := page.get_parent() as MarginContainer
 	Frame.pad(inset,8)
 	page.add_theme_constant_override("separation", 8)
-	_label(page, "TINH HẢI KÝ", 16, TEAL)
+	_label(page, "HẮC ẤN MÊ CUNG", 16, GOLD)
 	_label(page, "Tạo nhân vật", 30)
 	var scroll := ScrollContainer.new()
 	scroll.name = "CreatorScroll"
@@ -167,7 +167,7 @@ func _build_creator() -> void:
 	paths.text = "%s  /  %s" % [techniques[0][0], techniques[1][0]]
 	var error := _label(form, "", 14, Color("#ff99a5"))
 	error.hide()
-	var start := _button(page, "Bắt đầu viễn chinh", func() -> void:
+	var start := _button(page, "Bước vào mê cung", func() -> void:
 		var player_name := hero_name.text.strip_edges()
 		if player_name.is_empty():
 			error.show()
@@ -267,7 +267,7 @@ func _build_game() -> void:
 	nav=HBoxContainer.new()
 	page.add_child(nav)
 	var destinations:=[_show_tab.bind("harbor"),_open_activities,_open_guild.bind("","list"),_open_guild.bind("","formation"),_open_guild]
-	var names:=["Bến cảng","Hải đồ","Đồng đội","Đội hình","Công hội"]
+	var names:=["Đại sảnh","Bản đồ","Đồng đội","Đội hình","Công hội"]
 	for i in names.size():
 		var btn:=_button(nav,names[i],destinations[i])
 		var motifs:=[HeroArt.skill_icon("Swordsman",false),preload("res://art/skills/orin-ult.png"),Catalog.portrait("lyra"),Catalog.portrait("kael"),preload("res://art/skills/lyra-skill.png")]
@@ -344,7 +344,7 @@ func _build_battle() -> void:
 	var command:=HBoxContainer.new()
 	battle.add_child(command)
 	command.position=Vector2(6,4)
-	_button(command,"‹ Cảng",_show_tab.bind("harbor"))
+	_button(command,"‹ Đại sảnh",_show_tab.bind("harbor"))
 	battle_title=_label(command,"",16,GOLD)
 	Rim.heading(battle_title)
 	battle_title.autowrap_mode=TextServer.AUTOWRAP_OFF
@@ -442,6 +442,14 @@ func _show_tab(tab: String) -> void:
 			_avatar(card,HeroArt.starter_texture(profile.data.hero.job,profile.data.hero.gender),130)
 			_label(card,hero_summary.text,18,GOLD)
 			_label(card,"Thưởng AFK tích lũy tối đa 8 giờ theo ải cao nhất đã vượt.",15,MUTED)
+			_button(card,"Đọc Sổ khắc ấn",_show_tab.bind("lore"))
+		"lore":
+			var book := _panel(content)
+			_label(book,"Sổ khắc ấn",26,GOLD)
+			for entry in preload("res://data/party/dungeon_lore.json").data:
+				_label(book,entry.title,19,TEAL)
+				_label(book,entry.body,16)
+			_button(book,"Về Đại Sảnh Tro",_show_tab.bind("harbor"))
 		"jobs": _build_jobs()
 		"activities": _build_activities()
 	_refresh()
@@ -551,7 +559,7 @@ func _refresh() -> void:
 	if is_instance_valid(harbor) and harbor.visible: harbor.refresh_power()
 	resources.text = "Vàng %d · NL %d · Thể lực %d/%d" % [data.gold,data.materials,data.stamina,profile.MAPS.stamina_cap]
 	resources.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	battle_title.text = "Ải %02d  ·  Vịnh Triều Đen" % battle.stage
+	battle_title.text = "Ải %02d  ·  Hầm Tro Tàn" % battle.stage
 	if activity_kind in ["voyage", "voyage_elite"]:
 		var route := Progress.Routes.encounter(activity_kind, activity_level)
 		battle_title.text = "%s · %s" % [ACT_NAMES[activity_kind], route.stage.name]
@@ -680,7 +688,7 @@ func _theme() -> Theme:
 	result.set_stylebox("focus", "LineEdit", _style(Color("#111c2b"), TEAL, 8))
 	return result
 
-const ACT_NAMES={"voyage":"Thường","voyage_elite":"Tinh anh","normal":"Hải trình thường","shrine":"Điện thờ","tower":"Tháp Bóng Tối","archive":"Thư viện thủy triều","elite":"Hải trình tinh anh","forge":"Điện truyền thừa","vault":"Kho vàng hải tặc"}
+const ACT_NAMES={"voyage":"Thường","voyage_elite":"Tinh anh","normal":"Hầm thường","shrine":"Điện thờ","tower":"Tháp Bóng Tối","archive":"Thư viện Cấm","elite":"Hầm tinh anh","forge":"Điện truyền thừa","vault":"Kho vàng Cổ Vương"}
 
 func loot_label(r:Dictionary) -> String:
 	var pieces:=PackedStringArray()

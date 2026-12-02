@@ -23,8 +23,16 @@
   },
   "chapters": [
     {
-      "name": "Bãi Vỏ Ốc",
+      "name": "Cửa Đá Trắng",
       "items": [
+        "Mảnh Đá Trắng",
+        "Sợi Đá Trắng",
+        "Bột Đá Trắng",
+        "Lõi Đá Trắng",
+        "Ấn Đá Trắng",
+        "Thánh tích Đá Trắng"
+      ],
+      "legacy_items": [
         "Mảnh Ốc Trắng",
         "Sợi Ốc Trắng",
         "Bột Ốc Trắng",
@@ -34,8 +42,16 @@
       ]
     },
     {
-      "name": "Rừng Rong",
+      "name": "Vườn Rễ Ngầm",
       "items": [
+        "Mảnh Rễ Biếc",
+        "Sợi Rễ Biếc",
+        "Bột Rễ Biếc",
+        "Lõi Rễ Biếc",
+        "Ấn Rễ Biếc",
+        "Thánh tích Rễ Biếc"
+      ],
+      "legacy_items": [
         "Mảnh Rong Biếc",
         "Sợi Rong Biếc",
         "Bột Rong Biếc",
@@ -45,8 +61,16 @@
       ]
     },
     {
-      "name": "Đầm Ngọc",
+      "name": "Giếng Ngọc",
       "items": [
+        "Mảnh Ngọc Giếng",
+        "Sợi Ngọc Giếng",
+        "Bột Ngọc Giếng",
+        "Lõi Ngọc Giếng",
+        "Ấn Ngọc Giếng",
+        "Thánh tích Ngọc Giếng"
+      ],
+      "legacy_items": [
         "Mảnh Ngọc Đầm",
         "Sợi Ngọc Đầm",
         "Bột Ngọc Đầm",
@@ -56,8 +80,16 @@
       ]
     },
     {
-      "name": "Ghềnh Lam",
+      "name": "Hầm Đá Lam",
       "items": [
+        "Mảnh Đá Lam",
+        "Sợi Đá Lam",
+        "Bột Đá Lam",
+        "Lõi Đá Lam",
+        "Ấn Đá Lam",
+        "Thánh tích Đá Lam"
+      ],
+      "legacy_items": [
         "Mảnh Sóng Lam",
         "Sợi Sóng Lam",
         "Bột Sóng Lam",
@@ -78,7 +110,7 @@
       ]
     },
     {
-      "name": "Cảng Hổ Phách",
+      "name": "Hầm Hổ Phách",
       "items": [
         "Mảnh Hổ Phách",
         "Sợi Hổ Phách",
@@ -89,7 +121,7 @@
       ]
     },
     {
-      "name": "Đảo Chuông",
+      "name": "Tháp Chuông Câm",
       "items": [
         "Mảnh Ngân Chung",
         "Sợi Ngân Chung",
@@ -100,7 +132,7 @@
       ]
     },
     {
-      "name": "Vịnh Bình Minh",
+      "name": "Điện Rạng Đông",
       "items": [
         "Mảnh Bình Minh",
         "Sợi Bình Minh",
@@ -111,7 +143,7 @@
       ]
     },
     {
-      "name": "Đỉnh Gió",
+      "name": "Hành Lang Gió",
       "items": [
         "Mảnh Phong Linh",
         "Sợi Phong Linh",
@@ -133,8 +165,16 @@
       ]
     },
     {
-      "name": "Rạn Lửa",
+      "name": "Lò Tàn Lửa",
       "items": [
+        "Mảnh Hỏa Tinh",
+        "Sợi Hỏa Tinh",
+        "Bột Hỏa Tinh",
+        "Lõi Hỏa Tinh",
+        "Ấn Hỏa Tinh",
+        "Thánh tích Hỏa Tinh"
+      ],
+      "legacy_items": [
         "Mảnh Hỏa San Hô",
         "Sợi Hỏa San Hô",
         "Bột Hỏa San Hô",
@@ -155,7 +195,7 @@
       ]
     },
     {
-      "name": "Đảo Hỏa Hồ",
+      "name": "Mộ Hỏa Hồ",
       "items": [
         "Mảnh Hỏa Hồ",
         "Sợi Hỏa Hồ",
@@ -199,8 +239,16 @@
       ]
     },
     {
-      "name": "Biển Sao",
+      "name": "Hầm Tinh Tú",
       "items": [
+        "Mảnh Tinh Tú",
+        "Sợi Tinh Tú",
+        "Bột Tinh Tú",
+        "Lõi Tinh Tú",
+        "Ấn Tinh Tú",
+        "Thánh tích Tinh Tú"
+      ],
+      "legacy_items": [
         "Mảnh Tinh Hải",
         "Sợi Tinh Hải",
         "Bột Tinh Hải",
@@ -232,7 +280,7 @@
       ]
     },
     {
-      "name": "Đảo Xích Long",
+      "name": "Hang Xích Long",
       "items": [
         "Mảnh Xích Long",
         "Sợi Xích Long",
@@ -254,8 +302,16 @@
       ]
     },
     {
-      "name": "Vực Hắc Triều",
+      "name": "Vực Hắc Ấn",
       "items": [
+        "Mảnh Hắc Ấn",
+        "Sợi Hắc Ấn",
+        "Bột Hắc Ấn",
+        "Lõi Hắc Ấn",
+        "Ấn Hắc Ấn",
+        "Thánh tích Hắc Ấn"
+      ],
+      "legacy_items": [
         "Mảnh Hắc Triều",
         "Sợi Hắc Triều",
         "Bột Hắc Triều",

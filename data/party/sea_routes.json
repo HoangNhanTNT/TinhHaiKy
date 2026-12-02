@@ -1,13 +1,13 @@
 [
   {
-    "name": "Rạn Vỏ Trăng",
-    "chart": "res://art/arenas/moonshell-chart.webp",
-    "arena": "res://art/arenas/moonshell-reef.webp",
-    "monsters": {"melee":"Hải tặc khiên ngọc","diver":"Đột kích san hô","ranged":"Pháo thủ thủy triều","boss":"Vua Giáp Trăng"},
+    "name": "Lăng Vua Rỗng",
+    "chart": "res://art/dungeon/citadel-map.webp",
+    "arena": "res://art/dungeon/hollow-throne.webp",
+    "monsters": {"melee":"Vệ binh xương","diver":"Sát thủ tro","ranged":"Nỏ thủ cổ mộ","boss":"Vua Rỗng"},
     "stages": [
-      {"name":"Bãi Triều Ngọc","kind":"voyage","level":1,"drop_slot":0,"enemies":["melee","ranged"]},
-      {"name":"Lối Xuyên San Hô","kind":"voyage","level":2,"drop_slot":1,"enemies":["diver","melee","ranged"]},
-      {"name":"Ngai Vỏ Trăng","boss_cast":{"name":"Sóng Nguyệt Triều","seconds":3.0,"multiplier":2.2},"kind":"voyage_elite","level":1,"drop_slot":3,"enemies":["boss","diver","ranged"]}
+      {"name":"Cổng Hài Cốt","arena":"res://art/dungeon/ash-crypt.webp","kind":"voyage","level":1,"drop_slot":0,"enemies":["melee","ranged"]},
+      {"name":"Hành Lang Câm","arena":"res://art/dungeon/ash-crypt.webp","kind":"voyage","level":2,"drop_slot":1,"enemies":["diver","melee","ranged"]},
+      {"name":"Ngai Tro Lạnh","boss_cast":{"name":"Phán Quyết Tro Tàn","seconds":3.0,"multiplier":2.2},"kind":"voyage_elite","level":1,"drop_slot":3,"enemies":["boss","diver","ranged"]}
     ]
   },
   {
@@ -18,7 +18,7 @@
     "stages": [
       {"name":"Bến Xe Goòng","kind":"voyage","level":3,"drop_slot":0,"enemies":["diver","diver","melee"]},
       {"name":"Mạch Sáng Ngầm","kind":"voyage","level":4,"drop_slot":2,"enemies":["melee","ranged","ranged"]},
-      {"name":"Lõi Thạch Triều","kind":"voyage_elite","level":2,"drop_slot":4,"enemies":["boss","melee","ranged","diver"]}
+      {"name":"Tim Địa Mạch","kind":"voyage_elite","level":2,"drop_slot":4,"enemies":["boss","melee","ranged","diver"]}
     ]
   }
 ]

@@ -6,7 +6,8 @@ const SAVE := "user://tinh_hai_ky.save"
 const AFK_CAP := 8 * 3600
 const GuildRecruitment = preload("res://game/guild/recruitment.gd")
 const START_RECRUITS := 2
-const GEAR := ["Hộ phù san hô", "Nhẫn tinh thạch", "Tinh bàn bạc", "Bùa hải đăng"]
+const LEGACY_GEAR := {"Hộ phù san hô":"Hộ phù tro", "Bùa hải đăng":"Bùa đèn mộ"}
+const GEAR := ["Hộ phù tro", "Nhẫn tinh thạch", "Tinh bàn bạc", "Bùa đèn mộ"]
 
 var data: Dictionary = {}
 
@@ -19,10 +20,21 @@ var guild: GuildRecruitment
 
 func _init(path: String = SAVE) -> void:
 	save_path = path
+	if path == SAVE and OS.get_name() in ["Windows","Linux","macOS","FreeBSD","OpenBSD","NetBSD","BSD"]:
+		save_path = resolve_desktop_save(ProjectSettings.globalize_path(path))
 	guild = GuildRecruitment.new(self)
 	crew = Crew.new(self)
 	formations = Formations.new(self)
 	guild.changed.connect(crew.changed.emit)
+
+# Follow the original on-disk profile after changing the Godot application name.
+static func resolve_desktop_save(current: String) -> String:
+	var legacy := current.get_base_dir().get_base_dir().path_join("Tinh Hải Ký").path_join(current.get_file())
+	for location in [current, legacy]:
+		for suffix in ["", ".tmp", ".bak"]:
+			if FileAccess.file_exists(location + suffix):
+				return location
+	return current
 
 func load_profile() -> bool:
 	for path in [save_path, save_path + ".tmp", save_path + ".bak"]:
@@ -62,6 +74,17 @@ func migrate() -> void:
 	data.get_or_add("stamina_at",now())
 	guild.migrate(data)
 	crew.migrate(data)
+	# Apply display-name changes after legacy equipment has been linked by its old name.
+	for item in data.gear:
+		item.name = LEGACY_GEAR.get(item.name,item.name)
+	for chapter in MAPS.chapters:
+		var previous_names: Array = chapter.get("legacy_items",[])
+		for i in previous_names.size():
+			var old: String = previous_names[i]
+			if data.grade_bag.has(old):
+				var renamed: String = chapter.items[i]
+				data.grade_bag[renamed] = int(data.grade_bag.get(renamed,0)) + int(data.grade_bag[old])
+				data.grade_bag.erase(old)
 	guild.trim_history(data.guild)
 	formations.migrate(data)
 

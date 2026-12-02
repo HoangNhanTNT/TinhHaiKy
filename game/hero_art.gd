@@ -14,10 +14,10 @@ const SHEETS := {
 }
 
 const ENEMY_SHEETS := {
-	"melee": preload("res://art/characters/raider-sheet.png"),
-	"ranged": preload("res://art/characters/gunner-sheet.png"),
-	"diver": preload("res://art/characters/diver-sheet.png"),
-	"boss": preload("res://art/characters/warden-sheet.png"),
+	"melee": preload("res://art/dungeon/bone-guard.webp"),
+	"ranged": preload("res://art/dungeon/crypt-arbalist.webp"),
+	"diver": preload("res://art/dungeon/ash-stalker.webp"),
+	"boss": preload("res://art/dungeon/hollow-king.webp"),
 }
 
 const SKILL_ICONS := {

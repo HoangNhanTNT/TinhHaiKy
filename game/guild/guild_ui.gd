@@ -65,7 +65,7 @@ func _ready() -> void:
 	sound.stream = Sound.tone({"frequency":790,"tail":.34,"wave":"chime"})
 	sound.volume_db = -10
 	var hall_light := TextureRect.new()
-	hall_light.texture = preload("res://art/arenas/meridian-guild.webp")
+	hall_light.texture = preload("res://art/dungeon/ash-hall.webp")
 	hall_light.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hall_light.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	hall_light.modulate = Color(.47,.52,.61,.90)
@@ -210,7 +210,7 @@ func _home() -> void:
 	banner.custom_minimum_size.y = clampf(size.y*.34,118,236)
 	spread.add_child(banner)
 	var bg := TextureRect.new()
-	bg.texture = preload("res://art/guild/recruitment-banner.png")
+	bg.texture = preload("res://art/dungeon/ash-hall.webp")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -223,7 +223,7 @@ func _home() -> void:
 	band.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	band.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var copy := W.column(band, 0)
-	W.label(copy, "Bến hẹn Tinh Hải", 24, W.GOLD)
+	W.label(copy, "Khế ước tại Đại Sảnh Tro", 24, W.GOLD)
 	var folio := PanelContainer.new()
 	folio.add_theme_stylebox_override("panel",W.Rim.make(Color("#202e3bee"),W.GOLD.darkened(.2),13,true))
 	folio.size_flags_horizontal = Control.SIZE_EXPAND_FILL

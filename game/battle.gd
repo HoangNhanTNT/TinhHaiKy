@@ -15,7 +15,7 @@ const HeroArt = preload("res://game/hero_art.gd")
 const Catalog = preload("res://game/guild/catalog.gd")
 const FIELD := Vector2(720, 326)
 const Routes = preload("res://game/sea_routes.gd")
-const QUAY = preload("res://art/arenas/blacktide-observatory.webp")
+const QUAY = preload("res://art/dungeon/ash-crypt.webp")
 const EMBLEMS = preload("res://art/vfx/tidal-signatures.webp")
 const JOB_EMBLEMS := {"Swordsman":0, "Fighter":1, "Mage":2, "Priest":3, "Archer":4, "Rogue":5}
 const LINE_X := [192.0, 140.0, 84.0]
@@ -61,7 +61,12 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 	boss_move = route.get("stage", {}).get("boss_cast", {})
 	if activity == "normal" and stage == 5 and boss_override != 0:
 		boss_move = Techniques.BALANCE.data.campaign_boss_cast
-	arena_texture = QUAY if route.is_empty() else load(route.region.arena)
+	arena_texture = QUAY if route.is_empty() else load(route.stage.get("arena",route.region.arena))
+	match activity:
+		"tower": arena_texture = preload("res://art/dungeon/hollow-throne.webp")
+		"forge": arena_texture = preload("res://art/arenas/rune-forge.webp")
+		"archive": arena_texture = preload("res://art/arenas/tide-archive.webp")
+		"vault": arena_texture = preload("res://art/arenas/sunken-vault.webp")
 	var leader: Dictionary = {}
 	var used_slots := [0, 0, 0]
 	for index in heroes.size():
@@ -119,7 +124,7 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			boss = enemy_kind == "boss"
 			ranged = enemy_kind == "ranged"
 		var stats := Routes.enemy_stats(leader, activity, stage, index, boss)
-		var enemy_name: String = "Hộ vệ vực sâu" if boss else ("Pháp đồ" if ranged else "Hải thú")
+		var enemy_name: String = "Vua Rỗng" if boss else ("Nỏ thủ cổ mộ" if ranged else ("Sát thủ tro" if enemy_kind == "diver" else "Vệ binh xương"))
 		if not route.is_empty(): enemy_name = route.region.monsters[enemy_kind]
 		var enemy := _actor(enemy_name, "", "", Vector2(548 + 45 * (index % 2), 104 + (index - (count - 1) / 2.0) * 43 + 42), stats.hp, stats.atk, Color("#ff7889"))
 		enemy.merge({
@@ -133,6 +138,7 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 			"sheet": HeroArt.enemy_sheet(enemy_kind),
 			"skill_icon": HeroArt.skill_icon("boss") if boss else null,
 		})
+		enemy.still = true
 		enemy.merge(stats.rating, true)
 		enemy.side = 1
 		pacing.health[1] += enemy.max_hp

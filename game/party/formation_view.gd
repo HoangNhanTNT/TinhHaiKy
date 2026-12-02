@@ -39,7 +39,7 @@ func refresh() -> void:
 	field.add_theme_stylebox_override("panel",W.Rim.make(Color("#1a2834"),W.GOLD.darkened(.2),6,true))
 	add_child(field)
 	var map := TextureRect.new()
-	map.texture=preload("res://art/arenas/blacktide-observatory.webp")
+	map.texture=preload("res://art/dungeon/ash-crypt.webp")
 	map.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	map.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	map.modulate=Color(.87,.90,.92)

@@ -1,6 +1,6 @@
-# Tinh Hải Ký — Tài liệu chú thích toàn bộ dự án
+# Hắc Ấn Mê Cung
 
-Tài liệu này tổng hợp và giải thích toàn bộ chức năng, kiến trúc và từng thành phần mã nguồn của dự án **Tinh Hải Ký** (AFK Anime RPG lấy bối cảnh hải cảng viễn chinh).
+Bản Godot là RPG hầm ngục thời trung cổ. Tập hợp đội tại Đại Sảnh Tro, xuống Hầm Tro Tàn và phá phong ấn của Vua Rỗng. Sổ khắc ấn trong Hồ sơ ghi lại lịch sử thành Khâm Thạch và nguồn gốc sức mạnh của người chơi.
 
 Workspace hiện chứa **hai phiên bản song song** của trò chơi:
 

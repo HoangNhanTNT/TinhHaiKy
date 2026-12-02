@@ -3,11 +3,11 @@ extends Control
 signal destination(key:String)
 const Art=preload("res://game/hero_art.gd")
 const Catalog=preload("res://game/guild/catalog.gd")
-const HARBOR_ART=preload("res://art/arenas/starfall-port.webp")
+const HALL_ART=preload("res://art/dungeon/ash-hall.webp")
 const INK=Color("#142836")
 const GOLD=Color("#e2bd78")
 const IVORY=Color("#fff4d7")
-const AQUA=Color("#94eee5")
+const AQUA=Color("#e4bbfa")
 const ANCHORS=[Vector2(.48,.77),Vector2(.36,.74),Vector2(.60,.73),Vector2(.28,.73),Vector2(.68,.72),Vector2(.55,.70)]
 var profile
 var crew:Array=[]
@@ -25,8 +25,8 @@ func setup(p) -> void:
 	title_face.font_weight=700
 	profile=p
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ui_icons=load("res://art/guild/harbor-emblems.webp")
-	for pair in [["profile","Hồ sơ thuyền trưởng"],["routes","Hải đồ"],["tower","Tháp Bóng Tối"],["guild","Công hội"],["crew","Đồng đội"],["formation","Đội hình"],["gear","Trang bị"],["battle","Ra khơi"]]:
+	ui_icons=load("res://art/dungeon/emblems.svg")
+	for pair in [["profile","Hồ sơ người giữ ấn"],["lore","Sổ khắc ấn"],["routes","Bản đồ"],["tower","Tháp Bóng Tối"],["guild","Công hội"],["crew","Đồng đội"],["formation","Đội hình"],["gear","Trang bị"],["battle","Vào hầm"]]:
 		var b:=Button.new()
 		b.flat=true
 		b.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
@@ -70,7 +70,8 @@ func layout_hud() -> void:
 	var narrow:=w<500
 	var primary_w:=132.0 if narrow else 180.0
 	place("profile",o+Vector2(2,0),Vector2(minf(w*.49,245),54))
-	var pin_y:=clampf(h*.32,83,h*.48)
+	place("lore",o+Vector2(2,55),Vector2(159,43))
+	var pin_y:=clampf(h*.33,102,h*.48)
 	place("routes",o+Vector2(w*.09,pin_y),Vector2(92,71))
 	place("tower",o+Vector2(w*.48-50,maxf(49,pin_y-48) if not narrow else 84),Vector2(106,71))
 	place("guild",o+Vector2(w*.77-24,pin_y+12),Vector2(98,71))
@@ -109,12 +110,12 @@ func plate(r:Rect2,fill:Color,rim:Color,cut:=9.0) -> void:
 
 func _draw() -> void:
 	if not profile or handles.is_empty() or size.x<1 or size.y<1:return
-	var crop:=size/maxf(size.x/HARBOR_ART.get_width(),size.y/HARBOR_ART.get_height())
-	draw_texture_rect_region(HARBOR_ART,Rect2(Vector2.ZERO,size),Rect2((HARBOR_ART.get_size()-crop)*Vector2(.5,.58),crop))
-	var top:=Color("#091827ce")
+	var crop:=size/maxf(size.x/HALL_ART.get_width(),size.y/HALL_ART.get_height())
+	draw_texture_rect_region(HALL_ART,Rect2(Vector2.ZERO,size),Rect2((HALL_ART.get_size()-crop)*Vector2(.5,.58),crop))
+	var top:=Color("#170e20ce")
 	draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(size.x,0),Vector2(size.x,95),Vector2(0,95)]),PackedColorArray([top,top,Color.TRANSPARENT,Color.TRANSPARENT]))
 	draw_polygon(PackedVector2Array([Vector2(0,size.y-100),size-Vector2(0,100),size,Vector2(0,size.y)]),PackedColorArray([Color.TRANSPARENT,Color.TRANSPARENT,top,top]))
-	# Draw back to front so shoes sit on the dock and the captain remains legible.
+	# Draw back to front so the party stands on the sanctuary floor.
 	for i in range(crew.size()-1,-1,-1):
 		var h:Dictionary=crew[i]
 		var tex:Texture2D=h.texture
@@ -133,7 +134,7 @@ func _draw() -> void:
 		var y:float=size.y*(.36+.29*fmod(i*.237,1.0))+sin(elapsed+i)*4
 		draw_circle(Vector2(x,y),1.4,Color(1,.9,.64,.4+.22*sin(elapsed*1.4+i)))
 	var pr:Rect2=handles.profile.get_rect()
-	plate(pr,Color("#152b38e9"),GOLD)
+	plate(pr,Color("#271d2de9"),GOLD)
 	var leader:Dictionary=profile.data.hero
 	draw_texture_rect(Art.starter_texture(leader.job,leader.gender),Rect2(pr.position,Vector2(51,51)),false)
 	var x0:=pr.position+Vector2(51,20)
@@ -144,25 +145,28 @@ func _draw() -> void:
 	draw_rect(Rect2(x0+Vector2(0,24),Vector2(exp_width*clampf(float(profile.data.xp)/profile.xp_goal(),0,1),3)),GOLD)
 	var right:=safe_box.end.x
 	var wallet:=Rect2(right-minf(safe_box.size.x*.46,228),safe_box.position.y+2,minf(safe_box.size.x*.46,228),32)
-	plate(wallet,Color("#142634db"),Color("#a78c61"))
+	plate(wallet,Color("#211a29e8"),Color("#a78c61"))
 	txt("%d vàng   ·   %d/%d TL"%[profile.data.gold,profile.data.stamina,profile.MAPS.stamina_cap],wallet.position+Vector2(4,21),wallet.size.x-8,14,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
 	var rating_box := Rect2(wallet.position+Vector2(0,34), Vector2(wallet.size.x,24))
-	plate(rating_box,Color("#142634db"),Color("#a78c61"))
+	plate(rating_box,Color("#211a29e8"),Color("#a78c61"))
 	txt(team_rating,rating_box.position+Vector2(3,17),rating_box.size.x-6,13,GOLD,HORIZONTAL_ALIGNMENT_CENTER)
-	txt("Bến Hải Đăng",safe_box.position+Vector2(6,83),210,21,IVORY)
-	for pair in [["routes",1,"Hải đồ"],["tower",0,"Tháp Bóng Tối"],["guild",2,"Công hội"]]:
+	var codex: Rect2 = handles.lore.get_rect()
+	plate(codex,Color("#2e2030e5"),GOLD,6)
+	txt("Đại Sảnh Tro",codex.position+Vector2(8,21),143,19,IVORY)
+	txt("Sổ khắc ấn  ›",codex.position+Vector2(8,36),143,12,GOLD)
+	for pair in [["routes",1,"Bản đồ"],["tower",0,"Tháp Bóng Tối"],["guild",2,"Công hội"]]:
 		var rect:Rect2=handles[pair[0]].get_rect()
 		var center:=Vector2(rect.get_center().x,rect.position.y+22+sin(elapsed*1.7+pair[1])*2)
-		draw_circle(center,23,Color("#143848de"))
+		draw_circle(center,23,Color("#302132ec"))
 		draw_arc(center,23,0,TAU,40,GOLD,1.5,true)
 		emblem(pair[1],Rect2(center-Vector2(22,22),Vector2(44,44)))
-		plate(Rect2(rect.position+Vector2(5,43),rect.size-Vector2(10,47)),Color("#152d3de9"),GOLD,5)
+		plate(Rect2(rect.position+Vector2(5,43),rect.size-Vector2(10,47)),Color("#2c1e30ed"),GOLD,5)
 		txt(pair[2],rect.position+Vector2(2,60),rect.size.x-4,14,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
 	for i in 3:
 		var key:String=["crew","formation","gear"][i]
 		var r:Rect2=handles[key].get_rect()
 		var center:=r.get_center()-Vector2(0,8)
-		draw_circle(center,22,Color("#142e40ee"))
+		draw_circle(center,22,Color("#2e2136ee"))
 		draw_arc(center,22,0,TAU,40,GOLD,1.4,true)
 		emblem(i+3,Rect2(center-Vector2.ONE*21,Vector2.ONE*42))
 		txt(["Đồng đội","Đội hình","Trang bị"][i],r.position+Vector2(0,60),r.size.x,13,IVORY,HORIZONTAL_ALIGNMENT_CENTER)
@@ -171,8 +175,8 @@ func _draw() -> void:
 	plate(go.grow(-4),Color("#855533"),Color("#dbad6c"),10)
 	draw_line(go.position+Vector2(16,3),go.position+Vector2(go.size.x-3,3),Color("#ffe1a1"),2)
 	emblem(0,Rect2(go.position+Vector2(4,5),Vector2(45,45)))
-	txt("Ra khơi",go.position+Vector2(51,25),go.size.x-54,21,GOLD)
-	txt("Vịnh Triều Đen · %d"%profile.data.stage,go.position+Vector2(51,44),go.size.x-54,12)
+	txt("Vào hầm",go.position+Vector2(51,25),go.size.x-54,21,GOLD)
+	txt("Hầm Tro Tàn · %d"%profile.data.stage,go.position+Vector2(51,44),go.size.x-54,12)
 	for key in handles:
 		var b:Button=handles[key]
 		if b.has_focus(): draw_rect(b.get_rect().grow(-1),Color("#ffe4a9b5"),false,1.5)

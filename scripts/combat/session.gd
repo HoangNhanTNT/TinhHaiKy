@@ -89,7 +89,7 @@ func receive_lineup(revision: int, units: Array, at: float, rate: float, auto_ul
 	sim.ended=finished
 	accepted=owner
 	lineup_changed.emit()
-	connection_note.emit("Điều khiển đội Hải Lam" if owner else "Đang xem trận")
+	connection_note.emit("Điều khiển đội Giữ Ấn" if owner else "Đang xem trận")
 	print("ARENA_CONNECTED units=",units.size()," controller=",owner)
 
 @rpc("authority","call_remote","unreliable_ordered",1)

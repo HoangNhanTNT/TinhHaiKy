@@ -30,7 +30,7 @@ func run():
 	var path:=OS.get_temp_dir().path_join("thk-layout-%d.save"%Time.get_ticks_usec())
 	main=preload("res://game/main.tscn").instantiate()
 	main.profile=Profile.new(path)
-	main.profile.create_profile("Thuyền trưởng Hải Đăng","Mage","Nữ")
+	main.profile.create_profile("Đội trưởng Hải Đăng","Mage","Nữ")
 	root.add_child(main)
 	for dims in [Vector2i(640,360),Vector2i(667,375),Vector2i(812,375),Vector2i(844,390),Vector2i(932,430),Vector2i(1180,740)]:
 		root.size=dims
@@ -44,11 +44,11 @@ func run():
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-harbor-world.png"))
 		if dims.x==844:
-			for key in ["routes","tower","crew","formation","gear","guild","profile"]:
+			for key in ["routes","tower","crew","formation","gear","guild","profile","lore"]:
 				main.harbor.handles[key].pressed.emit()
 				await settle()
-				if key in ["routes","tower","profile"]:
-					verify(main.current_tab==("profile" if key=="profile" else "activities"),key+" opens journal")
+				if key in ["routes","tower","profile","lore"]:
+					verify(main.current_tab==(key if key in ["profile","lore"] else "activities"),key+" opens journal")
 				else:
 					verify(is_instance_valid(main.guild_screen) and not main.harbor.visible,key+" opens crew or guild")
 					main.guild_screen._leave()
@@ -102,7 +102,7 @@ func run():
 					launch.pressed.emit()
 					await settle()
 					verify(main.activity_kind == "voyage" and main.battle.active, "voyage button starts encounter")
-					verify(main.battle_title.text.contains("Bãi Triều Ngọc"), "voyage battle title")
+					verify(main.battle_title.text.contains("Cổng Hài Cốt"), "voyage battle title")
 					if "--frames" in OS.get_cmdline_user_args():
 						await RenderingServer.frame_post_draw
 						root.get_texture().get_image().save_png(OS.get_temp_dir().path_join("tinhhai-voyage-reef.png"))

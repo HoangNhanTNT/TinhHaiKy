@@ -118,7 +118,7 @@ func build_ui() -> void:
 	var fit:=func(): preload("res://game/mobile_frame.gd").fit(get_window())
 	get_window().size_changed.connect(fit)
 	fit.call()
-	get_window().title="Tinh Hải Ký · Phòng thử chiêu" if preview else "Tinh Hải Ký · Bến Hải Đăng"
+	get_window().title="Hắc Ấn Mê Cung · Phòng thử chiêu" if preview else "Hắc Ấn Mê Cung · Đại Sảnh Tro"
 	effects=Director.new()
 	world=Node2D.new()
 	depth=Node2D.new()
@@ -159,8 +159,8 @@ func build_ui() -> void:
 	var headings := VBoxContainer.new()
 	headings.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	head.add_child(headings)
-	caption(headings,"TINH HẢI KÝ     ◇     VỊNH TRIỀU ĐEN",12,Color("#d4b87e"))
-	caption(headings,"Phòng thử chiêu" if preview else "Bến Hải Đăng",27,Color("#fff0cf"))
+	caption(headings,"HẮC ẤN MÊ CUNG     ◇     HẦM TRO TÀN",12,Color("#d4b87e"))
+	caption(headings,"Phòng thử chiêu" if preview else "Đại Sảnh Tro",27,Color("#fff0cf"))
 	if Array(OS.get_cmdline_user_args()).filter(func(arg): return arg.begins_with("--arena-connect=")).is_empty():
 		button(head,"Đấu trường 6v6" if preview else "Thử từng chiêu",func(): get_tree().change_scene_to_file(ARENA if preview else PREVIEW))
 	button(head,"Về sảnh",func(): get_tree().change_scene_to_file("res://game/main.tscn"))
@@ -191,7 +191,7 @@ func build_ui() -> void:
 	stage.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	column.add_child(stage)
 	var scenery := TextureRect.new()
-	scenery.texture=load("res://art/arenas/blacktide-observatory.webp")
+	scenery.texture=load("res://art/dungeon/ash-crypt.webp")
 	scenery.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	scenery.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	scenery.modulate=Color(.94,.96,1)
@@ -367,7 +367,7 @@ func on_event(e: Dictionary) -> void:
 			log_line("[color=#ffada2]"+b.hero.name+" · gục ngã[/color]")
 		"status": b.react("debuff" if book.statuses[e.status].group=="debuffs" else "status","",false)
 		"victory":
-			winner="Đội Hải Lam thắng" if a.data.side==0 else "Đội đối thủ thắng"
+			winner="Đội Giữ Ấn thắng" if a.data.side==0 else "Đội đối thủ thắng"
 			banner.text=winner
 			for actor in actors: actor.celebration=actor.data.side==a.data.side and actor.data.hp>0
 			log_line(winner)

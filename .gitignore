@@ -2,6 +2,9 @@
 .godot/
 /android/
 
+# Local media generation intermediates
+/.forge/
+
 # OS & temporary artifacts
 .DS_Store
 Thumbs.db

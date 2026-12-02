@@ -21,7 +21,7 @@ func run() -> void:
 			var before := int(profile.data.stamina)
 			assert(profile.activity_allowed(stage.kind, stage.level))
 			arena.begin(profile.party(), stage.level, false, -1, stage.kind)
-			assert(arena.arena_texture.resource_path == region.arena)
+			assert(arena.arena_texture.resource_path == stage.get("arena",region.arena))
 			assert(arena.enemies.size() == stage.enemies.size())
 			var enemy_power := 0
 			for enemy in arena.enemies:

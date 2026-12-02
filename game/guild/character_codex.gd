@@ -9,7 +9,7 @@ var page:=0
 var selected:=""
 
 func open(ui) -> void:
-	ui.heading.text="Hải đồ nhân vật"
+	ui.heading.text="Thư tịch nhân vật"
 	var all:=C.all()
 	var owned:=0
 	for id in all:

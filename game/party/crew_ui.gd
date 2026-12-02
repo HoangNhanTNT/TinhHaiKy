@@ -213,7 +213,7 @@ func draw_card(id: String) -> void:
 	panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	cards.add_child(panel)
 	var scenery:=TextureRect.new()
-	scenery.texture=preload("res://art/arenas/meridian-guild.webp")
+	scenery.texture=preload("res://art/dungeon/ash-hall.webp")
 	scenery.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	scenery.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	scenery.modulate=Color(.42,.39,.40)
@@ -225,7 +225,7 @@ func draw_card(id: String) -> void:
 	if id in profile.formations.active(): badges.append("◆ Trong đội")
 	if profile.crew.evolvable(id): badges.append("↑ Sao")
 	if profile.crew.training(id,1).ok: badges.append("↑ Cấp")
-	W.label(row,str(h.get("quality","Thuyền trưởng")),14,accent,true)
+	W.label(row,str(h.get("quality","Đội trưởng")),14,accent,true)
 	var picture:=TextureRect.new()
 	picture.texture=load(C.all()[id].full_art_asset) if C.all().has(id) else portrait(id)
 	picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
