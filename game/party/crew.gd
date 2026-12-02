@@ -142,8 +142,19 @@ func equip(id: String, item_id: String, from_id := "") -> Dictionary:
 	h.accessory_id=item_id
 	return commit(before)
 
+# Read-only stat inputs. The inventory copy is the sole persisted source of enhancement.
+func combat_record(id: String) -> Dictionary:
+	var record := hero(id)
+	var accessory: String = record.get("accessory_id","")
+	if accessory.is_empty(): return record
+	var level := int(item(accessory).get("temper",0))
+	if level==0: return record
+	var result := record.duplicate()
+	result.equipped_temper=level
+	return result
+
 func display_hero(id: String) -> Dictionary:
-	var owned := hero(id)
+	var owned := combat_record(id)
 	if not owned.is_empty(): return owned
 	var entry: Dictionary = Catalog.all().get(id,{})
 	if entry.is_empty(): return {}

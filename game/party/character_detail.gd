@@ -35,7 +35,7 @@ func setup(screen, selected: String, which: String) -> void:
 	desk=screen
 	profile=desk.profile
 	id=selected
-	h=profile.crew.hero(id)
+	h=profile.crew.combat_record(id)
 	if h.is_empty(): return
 	add_theme_constant_override("separation",4)
 	for col in [stage,sheet_frame,rail_scroll]:
@@ -163,7 +163,7 @@ func train_shortcut(count: int) -> void:
 		desk.train(expected_level))
 
 func update_view(which: String) -> void:
-	h=profile.crew.hero(id)
+	h=profile.crew.combat_record(id)
 	if h.is_empty(): return
 	desk.clear_children(body)
 	desk.clear_children(sockets)
@@ -334,12 +334,7 @@ func skill_row(name_text: String, special: bool, description: String, id := "") 
 	words.tooltip_text=description
 
 func skills() -> void:
-	W.label(body,"Cấp tướng %d · Job %d. Sức mạnh kỹ năng theo ATK và bậc nghề." % [h.level,h.tier],14,W.SOFT)
-	if id!="player":
-		for count in [1,-1]:
-			var price:Dictionary=profile.crew.training(id,count)
-			var btn:=W.action(body,"Rèn %d cấp · %d vàng" % [price.steps,price.gold],train_shortcut.bind(count))
-			btn.disabled=not price.ok
+	W.label(body,"Mỗi cấp tăng %.0f%% hiệu lực riêng của chiêu. Vàng %d · Nguyên liệu %d" % [100*float(C.progression.skill_training.step),profile.data.gold,profile.data.materials],14,W.SOFT)
 	if C.all().has(h.get("guild_id","")):
 		for id in C.all()[h.guild_id].skills:
 			var sk:Dictionary=preload("res://data/skills/expedition.json").data[id]
@@ -347,13 +342,17 @@ func skills() -> void:
 			for effect in sk.effects:
 				if effect.module in ["strike","heal","siphon","ward","spend"]:
 					var verb:String={"strike":"Đòn đánh","heal":"Hồi máu","siphon":"Hút máu","ward":"Lá chắn","spend":"Kích ấn"}[effect.module]
-					details.append("%s · %.2f × ATK" % [verb,effect.power])
+					details.append("%s · %.2f × ATK" % [verb,effect.power*C.skill_multiplier(h.get("skill_levels",{}),id)])
 			skill_row(sk.name,sk.skill_slot==3,"%s · %.1fs · %d năng lượng\n%s" % [sk.skill_type,sk.cooldown,sk.mana_cost,sk.description+"\n"+" · ".join(details)],id)
+			upgrade_controls("skill",id,sk.name)
 		return
 	var stats:=C.stats(h)
 	var scale_factor:=float(preload("res://data/characters/expedition-balance.json").data.battle_force_scale)
-	var force:=C.skill_force(stats.atk,h.tier,h.job,h.branch)*scale_factor
-	skill_row("Đánh thường",false,"%.1f sát thương lên địch gần nhất mỗi %.2f giây trong tầm. Hồi 25 năng lượng mỗi đòn." % [C.normal_damage(stats.atk,h.tier)*scale_factor,stats.pace])
+	var ult_key:String=C.techniques(h)[1]
+	var levels:Dictionary=h.get("skill_levels",{})
+	var force:=C.skill_force(stats.atk,h.tier,h.job,h.branch)*scale_factor*C.skill_multiplier(levels,ult_key)
+	skill_row("Đánh thường",false,"%.1f sát thương lên địch gần nhất mỗi %.2f giây trong tầm. Hồi 25 năng lượng mỗi đòn." % [C.normal_damage(stats.atk,h.tier)*scale_factor*C.skill_multiplier(levels,"basic"),stats.pace])
+	upgrade_controls("skill","basic","Đánh thường")
 	var effect: String
 	if h.job=="Priest": effect="Hồi %.1f HP cho đồng minh còn tỷ lệ máu thấp nhất." % (force*1.35)
 	elif h.job=="Rogue": effect="Áp sát địch còn ít máu nhất, gây %.1f sát thương." % force
@@ -365,10 +364,12 @@ func skills() -> void:
 	if h.branch==1 and h.job in ["Swordsman","Rogue"]: effect+=" Nhận khiên bằng 72% sức mạnh chiêu, tối đa 45% HP."
 	if h.job!="Priest" and (h.tier>=3 or (h.job=="Mage" and h.branch==1)): effect+=" Hồi phục bản thân sau khi tung chiêu."
 	skill_row(Jobs.skill(h),true,"Bậc nghề %d   ·   100 năng lượng\n%s" % [h.tier,effect])
+	upgrade_controls("skill",ult_key,Jobs.skill(h))
 
 func equipment() -> void:
 	var worn:String=h.get("accessory_id","")
 	var current:Dictionary=profile.crew.item(worn)
+	if inspected_item=="" and worn!="": inspected_item=worn
 	W.label(body,"Phụ kiện   ·   "+str(current.get("name","Ô trống")),19,W.GOLD)
 	slot_icon(3,current.get("name","Phụ kiện trống"))
 	if worn!="": W.action(body,"Tháo toàn bộ (1 món)",desk.confirm.bind("Tháo phụ kiện của %s?" % h.name,desk.equip.bind("", "")))
@@ -378,15 +379,18 @@ func equipment() -> void:
 		var wearer:String=profile.crew.wearer(item.id)
 		if wearer=="" and available=="": available=item.id
 		var status: String="Trong kho" if wearer=="" else "Đang dùng · "+str(profile.crew.hero(wearer).name)
-		var b:=W.action(body,"%s · %s" % [item.name,status],inspect_item.bind(item.id),item.id==inspected_item)
+		var b:=W.action(body,"%s +%d · %s" % [item.name,item.get("temper",0),status],inspect_item.bind(item.id),item.id==inspected_item)
 		b.icon=SanctumArt.icon(3)
 		b.add_theme_constant_override("icon_max_width",26)
 	if available!="" and worn=="": W.action(body,"Trang bị nhanh",desk.equip.bind(available,""),true)
 	var candidate:Dictionary=profile.crew.item(inspected_item)
 	if not candidate.is_empty():
-		W.label(body,candidate.name,17,W.GOLD)
+		W.label(body,"%s +%d" % [candidate.name,candidate.get("temper",0)],17,W.GOLD)
+		upgrade_controls("gear",candidate.id,candidate.name)
+		W.label(body,"So với phụ kiện đang mặc",15,W.SOFT)
 		var after:=h.duplicate(true)
 		after.accessory_id=candidate.id
+		after.equipped_temper=int(candidate.get("temper",0))
 		comparison(after)
 		for kind in profile.reliquary.RULES.data.gems:
 			var def:Dictionary=profile.reliquary.RULES.data.gems[kind]
@@ -402,6 +406,45 @@ func equipment() -> void:
 	for key in profile.data.guild.fragments:
 		if C.all().has(key) and profile.data.guild.fragments[key]>0: shards.append("%s ×%d" % [C.all()[key].name,profile.data.guild.fragments[key]])
 	if not shards.is_empty(): W.label(body,"Mảnh   ·   "+"   /   ".join(shards),14,W.SOFT)
+
+func upgrade_controls(kind: String, key: String, title: String) -> void:
+	var q:Dictionary=profile.mastery.quote(id,kind,key)
+	if q.get("capped",false):
+		W.label(body,"Cấp %d · Tối đa" % q.level,14,W.GOLD)
+		return
+	if not q.has("target"): return
+	var who: String="Nếu %s mặc món này" % h.name if kind=="gear" and q.wearer=="" else str(q.name)
+	W.label(body,"%s · LC %d → %d (+%d)" % [who,q.power,q.next_power,q.next_power-q.power],15,W.MINT)
+	var cap:int=C.progression.skill_training.cap if kind=="skill" else C.progression.item_tempering.cap
+	var effect_text: String
+	if kind=="skill":
+		var step:float=C.progression.skill_training.step
+		effect_text="Hiệu lực ×%.2f → ×%.2f" % [1+(q.level-1)*step,1+(q.target-1)*step]
+	else:
+		var step:float=C.progression.item_tempering.step
+		var base:float=C.progression.accessory_growth
+		effect_text="HP và ATK gốc +%.1f%% → +%.1f%%" % [(base+step*q.level)*100,(base+step*q.target)*100]
+	W.label(body,"Cấp %d/%d · %s" % [q.level,cap,effect_text],14)
+	var label_text:="Nâng chiêu" if kind=="skill" else "Cường hóa"
+	var btn:=W.action(body,"%s · %d vàng + %d NL" % [label_text,q.gold,q.materials],confirm_upgrade.bind(q,title))
+	btn.disabled=not q.ok
+	if not q.ok:
+		W.label(body,"Còn thiếu %d vàng · %d nguyên liệu" % [maxi(0,q.gold-profile.data.gold),maxi(0,q.materials-profile.data.materials)],13)
+		return
+	var bulk:Dictionary=profile.mastery.quote(id,kind,key,-1)
+	if bulk.ok and bulk.target>q.target:
+		W.action(body,"Nhanh → cấp %d · %d vàng + %d NL" % [bulk.target,bulk.gold,bulk.materials],confirm_upgrade.bind(bulk,title))
+
+func confirm_upgrade(q: Dictionary, title: String) -> void:
+	var who:String="Nếu %s mặc" % q.name if q.kind=="gear" and q.wearer=="" else str(q.name)
+	desk.confirm("%s · Cấp %d → %d\n%d vàng + %d nguyên liệu\n%s · LC %d → %d" % [
+		title,q.level,q.target,q.gold,q.materials,who,q.power,q.next_power],func():
+		var result:Dictionary=profile.mastery.purchase(q)
+		if result.ok:
+			desk.flash="upgrade"
+			desk.note("%s đạt cấp %d · %s: %d → %d LC" % [title,q.target,who,q.power,q.next_power])
+		else: desk.note(result.message)
+		desk.schedule_sync())
 
 func inspect_item(item_id: String) -> void:
 	inspected_item=item_id

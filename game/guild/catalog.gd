@@ -56,11 +56,28 @@ static func sources(hero: Dictionary, equipped := false, preview := 0) -> Dictio
 	return {
 		"color_grade":0.025*int(hero.get("color_grade",0)), "base":1.0+0.02*hero.get("training_grade",0), "level":(hero.level-1)*all().get(hero.get("guild_id",""),{}).get("growth_stats",{}).get("per_level",progression.level_growth),
 		"job":(hero.tier-1)*progression.job_growth, "evolution":evolution_bonus,
-		"gear":progression.accessory_growth if equipped or not str(hero.get("accessory_id","")).is_empty() else 0.0
+		"gear":(float(progression.accessory_growth)+float(progression.item_tempering.step)*int(hero.get("equipped_temper",0))) if equipped or not str(hero.get("accessory_id","")).is_empty() else 0.0
 	}
 
+# Every native companion technique uses its catalog ID. Job-specific ultimates
+# keep their own training records when the main character changes profession.
+static func techniques(hero: Dictionary) -> Array:
+	var entry: Dictionary = all().get(hero.get("guild_id",""),{})
+	return entry.skills if not entry.is_empty() else ["basic","ultimate:"+JOBS.title(hero)]
+
+static func skill_multiplier(levels: Dictionary, key: String) -> float:
+	return 1.0 + (clampi(int(levels.get(key,1)),1,int(progression.skill_training.cap))-1)*float(progression.skill_training.step)
+
 static func power(hero: Dictionary) -> int:
-	return power_score(stats(hero), int(hero.tier))
+	var values := stats(hero)
+	var levels: Dictionary = hero.get("skill_levels",{})
+	if not levels.is_empty():
+		var keys := techniques(hero)
+		var gain := 0.0
+		for key in keys: gain += skill_multiplier(levels,key)-1.0
+		# Average mastery of the active kit contributes to the offensive rating only.
+		values.atk *= 1.0 + gain/keys.size()
+	return power_score(values, int(hero.tier))
 
 static func power_score(values: Dictionary, tier: int) -> int:
 	var damage_per_second := normal_damage(values.atk,tier) / float(values.pace)

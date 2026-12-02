@@ -334,7 +334,7 @@ func allow_press() -> bool:
 
 func train(level: int) -> void:
 	if not allow_press(): return
-	var old_power:=C.power(profile.crew.hero(selected))
+	var old_power:=C.power(profile.crew.combat_record(selected))
 	var result:Dictionary=profile.crew.train(selected,training_count,level)
 	finish(result,old_power,"Đã nâng cấp.")
 
@@ -342,7 +342,7 @@ func evolve(level: int) -> void:
 	if not allow_press(): return
 	var h:Dictionary=profile.crew.hero(selected)
 	if h.get("evolution",0)!=level: return
-	var old_power:=C.power(h)
+	var old_power:=C.power(profile.crew.combat_record(selected))
 	var result:Dictionary=profile.guild.upgrade(selected)
 	finish(result,old_power,"Đã tiến hóa lên %s." % C.evolution(mini(level+1,15)),level in [5,10])
 
@@ -351,11 +351,11 @@ func finish(result: Dictionary,old_power: int,message: String,phase := false) ->
 	flash="phase" if phase else "upgrade"
 	shell.sound.pitch_scale=1.25 if phase else 1.0
 	shell.sound.play()
-	note("%s   Lực chiến %+d" % [message,C.power(profile.crew.hero(selected))-old_power])
+	note("%s   Lực chiến %+d" % [message,C.power(profile.crew.combat_record(selected))-old_power])
 	schedule_sync()
 
 func equip(item_id: String,source: String) -> void:
-	var before:=C.power(profile.crew.hero(selected))
+	var before:=C.power(profile.crew.combat_record(selected))
 	var result:Dictionary=profile.crew.equip(selected,item_id,source)
 	if result.has("from"):
 		confirm(result.message,equip.bind(item_id,result.from))

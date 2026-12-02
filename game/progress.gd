@@ -16,6 +16,7 @@ const Crew = preload("res://game/party/crew.gd")
 const Formations = preload("res://game/party/formations.gd")
 var crew: Crew
 var formations: Formations
+var mastery := preload("res://game/party/mastery.gd").new(self)
 var reliquary := preload("res://game/party/reliquary.gd").new(self)
 var guild: GuildRecruitment
 

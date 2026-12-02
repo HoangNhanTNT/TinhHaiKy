@@ -7,6 +7,8 @@
   "battle_exp_share": 0.25,
   "level_growth": 0.105,
   "job_growth": 0.24,
+  "skill_training": {"initial":1,"cap":10,"gold":30,"materials":1,"step":0.08},
+  "item_tempering": {"initial":0,"cap":15,"gold":40,"materials":3,"step":0.025},
   "accessory_growth": 0.22,
   "power_hp_weight": 1.0,
   "power_attack_per_second_weight": 8.0,

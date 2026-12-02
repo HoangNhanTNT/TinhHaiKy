@@ -38,12 +38,13 @@ static func run(arena, skill: Dictionary, actor: Dictionary, friends: Array, foe
 	if not skill.is_enabled or actor.hp <= 0: return
 	if float(skill.proc_chance) < 1 and randf() >= float(skill.proc_chance): return
 	var cfg: Dictionary = BALANCE.data
+	var mastery := preload("res://game/guild/catalog.gd").skill_multiplier(actor.get("skill_levels",{}),skill.skill_id)
 	actor.last_skill = skill.skill_id
 	var preferred: Dictionary = arena.focus_target if actor.get("side",1) == 0 else {}
 	for effect in skill.effects:
 		for t in select_targets(effect.target,actor,friends,foes,preferred):
 			if not meets(effect.get("condition",""),t): continue
-			var force: float = actor.atk * effect.power * cfg.battle_force_scale
+			var force: float = actor.atk * effect.power * cfg.battle_force_scale * mastery
 			match effect.module:
 				"strike","siphon","spend":
 					if effect.module == "spend" and t.states.has("mark"):
@@ -56,16 +57,16 @@ static func run(arena, skill: Dictionary, actor: Dictionary, friends: Array, foe
 				"heal": arena._heal(actor,t,force)
 				"ward":
 					t.shield = minf(t.max_hp*cfg.shield_cap,t.shield+force)
-					t.states.ward={"source":actor.get("character_id",""),"left":float(effect.get("duration",cfg.status_duration)),"stacks":1,"force":force,"tick":1.0}
-				"charge": t.energy = minf(100,t.energy+12*effect.power)
-				"drain": t.energy = maxf(0,t.energy-18*effect.power)
+					t.states.ward={"source":actor.get("character_id",""),"left":float(effect.get("duration",cfg.status_duration))*mastery,"stacks":1,"force":force,"tick":1.0}
+				"charge": t.energy = minf(100,t.energy+12*effect.power*mastery)
+				"drain": t.energy = maxf(0,t.energy-18*effect.power*mastery)
 				"purge": t.shield = 0
 				"cleanse":
 					for tag in HARMFUL: t.states.erase(tag)
 				_:
 					var old: Dictionary=t.states.get(effect.module,{})
 					t.states[effect.module]={"source":actor.get("character_id",""),"force":force,
-						"left":float(effect.get("duration",.6 if effect.module=="stun" else cfg.status_duration)),
+						"left":float(effect.get("duration",.6 if effect.module=="stun" else cfg.status_duration))*mastery,
 						"stacks":mini(int(effect.get("stack_cap",cfg.status_stack_cap)),int(old.get("stacks",0))+1),
 						"tick":float(old.get("tick",cfg.tick_interval))}
 			if effect.module not in ["strike","heal","siphon","spend"]:

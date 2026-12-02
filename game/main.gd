@@ -54,6 +54,7 @@ func _ready() -> void:
 	if profile.load_profile():
 		var reward := profile.claim_offline()
 		_build_game()
+		if "--hero-skills" in OS.get_cmdline_user_args(): _open_guild("player","skills")
 		if not reward.is_empty():
 			_offline_report(reward)
 	else:

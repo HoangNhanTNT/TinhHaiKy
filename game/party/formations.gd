@@ -115,7 +115,7 @@ func save(key: String, slots: Array, activate: bool) -> Dictionary:
 func power(slots: Array) -> int:
 	var total := 0
 	for id in slots:
-		if id!="": total+=Catalog.power(owner_ref.get_ref().crew.hero(id))
+		if id!="": total+=Catalog.power(owner_ref.get_ref().crew.combat_record(id))
 	return total
 
 func power_factor(slots: Array) -> float:
@@ -130,7 +130,7 @@ func snapshot() -> Array:
 	var result := []
 	var meta := slots_meta()
 	for id in [PLAYER]+slots.filter(func(value): return value!="" and value!=PLAYER):
-		var record: Dictionary = owner_ref.get_ref().crew.hero(id).duplicate(true)
+		var record: Dictionary = owner_ref.get_ref().crew.combat_record(id).duplicate(true)
 		record.battle_position=meta[slots.find(id)].position
 		record.character_id=id
 		result.append(record)

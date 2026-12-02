@@ -79,6 +79,8 @@ func begin(heroes: Array, stage_number: int, equipped: bool, boss_override := -1
 		var actor := _actor(hero["name"], hero["job"], hero["gender"], pos, stats.hp, stats.atk, Color(spec["color"]))
 		actor.merge({
 			"character_id":hero.get("character_id",""),
+			"skill_levels":hero.get("skill_levels",{}).duplicate(),
+			"ultimate_key":"ultimate:"+Jobs.title(hero),
 			"reach": stats.reach,
 			"pace": stats.pace,
 			"speed": stats.speed,
@@ -248,7 +250,7 @@ func _step(group: Array[Dictionary], opponents: Array[Dictionary], dt: float, pl
 			actor["anim_until"] = clock + 0.32
 			actor["lunge_x"] = 10.0 if player_side else -10.0
 			var amount := Catalog.normal_damage(actor.atk,actor.tier) * float(Techniques.BALANCE.data.battle_force_scale)
-			if actor.kit.is_empty(): _damage(actor, target, amount, false)
+			if actor.kit.is_empty(): _damage(actor, target, amount * Catalog.skill_multiplier(actor.get("skill_levels",{}),"basic"), false)
 			else:
 				var basic:Dictionary=Techniques.BOOK.data[actor.kit[0]]
 				if actor.energy >= basic.mana_cost:
@@ -361,6 +363,7 @@ func _cast(actor: Dictionary, group: Array[Dictionary], opponents: Array[Diction
 	var branch: int = actor["branch"]
 	var job: String = actor["job"]
 	var force := Catalog.skill_force(actor.atk,tier,job,branch) * float(Techniques.BALANCE.data.battle_force_scale)
+	force *= Catalog.skill_multiplier(actor.get("skill_levels",{}),actor.get("ultimate_key",""))
 	if job == "Priest":
 		var weakest := actor
 		for ally in group:

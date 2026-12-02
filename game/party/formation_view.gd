@@ -127,7 +127,7 @@ func tile(parent: Control,id: String,slot: int) -> void:
 	b.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var edge := W.SOFT.darkened(.5)
 	if id!="":
-		var h: Dictionary=profile.crew.hero(id)
+		var h: Dictionary=profile.crew.combat_record(id)
 		b.text=h.name if slot>=0 or id not in draft else "✓ "+str(h.name)
 		b.tooltip_text="%s · Cấp %d · %d lực chiến" % [h.name,h.level,C.power(h)]
 		if slot>=0: b.tooltip_text+=" · "+str(C.progression.lines[floori(slot/2.0)].name)
